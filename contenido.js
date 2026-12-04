@@ -98,7 +98,7 @@ var DIAS = [
       { frase: 'METILENO', pista: 'Un apodo' },
       { frase: 'CAMBUCHE', pista: 'Un apodo' }
     ] },
-    premio: { tipo: 'vale', vale: 'Una noche de películas', detalle: 'Tú eliges la peli; yo pongo las cobijas y las palomitas.', texto: 'Guárdalo bien y úsalo cuando quieras.' },
+    premio: { tipo: 'vale', vale: 'Una noche de películas', detalle: 'Tú eliges la peli; con cobijas y crispetas.', texto: 'Guárdalo bien y úsalo cuando quieras.' },
     bandera: { codigo: 'BANDERA{NETFLIX}', donde: 'premio' }
   },
    {
@@ -113,20 +113,20 @@ var DIAS = [
     titulo: '¡Feliz cumpleaños!',
     musica: '',
     reto: { tipo: 'pasos', intro: 'Hoy hay una búsqueda del tesoro. Cada pista te lleva a la siguiente.', pasos: [
-      { pista: 'Pista 1: donde guardamos el café, busca un papelito con una palabra.', respuesta: 'CAFE' },
-      { pista: 'Pista 2: debajo de tu almohada hay un número.', respuesta: '1234' },
-      { pista: 'Pista 3: la última palabra está pegada detrás del espejo.', respuesta: 'TEAMO' }
+      { pista: 'Pista 1: .', respuesta: '23' },
+      { pista: 'Pista 2: .', respuesta: 'resuelto' },
+      { pista: 'Pista 3: .', respuesta: 'cumple' }
     ] },
     premio: { tipo: 'cumple', saludo: '¡Feliz cumpleaños, mi amor!',
-      texto: 'Hoy celebramos el día en que llegaste al mundo, y yo celebro tenerte en el mío.\nQue este año te traiga todo lo que sueñas… y que yo esté ahí para verlo.' },
-    bandera: { codigo: 'BANDERA{feliz-cumple}', donde: 'premio' }
+      texto: '.' },
+    bandera: { codigo: 'BANDERA{-CUMPLEAÑOS-}', donde: 'premio' }
   },
    {
     titulo: 'Rompecabezas',
     musica: '',
-    reto: { tipo: 'deslizante', imagen: '', tam: 3 },
+    reto: { tipo: 'deslizante', imagen: 'fotos/7.jpg', tam: 5 },
     premio: { tipo: 'regalo', papel: 'p-baston', texto: 'Busca en el cajón de tu mesita de noche. Hay algo esperándote.' },
-    bandera: { codigo: 'BANDERA{pieza-por-pieza}', donde: 'premio' }
+    bandera: { codigo: 'BANDERA{PIEZAS}', donde: 'premio' }
   },
 
    {

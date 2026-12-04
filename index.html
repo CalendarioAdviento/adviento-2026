@@ -2827,11 +2827,12 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
 
     /* ---- ROMPECABEZAS DESLIZANTE ---- */
     deslizante: function (esc, r, fin) {
-      var N = r.tam || 3, src = r.imagen || 'ilustraciones/muneco-taza.png', orden = [], vacio = N * N - 1, listo = false;
+      var N = r.tam || 3, src = r.imagen || 'ilustraciones/puzzle-jengibre.jpg', orden = [], vacio = N * N - 1, listo = false;
       for (var i = 0; i < N * N; i++) orden.push(i);
       function vecinos(p) { var f = Math.floor(p / N), c = p % N, v = []; if (f > 0) v.push(p - N); if (f < N - 1) v.push(p + N); if (c > 0) v.push(p - 1); if (c < N - 1) v.push(p + 1); return v; }
+      function resuelto() { return orden.every(function (x, k) { return x === k; }); }
       var pos = orden.indexOf(vacio), prev = -1;
-      for (i = 0; i < N * N * 25; i++) {   /* mezcla con movimientos válidos: siempre tiene solución */
+      for (i = 0; i < N * N * 25 || resuelto(); i++) {   /* mezcla con movimientos válidos: siempre tiene solución (y nunca empieza armado) */
         var v = vecinos(pos).filter(function (x) { return x !== prev; }), nx = v[Math.floor(Math.random() * v.length)];
         orden[pos] = orden[nx]; orden[nx] = vacio; prev = pos; pos = nx;
       }
@@ -2847,7 +2848,7 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
             var h = orden.indexOf(vacio);
             if (vecinos(h).indexOf(p) < 0) return;
             orden[h] = orden[p]; orden[p] = vacio; pintar();
-            if (orden.every(function (x, k) { return x === k; })) { listo = true; tab.classList.add('completo'); exito(caja, fin); }
+            if (resuelto()) { listo = true; tab.classList.add('completo'); exito(caja, fin); }
           });
           tab.append(b);
         });
