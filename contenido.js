@@ -89,7 +89,7 @@ var DIAS = [
   },
    {
     titulo: 'Adivina la frase',
-    musica: '',
+    musica: 'https://www.youtube.com/watch?v=XZAGu6xwxNE',
 
     reto: { tipo: 'ahorcado', corazones: 5, esperaMin: 60, frases: [
       { frase: 'MOLUSCO', pista: 'Un apodo' },
@@ -103,7 +103,7 @@ var DIAS = [
   },
    {
     titulo: 'Mensaje cifrado',
-    musica: '',
+    musica: 'https://www.youtube.com/watch?v=WR8hx7u2xWw',
 
     reto: { tipo: 'cifrado', mensaje: 'MAÑANA ES UN DIA MUY ESPECIAL', clave: [22, 9, 20, 21], pista: '' },
     premio: { tipo: 'bola', texto: 'Mañana es un día muy especial… ¿ya adivinas por qué?' },
@@ -111,7 +111,7 @@ var DIAS = [
   },
    {
     titulo: '¡Feliz cumpleaños!',
-    musica: '',
+    musica: 'https://www.youtube.com/watch?v=-e1MUKFZNNE',
     reto: { tipo: 'pasos', intro: 'Hoy hay una búsqueda del tesoro. Cada pista te lleva a la siguiente.', pasos: [
       { pista: 'Pista 1: .', respuesta: '23' },
       { pista: 'Pista 2: .', respuesta: 'resuelto' },
@@ -123,7 +123,7 @@ var DIAS = [
   },
    {
     titulo: 'Rompecabezas',
-    musica: '',
+    musica: 'https://www.youtube.com/watch?v=n4hKUwbHBc8',
     reto: { tipo: 'deslizante', imagen: 'fotos/7.jpg', tam: 5 },
     premio: { tipo: 'regalo', papel: 'p-baston', texto: 'Busca en el cajón de tu mesita de noche. Hay algo esperándote.' },
     bandera: { codigo: 'BANDERA{PIEZAS}', donde: 'premio' }
