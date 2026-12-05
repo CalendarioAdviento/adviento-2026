@@ -524,6 +524,14 @@ button{font:inherit;color:inherit}
 .reto h3{font-family:'Abril Fatface',serif;font-weight:400;font-size:24px;margin:0;text-align:center;line-height:1.25}
 .reto-cont{font-family:'Abril Fatface',serif;letter-spacing:.2em;color:var(--pino);font-size:13px}
 .reto-pista{margin:0;text-align:center;font-size:16px;line-height:1.5;color:var(--nogal)}
+/* resaltador amarillo (<mark>) y subíndice (<sub>) dentro de las pistas */
+.reto mark{color:inherit;padding:0 .18em;margin:0 -.04em;border-radius:.2em .5em .3em .45em;
+  background:linear-gradient(100deg,rgba(255,226,64,.15),rgba(255,226,64,.8) 6%,rgba(255,220,40,.65) 94%,rgba(255,226,64,.2));
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.reto sub{font-size:.58em;line-height:0;vertical-align:-.35em}
+.reto h3 a{color:var(--arandano);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.reto h3 a:hover{color:var(--pino)}
+.paso-img{display:block;max-width:min(380px,80vw);max-height:280px;object-fit:contain;border:3px solid var(--tinta);box-shadow:4px 5px 0 var(--tinta);background:var(--lino);rotate:-1deg}
 .reto-msg{margin:0;min-height:22px;font-size:15px;text-align:center}
 .reto-msg.bien{color:var(--pino);animation:pop .4s both}
 .reto-msg.mal{color:var(--arandano);animation:temblor .4s}
@@ -2991,7 +2999,8 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
       esc.append(caja);
       function mostrar() {
         var p = r.pasos[i];
-        caja.innerHTML = (i === 0 && r.intro ? '<p class="reto-pista">' + r.intro + '</p>' : '') + '<small class="reto-cont">Pista ' + (i + 1) + ' de ' + r.pasos.length + '</small><h3>' + p.pista + '</h3>';
+        caja.innerHTML = (i === 0 && r.intro ? '<p class="reto-pista">' + r.intro + '</p>' : '') + '<small class="reto-cont">Pista ' + (i + 1) + ' de ' + r.pasos.length + '</small><h3>' + p.pista + '</h3>' +
+          (p.imagen ? '<img class="paso-img" src="' + p.imagen + '" alt="">' : '');
         caja.append(campoRespuesta('Escribe lo que encontraste', function (v) {
           if (normalizar(v) !== normalizar(p.respuesta)) return false;
           diaTimeout(function () { i++; if (i < r.pasos.length) mostrar(); else exito(caja, fin); }, 700);

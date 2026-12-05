@@ -113,12 +113,12 @@ var DIAS = [
     titulo: '¡Feliz cumpleaños!',
     musica: 'https://www.youtube.com/watch?v=-e1MUKFZNNE',
     reto: { tipo: 'pasos', intro: 'Hoy hay una búsqueda del tesoro. Cada pista te lleva a la siguiente.', pasos: [
-      { pista: 'Pista 1: .', respuesta: '23' },
-      { pista: 'Pista 2: .', respuesta: 'resuelto' },
-      { pista: 'Pista 3: .', respuesta: 'cumple' }
+      { pista: 'Pista 1: Busca <mark>debajo.</mark> ¿Qué dice la <mark>suerte</mark>?', respuesta: '23' },
+      { pista: 'Pista 2:', imagen: 'ilustraciones/saturno.png', respuesta: 'verdes' },
+      { pista: 'Pista 3: Tatsugiri - τ - Robert Parish - <a href="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTwr3h3RP-r1jtLYyrInK9bXh-zT7ggVG2hk6TMdsKXJ_X7-C1k" target="_blank" rel="noopener">reloj</a> - Jn 10:30', respuesta: 'resuelto' }
     ] },
     premio: { tipo: 'cumple', saludo: '¡Feliz cumpleaños, mi amor!',
-      texto: '.' },
+      texto: 'Que Dios te llene de amor y bendiciones en este nuevo año. Ya puedes abrir tu regalo.' },
     bandera: { codigo: 'BANDERA{-CUMPLEAÑOS-}', donde: 'premio' }
   },
    {
