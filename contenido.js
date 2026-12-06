@@ -125,7 +125,7 @@ var DIAS = [
     titulo: 'Rompecabezas',
     musica: 'https://www.youtube.com/watch?v=n4hKUwbHBc8',
     reto: { tipo: 'deslizante', imagen: 'fotos/7.jpg', tam: 5 },
-    premio: { tipo: 'regalo', papel: 'p-baston', texto: 'Busca en el cajón de tu mesita de noche. Hay algo esperándote.' },
+    premio: { tipo: 'regalo', papel: 'p-baston', texto: 'Un heladito cuando salgamos.' },
     bandera: { codigo: 'BANDERA{PIEZAS}', donde: 'premio' }
   },
 
