@@ -606,6 +606,37 @@ button{font:inherit;color:inherit}
 .foco.on{background:var(--mostaza);box-shadow:0 0 40px 14px rgba(201,151,63,.7)}
 .tabla-morse{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:4px 10px;font-size:14px;margin-top:10px}
 .tabla-morse b{display:inline-block;width:18px;color:var(--arandano)}
+/* morse escondido: una sala con cosas que se mueven y un interruptor detrás de alguna */
+.sala{position:relative;width:min(720px,92vw);aspect-ratio:3/2;overflow:hidden;border:3px solid var(--tinta);box-shadow:5px 6px 0 var(--tinta);touch-action:none;user-select:none;
+  background:var(--lino) url(ilustraciones/sala.jpg) center/100% 100% no-repeat}
+.sala-cosa{position:absolute;cursor:grab;z-index:3;filter:drop-shadow(3px 4px 0 rgba(35,31,28,.25));transition:filter .15s}
+.sala-cosa img{display:block;width:100%;pointer-events:none;-webkit-user-drag:none}
+.sala-cosa.agarrada{cursor:grabbing;filter:drop-shadow(6px 10px 0 rgba(35,31,28,.3));scale:1.04}
+.sala-cosa.toque{animation:temblor .4s}
+.guirnalda{position:absolute;left:3%;right:33%;top:1%;height:12%;z-index:58;pointer-events:none}
+.guirnalda::before{content:"";position:absolute;left:0;right:0;top:-60%;height:100%;border:3px solid var(--tinta);border-color:transparent transparent var(--tinta);border-radius:0 0 50% 50%}
+.bombillo{position:absolute;width:4.4%;aspect-ratio:.68;margin-left:-2.2%;border:2px solid var(--tinta);border-radius:50% 50% 46% 46%;background:var(--c);filter:brightness(.42) saturate(.6);transition:filter .05s,box-shadow .05s}
+.bombillo::before{content:"";position:absolute;left:22%;right:22%;top:-26%;height:26%;background:var(--tinta);border-radius:2px 2px 0 0}
+.guirnalda.on .bombillo{filter:none;box-shadow:0 0 12px 5px var(--c)}
+.interruptor{position:absolute;z-index:1;width:3.5%;aspect-ratio:.66;translate:-50% -50%;background:var(--papel);border:2.5px solid var(--tinta);border-radius:5px;cursor:pointer;padding:0;box-shadow:2px 2px 0 rgba(35,31,28,.3)}
+.interruptor::before{content:"";position:absolute;left:30%;right:30%;top:16%;height:34%;background:var(--tinta);border-radius:3px;transition:top .12s}
+.interruptor.on::before{top:50%;background:var(--arandano)}
+.interruptor.trabado{animation:temblor .4s}
+/* luces del techo: cada zona es un haz inclinado que se oscurece cuando su interruptor está apagado */
+.sala-luces{position:absolute;inset:0;width:100%;height:100%;z-index:500;pointer-events:none}
+.foco-techo{position:absolute;top:0;width:3%;aspect-ratio:2/1;translate:-50% 0;background:#4a4038;border:2px solid var(--tinta);border-top:0;border-radius:0 0 999px 999px;z-index:501;pointer-events:none;transition:background .2s,box-shadow .2s}
+.foco-techo.prendido{background:#ffe6a6;box-shadow:0 4px 18px 7px rgba(255,214,140,.55)}
+/* el papelito escondido con el alfabeto */
+.nota-escondida{position:absolute;z-index:1;width:3.4%;aspect-ratio:.78;translate:-50% -50%;rotate:-12deg;padding:0;cursor:pointer;border:2px solid var(--tinta);border-radius:2px;
+  background:var(--papel) repeating-linear-gradient(to bottom,transparent 0 5px,rgba(35,31,28,.45) 5px 7px) center/62% 64% no-repeat;box-shadow:2px 2px 0 rgba(35,31,28,.3)}
+.papel-morse{position:fixed;right:18px;bottom:90px;z-index:9000;width:min(232px,62vw);background:var(--papel);border:2.5px solid var(--tinta);box-shadow:5px 6px 0 rgba(35,31,28,.35);
+  padding:10px 12px 8px;rotate:-1.5deg;transform-origin:100% 100%;animation:papelAbre .45s cubic-bezier(.3,1.4,.5,1)}
+.papel-morse h4{font-family:'Abril Fatface',serif;font-weight:400;font-size:16px;margin:0 0 4px;color:var(--arandano)}
+.papel-morse .tabla-morse{margin-top:2px;font-size:12px;grid-template-columns:repeat(3,1fr);gap:1px 6px}
+.papel-morse .tabla-morse b{width:13px}
+.papel-morse .cerrar-papel{position:absolute;top:2px;right:8px;background:none;border:0;font-size:22px;line-height:1;cursor:pointer;color:var(--tinta)}
+.papel-morse.cerrando{animation:papelAbre .25s reverse forwards}
+@keyframes papelAbre{from{scale:.15;opacity:0}to{scale:1;opacity:1}}
 details summary{cursor:pointer;color:var(--nogal);font-size:14px}
 /* candado */
 .reto-candado{padding-top:20px}
@@ -2736,6 +2767,7 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
 
     /* ---- MORSE: una luz parpadea la palabra; escribirla ---- */
     morse: function (esc, r, fin) {
+      if (r.escondida) return RETOS.morseEscondido(esc, r, fin);
       var M = { A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--', N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..' };
       var palabra = normalizar(r.palabra), vivo = true, ronda = 0;
       var tabla = Object.keys(M).map(function (l) { return '<span><b>' + l + '</b>' + M[l].replace(/\./g, '•').replace(/-/g, '—') + '</span>'; }).join('');
@@ -2760,6 +2792,250 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
         vivo = false; exito(caja, fin); return true;
       }), pista('Punto = destello corto · raya = destello largo'));
       tocar();
+    },
+
+    /* ---- MORSE ESCONDIDO: una sala llena de cosas que se mueven; detrás de alguna hay un interruptor
+       que prende la guirnalda, y la guirnalda parpadea la palabra en Morse ---- */
+    morseEscondido: function (esc, r, fin) {
+      var M = { A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--', N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..' };
+      var palabra = normalizar(r.palabra), vivo = true, ronda = 0, prendida = false;
+      var tabla = Object.keys(M).map(function (l) { return '<span><b>' + l + '</b>' + M[l].replace(/\./g, '•').replace(/-/g, '—') + '</span>'; }).join('');
+      /* [ilustración, centro x %, y %, ancho %, 'abajo' = apoyada en y | 'arriba' = colgada desde y, giro°]
+         El orden es el de las capas: lo que va después queda encima. */
+      var COSAS = [
+        /* en la pared */
+        ['corona', 52, 12, 12, 'arriba'], ['sala/reloj-pared', 31, 22, 7, 'abajo'], ['sala/cuadro', 66, 33, 10, 'abajo', -3],
+        ['sala/cuadro', 6, 30, 8, 'abajo', 2], ['sala/calendario-pared', 31, 32, 5, 'arriba', -3], ['corona', 73, 22, 6, 'arriba'],
+        /* el árbol, en el piso a la izquierda (detrás está el interruptor de verdad) */
+        ['arbol', 16, 82, 21, 'abajo'],
+        /* repisa de arriba, del medio y de abajo */
+        ['sala/libros', 76, 14.8, 7, 'abajo', -4], ['bola-nieve', 82.5, 14.8, 7, 'abajo'], ['sala/radio', 89.5, 14.8, 7, 'abajo'],
+        ['sala/cascanueces', 79.5, 29.5, 3.5, 'abajo'], ['mono', 84.5, 29.5, 8, 'abajo'], ['sala/reno', 89.5, 29.5, 5, 'abajo'], ['esfera', 94.5, 29.5, 4.5, 'abajo'],
+        ['sala/tren', 78.5, 44.6, 7, 'abajo'], ['muneco-taza', 85, 44.6, 8, 'abajo'], ['sala/flor-pascua', 91, 44.6, 6, 'abajo'],
+        ['sala/cadena-papel', 83, 15.5, 18, 'arriba', -2], ['calcetin', 80, 45.6, 4, 'arriba', 6], ['calcetin', 93, 30.3, 3.5, 'arriba', -4],
+        /* sobre la repisa de la chimenea, apretadas */
+        ['sala/vela', 35.5, 38.4, 3.5, 'abajo'], ['nina-regalo', 40, 38.4, 7, 'abajo'], ['sala/farol', 45.5, 38.4, 4, 'abajo'],
+        ['sala/frasco-bastones', 50, 38.4, 3.5, 'abajo', 4], ['sala/casa-jengibre', 56, 38.4, 8, 'abajo'], ['jengibre', 63, 38.4, 9, 'abajo'],
+        ['sala/taza-cocoa', 68.5, 38.4, 5, 'abajo'],
+        /* colgadas de la chimenea */
+        ['cinta', 52, 40.5, 26, 'arriba'], ['calcetin', 66, 41.5, 6, 'arriba'], ['sala/bufanda', 38, 40, 7, 'arriba', 6], ['sala/mitones', 45, 41, 6, 'arriba', -5],
+        /* mesita: encima y en el entrepaño */
+        ['sala/canasta-pinas', 86, 59.2, 7, 'abajo'], ['sala/gato', 92.5, 59.2, 8, 'abajo'],
+        ['sala/cartas', 87.5, 74, 7, 'abajo', 8], ['sala/papel-regalo', 93, 74, 6, 'abajo', 12],
+        /* colgadas del techo y más cosas en la pared */
+        ['sala/cadena-papel', 50, 1, 22, 'arriba', 3], ['sala/muerdago', 40.5, 0, 5.5, 'arriba'], ['sala/calendario-pared', 66, 3, 6.5, 'arriba', 4],
+        /* en el piso, de atrás hacia adelante: el reguero */
+        ['sala/perchero', 32, 80, 8, 'abajo'], ['sala/lena', 37.5, 80, 7, 'abajo'], ['sala/pino-maceta', 67, 79, 5, 'abajo'],
+        ['sala/lampara', 73, 80, 5, 'abajo'], ['sala/guitarra', 78.5, 82, 6, 'abajo', -8], ['sala/regadera', 3, 86, 7, 'abajo', -6],
+        ['muneco', 41, 84, 5.5, 'abajo'], ['sala/luces-enredadas', 52, 84, 9, 'abajo'],
+        ['sala/regalos', 10, 90, 10, 'abajo'], ['sala/regalos-pila', 24, 88, 8, 'abajo'], ['sala/juegos', 29, 91, 7, 'abajo', -6],
+        ['sala/paraguero', 36, 89, 4.5, 'abajo', 5], ['sala/caballito', 76, 90, 10, 'abajo'], ['sala/cajas', 66, 92, 8, 'abajo'],
+        ['sala/caja-guirnalda', 45, 93, 11, 'abajo', -5], ['sala/banco', 52, 96, 7, 'abajo'], ['sala/tambor', 52, 84.2, 6, 'abajo', 8],
+        ['sala/patines', 60, 95, 8, 'abajo', 10], ['sala/oso', 17, 97, 8, 'abajo', 6], ['sala/cojin', 34, 97, 9, 'abajo', -10],
+        ['sala/canasta-lana', 5, 99.5, 9, 'abajo'], ['sala/cojines-manta', 23, 99.5, 10, 'abajo'], ['sala/galletas', 41, 99.5, 8, 'abajo', 4],
+        ['sala/trineo', 56, 99.5, 12, 'abajo', 6], ['sala/canasta-ropa', 69, 99.5, 11, 'abajo', -3],
+        ['sala/sillon', 89, 99.5, 15, 'abajo'], ['sala/oso', 88, 89, 6, 'abajo', -5], ['sala/pantuflas', 79, 99.5, 7, 'abajo', -8],
+        ['sala/regalos', 62, 99.5, 6, 'abajo', -4], ['sala/regalos-pila', 47.5, 99.5, 5, 'abajo', 5]
+      ];
+      /* interruptores de las luces del techo (en la pared, detrás del reloj, el cuadro, la casita de jengibre,
+         los calendarios, el perchero y la corona pequeña): [x %, y %, zona que prende] */
+      var SENUELOS = [[31, 15.7, 4], [66, 26.7, 0], [56, 32, 6], [66, 11, 2], [32, 67, 5], [31, 36.5, 1], [73, 27, 3]];
+      /* el papelito con el alfabeto Morse: detrás del sillón */
+      var NOTA = [89, 85];
+      /* zonas de luz: haces inclinados que salen de 7 focos del techo y cubren toda la sala */
+      var NZ = SENUELOS.length, ARRIBA = [], ABAJO = [];
+      for (var k = 0; k <= NZ; k++) {
+        var tx = k === 0 ? -70 : k === NZ ? 170 : k * 100 / NZ;
+        ARRIBA.push(tx); ABAJO.push(k === 0 ? -90 : k === NZ ? 190 : 50 + (tx - 50) * 1.4 + 9);
+      }
+      var focosHtml = '';
+      for (k = 0; k < NZ; k++) focosHtml += '<span class="foco-techo" style="left:' + (k * 100 / NZ + 50 / NZ) + '%"></span>';
+      var COLORES = ['var(--arandano)', 'var(--mostaza)', 'var(--pino)', '#7fb7c9', 'var(--papel)'];
+      var bombillos = '';
+      for (var b = 0; b < 11; b++) {
+        var x = 2 + b * 96 / 10, t = (x / 100) * 2 - 1;
+        bombillos += '<span class="bombillo" style="left:' + x + '%;top:' + (8 + 30 * (1 - t * t)) + '%;--c:' + COLORES[b % COLORES.length] + ';rotate:' + (t * -14) + 'deg"></span>';
+      }
+      var caja = tarjetaReto('morse', '<div class="sala"><div class="guirnalda">' + bombillos + '</div><button class="interruptor" aria-label="Interruptor" style="left:16%;top:52%"></button>' +
+        SENUELOS.map(function (p) { return '<button class="interruptor senuelo" aria-label="Interruptor" style="left:' + p[0] + '%;top:' + p[1] + '%"></button>'; }).join('') +
+        '<button class="nota-escondida" aria-label="Un papelito" style="left:' + NOTA[0] + '%;top:' + NOTA[1] + '%"></button>' +
+        '<canvas class="sala-luces"></canvas>' + focosHtml + '</div>');
+      var sala = $('.sala', caja), guir = $('.guirnalda', caja), inter = $('.interruptor:not(.senuelo)', caja), z = 60;
+      alLimpiar(function () { vivo = false; });
+
+      COSAS.forEach(function (c, i) {
+        var el = crear('div', 'sala-cosa', '<img src="ilustraciones/' + c[0] + '.png" alt="" draggable="false">');
+        el.style.left = (c[1] - c[3] / 2) + '%'; el.style.width = c[3] + '%';
+        if (c[4] === 'abajo') el.style.bottom = (100 - c[2]) + '%'; else el.style.top = c[2] + '%';
+        el.style.zIndex = 2 + i;
+        if (c[5]) el.style.rotate = c[5] + 'deg';
+        sala.append(el);
+        var x0, y0, l0, t0, movio;
+        el.addEventListener('pointerdown', function (e) {
+          e.preventDefault(); el.setPointerCapture(e.pointerId);
+          x0 = e.clientX; y0 = e.clientY; l0 = el.offsetLeft; t0 = el.offsetTop; movio = false;
+          el.style.top = t0 / sala.offsetHeight * 100 + '%'; el.style.bottom = 'auto';
+          el.classList.add('agarrada'); el.style.zIndex = 100 + (++z);
+        });
+        el.addEventListener('pointermove', function (e) {
+          if (!el.classList.contains('agarrada')) return;
+          var dx = e.clientX - x0, dy = e.clientY - y0;
+          if (!movio && Math.abs(dx) + Math.abs(dy) > 4) { movio = true; Sfx.papel(.3); }
+          var W = sala.offsetWidth, H = sala.offsetHeight;
+          el.style.left = Math.max(-el.offsetWidth * .5, Math.min(W - el.offsetWidth * .5, l0 + dx)) / W * 100 + '%';
+          el.style.top = Math.max(-el.offsetHeight * .5, Math.min(H - el.offsetHeight * .4, t0 + dy)) / H * 100 + '%';
+        });
+        function soltar() {
+          if (!el.classList.contains('agarrada')) return;
+          el.classList.remove('agarrada');
+          if (!movio) { el.classList.remove('toque'); void el.offsetWidth; el.classList.add('toque'); Sfx.pop(); }
+        }
+        el.addEventListener('pointerup', soltar); el.addEventListener('pointercancel', soltar);
+      });
+
+      function tocar() {
+        var mia = ++ronda, seq = [], u = 280;
+        palabra.split('').forEach(function (l) { (M[l] || '').split('').forEach(function (s) { seq.push([true, s === '.' ? u : u * 3]); seq.push([false, u]); }); seq.push([false, u * 3]); });
+        seq.push([false, u * 6]);
+        var i = 0;
+        guir.classList.remove('on');
+        diaTimeout(function paso() {
+          if (!vivo || !prendida || mia !== ronda) return;
+          if (i >= seq.length) {   /* una sola vez: para verlo de nuevo hay que apagar y prender el interruptor */
+            guir.classList.remove('on');
+            pst.textContent = 'Las luces se quedaron quietas… apaga y prende el interruptor para verlas otra vez.';
+            return;
+          }
+          guir.classList.toggle('on', seq[i][0]);
+          diaTimeout(paso, seq[i++][1]);
+        }, 900);
+      }
+      var focos = caja.querySelectorAll('.foco-techo');
+      /* ---- la penumbra se pinta en un canvas: una capa oscura a la que se le recortan los haces prendidos.
+         Los haces se dibujan juntos y se difuminan juntos, así que solo hay degradado donde una zona con luz
+         toca una a oscuras; todo apagado = oscuridad pareja, todo prendido = sala limpia. ---- */
+      var lienzo = $('.sala-luces', caja), nivel = [], meta = [];
+      for (k = 0; k < NZ; k++) { nivel.push(0); meta.push(0); }
+      var capaHaz = document.createElement('canvas'), capaSuave = document.createElement('canvas'), capaBrillo = document.createElement('canvas');
+      var conFiltro = typeof capaSuave.getContext('2d').filter === 'string';
+      function prendidas() { return meta.filter(function (v) { return v === 1; }).length; }
+      function pintar() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var W = Math.round(sala.clientWidth * dpr), H = Math.round(sala.clientHeight * dpr);
+        if (!W || !H) return;
+        if (lienzo.width !== W) lienzo.width = W;
+        if (lienzo.height !== H) lienzo.height = H;
+        var B = Math.max(4, W * .03), P = Math.ceil(B * 3), sc = conFiltro ? 1 : Math.min(1, 2 / B);
+        /* 1) los haces prendidos, nítidos, con margen alrededor para que el difuminado no oscurezca los bordes */
+        capaHaz.width = Math.ceil((W + 2 * P) * sc); capaHaz.height = Math.ceil((H + 2 * P) * sc);
+        var h = capaHaz.getContext('2d');
+        h.globalCompositeOperation = 'lighter';   /* sumados: dos haces vecinos prendidos no dejan costura */
+        for (var i = 0; i < NZ; i++) {
+          if (nivel[i] <= 0) continue;
+          h.fillStyle = 'rgba(255,255,255,' + nivel[i] + ')';
+          h.beginPath();
+          [[i, -.3], [i + 1, -.3], [i + 1, 1.3], [i, 1.3]].forEach(function (q, j) {
+            var X = (ARRIBA[q[0]] + (ABAJO[q[0]] - ARRIBA[q[0]]) * q[1]) / 100 * W, Y = q[1] * H;
+            h[j ? 'lineTo' : 'moveTo']((X + P) * sc, (Y + P) * sc);
+          });
+          h.fill();
+        }
+        /* 2) difuminados todos juntos */
+        capaSuave.width = W + 2 * P; capaSuave.height = H + 2 * P;
+        var sv = capaSuave.getContext('2d');
+        sv.imageSmoothingEnabled = true; sv.imageSmoothingQuality = 'high';
+        if (conFiltro) sv.filter = 'blur(' + B + 'px)';
+        sv.drawImage(capaHaz, 0, 0, W + 2 * P, H + 2 * P);
+        /* 3) oscuridad con los haces recortados */
+        var c = lienzo.getContext('2d');
+        c.globalCompositeOperation = 'source-over';
+        c.clearRect(0, 0, W, H);
+        c.fillStyle = 'rgba(12,9,24,.86)'; c.fillRect(0, 0, W, H);
+        c.globalCompositeOperation = 'destination-out';
+        c.drawImage(capaSuave, -P, -P);
+        /* 4) un brillo cálido que baja desde los focos, solo donde hay luz */
+        capaBrillo.width = W; capaBrillo.height = H;
+        var g = capaBrillo.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, H * .8);
+        gr.addColorStop(0, 'rgba(255,214,140,.26)'); gr.addColorStop(1, 'rgba(255,214,140,0)');
+        g.fillStyle = gr; g.fillRect(0, 0, W, H);
+        g.globalCompositeOperation = 'destination-in';
+        g.drawImage(capaSuave, -P, -P);
+        c.globalCompositeOperation = 'source-over';
+        c.drawImage(capaBrillo, 0, 0);
+      }
+      var animando = false;
+      function animar() {
+        if (animando) return;
+        animando = true;
+        var antes = null;
+        diaRaf(function paso(t) {
+          var dt = antes === null ? 16 : Math.min(60, t - antes), listo = true;
+          antes = t;
+          for (var i = 0; i < NZ; i++) {
+            var d = meta[i] - nivel[i];
+            if (!d) continue;
+            var st = dt / 380;
+            nivel[i] = Math.abs(d) <= st ? meta[i] : nivel[i] + (d > 0 ? st : -st);
+            if (nivel[i] !== meta[i]) listo = false;
+          }
+          pintar();
+          if (listo) animando = false; else diaRaf(paso);
+        });
+      }
+      if (window.ResizeObserver) {
+        var vigia = new ResizeObserver(function () { pintar(); });
+        vigia.observe(sala);
+        alLimpiar(function () { vigia.disconnect(); });
+      } else {
+        window.addEventListener('resize', pintar);
+        alLimpiar(function () { window.removeEventListener('resize', pintar); });
+      }
+      function apagarGuirnalda() {
+        prendida = false; ronda++;
+        inter.classList.remove('on'); guir.classList.remove('on');
+      }
+      inter.addEventListener('click', function () {
+        if (!prendida && prendidas() < NZ) {
+          inter.classList.remove('trabado'); void inter.offsetWidth; inter.classList.add('trabado'); Sfx.pop();
+          pst.textContent = 'El interruptor no se mueve… quizá primero hay que prender todas las luces del cuarto.';
+          return;
+        }
+        prendida = !prendida;
+        inter.classList.toggle('on', prendida);
+        Sfx.clic();
+        if (prendida) { pst.textContent = 'Las luces hablan: destello corto = punto, largo = raya'; tocar(); }
+        else { ronda++; guir.classList.remove('on'); }
+      });
+      caja.querySelectorAll('.senuelo').forEach(function (s, i) {
+        var zona = SENUELOS[i][2];
+        s.addEventListener('click', function () {
+          var on = s.classList.toggle('on'); Sfx.clic();
+          meta[zona] = on ? 1 : 0; animar(); focos[zona].classList.toggle('prendido', on);
+          if (!on && prendida) apagarGuirnalda();
+          var n = prendidas();
+          pst.textContent = n === NZ ? 'Todas las luces del cuarto están prendidas.' : 'Luces del cuarto: ' + n + ' de ' + NZ + ' prendidas.';
+        });
+      });
+      /* el papelito: al encontrarlo se abre abajo a la derecha con el alfabeto */
+      var papel = null;
+      function abrirPapel() {
+        if (papel) return;
+        papel = crear('div', 'papel-morse', '<button class="cerrar-papel" aria-label="Cerrar">×</button><h4>Alfabeto Morse</h4>' +
+          '<div class="tabla-morse">' + tabla + '</div>');
+        document.body.append(papel);
+        Sfx.papel(.5);
+        $('.cerrar-papel', papel).addEventListener('click', function () {
+          var p = papel; papel = null; p.classList.add('cerrando');
+          setTimeout(function () { p.remove(); }, 260);
+        });
+      }
+      $('.nota-escondida', caja).addEventListener('click', abrirPapel);
+      alLimpiar(function () { if (papel) papel.remove(); papel = null; });
+      var pst = pista(r.pista || 'Está muy oscuro… busca cómo prender las luces. Puedes mover las cosas.');
+      esc.append(caja, campoRespuesta('¿Qué palabra dicen las luces?', function (v) {
+        if (normalizar(v) !== palabra) return false;
+        vivo = false; guir.classList.add('on'); exito(caja, fin); return true;
+      }), pst);
     },
 
     /* ---- CANDADO: girar los números hasta la combinación ---- */

@@ -131,10 +131,10 @@ var DIAS = [
 
    {
     titulo: 'Luces que hablan',
-    musica: '',
-    reto: { tipo: 'morse', palabra: 'BAILA' },
+    musica: 'https://www.youtube.com/watch?v=QD0aSAe67CI',
+    reto: { tipo: 'morse', palabra: 'DICIEMBRE', escondida: true },
     premio: { tipo: 'cancion', cancion: 'Nuestra canción', artista: 'Tu artista favorito', audio: '', enlace: '', texto: 'Cada vez que la escucho pienso en ti.' },
-    bandera: { codigo: 'BANDERA{punto-raya-punto}', donde: 'titulo' }
+    bandera: { codigo: 'BANDERA{ON-OFF}', donde: 'titulo' }
   },
    {
     titulo: 'A oscuras',
