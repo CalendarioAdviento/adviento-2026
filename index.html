@@ -2787,7 +2787,7 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
         })();
       }
       $('.repetir', caja).addEventListener('click', function () { if (vivo) { foco.classList.remove('on'); tocar(); } });
-      esc.append(caja, campoRespuesta('¿Qué palabra dicen las luces?', function (v) {
+      esc.append(caja, campoRespuesta('¿Qué palabra encontraste?', function (v) {
         if (normalizar(v) !== palabra) return false;
         vivo = false; exito(caja, fin); return true;
       }), pista('Punto = destello corto · raya = destello largo'));
@@ -3369,10 +3369,10 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
       t.innerHTML = '<small>¡BANDERA ENCONTRADA!</small><code>' + b.codigo + '</code>' + (letra ? '<p>Te da la letra <b>' + letra + '</b> para la bóveda</p>' : '') + '<p class="nota">Ya quedó guardada en tu libreta.</p>';
     } else {
       var textos = {
-        titulo: 'La bandera de hoy se escondió en el <b>título de la pestaña</b> del navegador. Mírala bien…',
-        consola: 'La bandera de hoy está en la <b>consola del navegador</b>. Ábrela con F12 (o clic derecho → Inspeccionar → Consola).',
-        invisible: 'La bandera de hoy está escrita en esta página… con <b>tinta invisible</b>. Prueba seleccionar todo (Ctrl + A).',
-        mundo: 'La bandera de hoy está en el <b>mundo real</b>. ' + (b.pista || ''),
+        titulo: 'La bandera de hoy está a simple vista, <b>pero búscala bien.</b>',
+        consola: 'No sé dónde está la bandera, habrá que inspeccionar.',
+        invisible: '<i>Lo esencial es invisible a los ojos</i>.',
+        mundo: 'La bandera de hoy <b>no la vas a encontrar acá</b>. ' + (b.pista || ''),
         carta: 'La bandera de hoy está <b>escondida en la carta</b>.',
         foto: 'La bandera de hoy está <b>escondida en la foto</b>. Búscala bien…'
       };

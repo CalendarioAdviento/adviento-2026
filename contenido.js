@@ -130,18 +130,11 @@ var DIAS = [
   },
 
    {
-    titulo: 'Luces que hablan',
+    titulo: 'Prende las luces',
     musica: 'https://www.youtube.com/watch?v=QD0aSAe67CI',
     reto: { tipo: 'morse', palabra: 'DICIEMBRE', escondida: true },
-    premio: { tipo: 'cancion', cancion: 'Nuestra canción', artista: 'Tu artista favorito', audio: '', enlace: '', texto: 'Cada vez que la escucho pienso en ti.' },
+    premio: { tipo: 'carta', texto: 'Tu camino y mi camino\nAhora serán el mismo\nAunque parece un imprevisto\nTiene todo de divino\n\nMientras más tuyo me siento\nY tú más te sientes mía\nEn esta y en la otra vida\nNos queremos aún más lento\n\nTe prometo mi amor\nQue estaremos para siempre\nViviendo juntos los diciembres\nY aprendiendo del creador' },
     bandera: { codigo: 'BANDERA{ON-OFF}', donde: 'titulo' }
-  },
-   {
-    titulo: 'A oscuras',
-    musica: '',
-    reto: { tipo: 'linterna', imagen: '', mensaje: 'la palabra secreta es CHOCOLATE', respuesta: 'CHOCOLATE' },
-    premio: { tipo: 'foto', foto: '', pie: 'Esa tarde', texto: 'Una de mis fotos favoritas de nosotros.' },
-    bandera: { codigo: 'BANDERA{luz-en-la-oscuridad}', donde: 'consola' }
   },
    {
     titulo: 'Sopa de letras',
@@ -149,6 +142,13 @@ var DIAS = [
     reto: { tipo: 'sopa', palabras: ['ABRAZO', 'BESO', 'NIEVE', 'REGALO', 'AMOR'], tam: 10 },
     premio: { tipo: 'carta', saludo: 'Mi vida:', texto: 'Hoy solo quiero recordarte lo mucho que te admiro.\nEres increíble, aunque a veces no lo veas.' },
     bandera: { codigo: 'BANDERA{letra-por-letra}', donde: 'invisible' }
+  },
+   {
+    titulo: 'A oscuras',
+    musica: '',
+    reto: { tipo: 'linterna', imagen: '', mensaje: 'la palabra secreta es CHOCOLATE', respuesta: 'CHOCOLATE' },
+    premio: { tipo: 'foto', foto: '', pie: 'Esa tarde', texto: 'Una de mis fotos favoritas de nosotros.' },
+    bandera: { codigo: 'BANDERA{luz-en-la-oscuridad}', donde: 'consola' }
   },
    {
     titulo: 'El candado',
