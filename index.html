@@ -656,12 +656,17 @@ details summary{cursor:pointer;color:var(--nogal);font-size:14px}
 .oscuridad{position:absolute;inset:0;background:radial-gradient(circle 70px at var(--lx) var(--ly),transparent 0 60%,rgba(20,15,10,.985) 100%)}
 .lienzo-linterna.luz .oscuridad{opacity:0;transition:opacity .8s}
 /* sopa de letras */
-.rejilla{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:min(460px,86vw)}
-.cel{aspect-ratio:1;border:1px solid var(--lino);background:var(--papel);font-family:'Alfa Slab One',serif;font-size:clamp(12px,2.4vw,18px);cursor:pointer;padding:0}
+/* la rejilla se ajusta al ancho de la tarjeta; con muchas casillas se encogen las casillas y la letra, nunca se desborda */
+.rejilla{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(1px,calc(30px / var(--n)),2px);width:100%;max-width:max(460px,calc(var(--n) * 19px));margin:0 auto;container-type:inline-size}
+.cel{aspect-ratio:1;min-width:0;border:1px solid var(--lino);background:var(--papel);font-family:'Alfa Slab One',serif;font-size:clamp(12px,2.4vw,18px);font-size:min(18px,calc(100cqw / var(--n) * .56));line-height:1;cursor:pointer;padding:0;display:grid;place-items:center;overflow:hidden}
 .cel.sel{background:var(--mostaza)}
 .cel.hallada{background:var(--pino);color:var(--papel)}
 .lista-sopa{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;list-style:none;padding:0;margin:0;font-family:'Alfa Slab One',serif}
 .lista-sopa li.hallada{text-decoration:line-through;color:var(--pino)}
+.lista-sopa.con-pistas{flex-direction:column;align-items:flex-start;gap:6px;font-family:inherit;font-size:16px;list-style:decimal;padding-left:1.4em;text-align:left}
+.lista-sopa.con-pistas li.hallada{text-decoration-thickness:1.5px}
+.lista-sopa .dicha{display:none;font-family:'Alfa Slab One',serif;font-size:13px;margin-left:6px;text-decoration:none}
+.lista-sopa li.hallada .dicha{display:inline-block}
 /* deslizante */
 .tablero-piezas{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(400px,80vw);aspect-ratio:1;background:var(--tinta);border:3px solid var(--tinta)}
 .pieza{border:0;padding:0;cursor:pointer;background-color:var(--lino);background-size:calc(var(--n) * 100%) calc(var(--n) * 100%)}
@@ -3073,11 +3078,17 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
     /* ---- SOPA DE LETRAS: tocar la primera y la última letra de cada palabra ---- */
     sopa: function (esc, r, fin) {
       var N = r.tam || 10, AB = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', g = [], i, j;
-      var palabras = r.palabras.map(normalizar).filter(function (p) { return p.length <= N; });
+      /* cada palabra puede ser 'ABRAZO', una frase 'TE QUIERO MUCHO' (se esconde sin espacios)
+         o { buscar: 'ABRAZO', pista: 'Lo que te doy cuando llegas' } (se muestra la pista y se esconde lo de buscar) */
+      var items = r.palabras.map(function (x) {
+        var o = typeof x === 'string' ? { buscar: x } : x, b = o.buscar || o.palabra || '';
+        return { p: normalizar(b), texto: o.pista || b, conPista: !!o.pista };
+      }).filter(function (o) { return o.p && o.p.length <= N; });
+      var palabras = items.map(function (o) { return o.p; }), conPistas = items.some(function (o) { return o.conPista; });
       for (i = 0; i < N; i++) { g.push([]); for (j = 0; j < N; j++) g[i].push(''); }
       var dirs = [[0, 1], [1, 0], [1, 1], [-1, 1]], ubic = {};
       palabras.forEach(function (p) {
-        for (var t = 0; t < 400; t++) {
+        for (var t = 0; t < 3000; t++) {
           var d = dirs[Math.floor(Math.random() * dirs.length)], f = Math.floor(Math.random() * N), c = Math.floor(Math.random() * N), ok = true;
           for (var k = 0; k < p.length; k++) { var y = f + d[0] * k, x = c + d[1] * k; if (y < 0 || y >= N || x >= N || (g[y][x] && g[y][x] !== p[k])) { ok = false; break; } }
           if (!ok) continue;
@@ -3086,7 +3097,10 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
         }
       });
       for (i = 0; i < N; i++) for (j = 0; j < N; j++) if (!g[i][j]) g[i][j] = AB[Math.floor(Math.random() * 26)];
-      var caja = tarjetaReto('sopa', '<div class="rejilla"></div><ul class="lista-sopa">' + palabras.map(function (p) { return '<li data-p="' + p + '">' + p + '</li>'; }).join('') + '</ul>');
+      items = items.filter(function (o) { return ubic[o.p]; });   /* por si alguna no cupo */
+      var caja = tarjetaReto('sopa', '<div class="rejilla"></div><' + (conPistas ? 'ol' : 'ul') + ' class="lista-sopa' + (conPistas ? ' con-pistas' : '') + '">' + items.map(function (o) {
+        return '<li data-p="' + o.p + '">' + o.texto + (o.conPista ? '<span class="dicha">' + o.p + '</span>' : '') + '</li>';
+      }).join('') + '</' + (conPistas ? 'ol' : 'ul') + '>');
       var rej = $('.rejilla', caja), primera = null, halladas = 0;
       rej.style.setProperty('--n', N);
       for (i = 0; i < N; i++) for (j = 0; j < N; j++) { var cel = crear('button', 'cel', g[i][j]); cel.dataset.f = i; cel.dataset.c = j; rej.append(cel); }

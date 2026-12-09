@@ -138,10 +138,21 @@ var DIAS = [
   },
    {
     titulo: 'Sopa de letras',
-    musica: '',
-    reto: { tipo: 'sopa', palabras: ['ABRAZO', 'BESO', 'NIEVE', 'REGALO', 'AMOR'], tam: 10 },
+    musica: 'https://www.youtube.com/watch?v=ieBvA3kMJB4',
+    reto: { tipo: 'sopa', palabras: [
+      {pista: 'Equipo del que eres hincha', buscar: 'millonarios'},
+      {pista: 'Una canción de TQL', buscar: 'parasiempre'},
+      {pista: 'Horas de frustración y trabajo en equipo', buscar: 'overcooked'},
+      {pista: 'Nunca lo podemos terminar', buscar: 'nomiresarriba'},
+      {pista: 'Nos salimos de la sala', buscar: 'juanadearco'},
+      {pista: 'Siempre pierdo', buscar: 'piedrapapelotijera'},
+      {pista: 'En vivo y juntos', buscar: 'morat'},
+      {pista: 'Mi primer regalo de cumple', buscar: 'pie'},
+      {pista: '6 meses', buscar: 'picnic'},
+      {pista: 'Zoológico', buscar: 'jaimeduque'}
+    ], tam: 37 },
     premio: { tipo: 'carta', saludo: 'Mi vida:', texto: 'Hoy solo quiero recordarte lo mucho que te admiro.\nEres increíble, aunque a veces no lo veas.' },
-    bandera: { codigo: 'BANDERA{letra-por-letra}', donde: 'invisible' }
+    bandera: { codigo: 'BANDERA{UBICAR}', donde: 'invisible' }
   },
    {
     titulo: 'A oscuras',
