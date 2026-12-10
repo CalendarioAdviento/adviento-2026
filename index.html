@@ -637,6 +637,54 @@ button{font:inherit;color:inherit}
 .papel-morse .cerrar-papel{position:absolute;top:2px;right:8px;background:none;border:0;font-size:22px;line-height:1;cursor:pointer;color:var(--tinta)}
 .papel-morse.cerrando{animation:papelAbre .25s reverse forwards}
 @keyframes papelAbre{from{scale:.15;opacity:0}to{scale:1;opacity:1}}
+/* cuarto de escape: bolsillo, cosas escondidas y acercamientos */
+.reto.escape{width:min(760px,96vw)}
+.escape .sala{container-type:inline-size;--lx:50%;--ly:55%}
+.escape-oscuro{position:absolute;inset:0;z-index:800;pointer-events:none;background:rgba(9,7,18,.97);
+  -webkit-mask-image:radial-gradient(circle 12cqw at var(--lx) var(--ly),transparent 50%,#000 100%),radial-gradient(circle 11cqw at 51.5% 68%,rgba(0,0,0,.55) 0,#000 100%);
+  mask-image:radial-gradient(circle 12cqw at var(--lx) var(--ly),transparent 50%,#000 100%),radial-gradient(circle 11cqw at 51.5% 68%,rgba(0,0,0,.55) 0,#000 100%);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.escape-haz{position:absolute;inset:0;z-index:801;pointer-events:none;background:radial-gradient(circle 12cqw at var(--lx) var(--ly),rgba(255,232,170,.16),rgba(255,232,170,0) 80%)}
+.sala.usando,.sala.usando .sala-cosa{cursor:crosshair}
+.bolsillo{display:flex;align-items:center;gap:10px;width:min(720px,92vw);padding:6px 10px;border:2.5px dashed var(--nogal);border-radius:6px;background:rgba(217,203,181,.35)}
+.bolsillo-tit{font-family:'Abril Fatface',serif;color:var(--arandano);font-size:16px}
+.huecos{display:flex;gap:8px;flex-wrap:wrap;min-height:48px;align-items:center}
+.huecos .vacio{color:var(--nogal);font-style:italic;font-size:14px}
+.hueco{width:48px;height:48px;padding:4px;border:2.5px solid var(--tinta);border-radius:6px;background:var(--papel);cursor:pointer;box-shadow:2px 2px 0 rgba(35,31,28,.3);transition:translate .12s,background .12s}
+.hueco img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.hueco:hover{translate:0 -2px}
+.hueco.elegido{background:var(--mostaza);translate:0 -4px;box-shadow:3px 5px 0 rgba(35,31,28,.35)}
+.hueco.nuevo{animation:pop .5s cubic-bezier(.3,1.4,.5,1)}
+.escondido{position:absolute;z-index:1;translate:-50% -50%;padding:0;border:0;background:none;cursor:pointer}
+.escondido img{display:block;width:100%;pointer-events:none;filter:drop-shadow(2px 2px 0 rgba(35,31,28,.3))}
+.escondido.cae{z-index:400;animation:caeAlPiso .9s cubic-bezier(.5,0,.75,0) both,temblor .35s .9s}
+.escondido.recogido{transition:scale .3s,opacity .3s;scale:1.6;opacity:0;pointer-events:none}
+@keyframes caeAlPiso{from{translate:-50% -720%}to{translate:-50% -50%}}
+.sala-zoom{position:absolute;inset:0;z-index:950;background:rgba(35,31,28,.45);display:grid;place-items:center;container-type:size}
+.zoom-caja{position:relative;background:var(--papel);border:3px solid var(--tinta);box-shadow:5px 6px 0 rgba(35,31,28,.4);padding:10px 18px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;max-height:94%;animation:papelAbre .3s cubic-bezier(.3,1.4,.5,1)}
+.zoom-caja h4{font-family:'Abril Fatface',serif;font-weight:400;font-size:18px;margin:0;color:var(--arandano)}
+.zoom-caja .cerrar-papel{position:absolute;top:2px;right:8px;background:none;border:0;font-size:22px;line-height:1;cursor:pointer;color:var(--tinta)}
+.reloj-cara{position:relative;width:min(150px,52cqh);aspect-ratio:1;border-radius:50%;border:4px solid var(--tinta);background:var(--papel);box-shadow:inset 0 0 0 6px var(--mostaza)}
+.reloj-cara .marca{position:absolute;left:50%;top:0;width:0;height:50%;transform-origin:50% 100%}
+.reloj-cara .marca::before{content:"";position:absolute;left:-2px;top:9%;width:4px;height:12%;background:var(--tinta);border-radius:2px}
+.reloj-cara .aguja{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;translate:-50% 0;background:var(--tinta);border-radius:3px 3px 0 0;transition:rotate .2s}
+.reloj-cara .aguja.hora{width:6px;height:26%}
+.reloj-cara .aguja.min{width:4px;height:38%;background:var(--arandano)}
+.reloj-cara .eje{position:absolute;left:50%;top:50%;width:12px;height:12px;translate:-50% -50%;border-radius:50%;background:var(--tinta)}
+.reloj-ctrl,.fuerte-ruedas{display:flex;align-items:center;gap:6px;font-size:14px}
+.reloj-ctrl span{margin-left:6px}
+.reloj-ctrl button,.fuerte-rueda button{border:2px solid var(--tinta);background:var(--lino);border-radius:4px;cursor:pointer;font-size:13px;padding:2px 7px}
+.fuerte-rueda{display:flex;flex-direction:column;align-items:center;gap:3px}
+.fuerte-rueda span{font-family:'Alfa Slab One',serif;font-size:26px;width:44px;text-align:center;background:var(--pino);color:var(--papel);border:3px solid var(--tinta);border-radius:6px}
+.zoom-caja.sacudir{animation:temblor .4s}
+.papel-nota{width:min(250px,66vw)}
+.papel-nota p{margin:4px 0;font-size:15px;line-height:1.35}
+.papel-nota .acertijo{margin:4px 0;padding-left:1.3em;font-size:14.5px;line-height:1.35}
+.papel-nota .acertijo li{margin:3px 0}
+.papel-nota .cuenta{display:flex;justify-content:center;gap:12px;margin:6px 0}
+.papel-nota .cuenta span{display:flex;align-items:center;gap:3px}
+.papel-nota .cuenta img{height:42px;width:auto}
+.papel-nota .cuenta b{font-family:'Alfa Slab One',serif;font-size:20px;color:var(--arandano)}
 details summary{cursor:pointer;color:var(--nogal);font-size:14px}
 /* candado */
 .reto-candado{padding-top:20px}
@@ -1405,6 +1453,24 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
       iris: function (dur) { if (!listo()) return; ruido(Math.min(dur || .5, 1.2), { f: 900, hasta: 240, q: .9, vol: .07, ataque: .02 }); },
       /* cuenta regresiva: el pitido de la película */
       pitido: function () { if (!listo()) return; tono(1000, .09, { vol: .14 }); },
+      /* cajita de música: "Noche de paz" con timbre de peine metálico; devuelve cuánto dura en ms */
+      cajita: function () {
+        var N = [[784, 1.5], [880, .5], [784, 1], [659, 3], [784, 1.5], [880, .5], [784, 1], [659, 3], [1175, 2], [1175, 1], [988, 3], [1047, 2], [1047, 1], [784, 3]], u = .3, c = 0;
+        if (!listo()) return 6000;
+        N.forEach(function (n) {
+          tono(n[0], 1.4, { vol: .12, cuando: c }); tono(n[0] * 3, .25, { vol: .025, cuando: c });
+          c += n[1] * u * (.96 + Math.random() * .08);
+        });
+        return c * 1000 + 600;
+      },
+      /* reloj que da la hora */
+      campanada: function () { if (!listo()) return; [0, .55].forEach(function (c, i) { tono(i ? 659 : 784, 1.6, { tipo: 'triangle', vol: .13, cuando: c }); tono(i ? 1318 : 1568, .5, { vol: .03, cuando: c }); }); },
+      /* disco rayado del gramófono */
+      rayado: function () {
+        if (!listo()) return;
+        ruido(2.2, { filtro: 'highpass', f: 3000, vol: .05, ataque: .05 });
+        for (var k = 0; k < 6; k++) { tono(523, .22, { tipo: 'triangle', vol: .07, cuando: k * .36 }); tono(659, .12, { tipo: 'triangle', vol: .05, cuando: k * .36 + .18 }); ruido(.02, { f: 1500, vol: .2, cuando: k * .36 + .33 }); }
+      },
       /* el viaje: viento que crece, traqueteo del proyector y la puerta que se abre a la mitad */
       viaje: function (ms) {
         if (!listo()) return;
@@ -2068,6 +2134,8 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
       var hecho = false;
       var finReto = function () {
         if (hecho) return; hecho = true;
+        /* las hojas de pista flotantes (alfabeto Morse, notas del cuarto de escape) se cierran al pasar al premio */
+        document.querySelectorAll('.papel-morse').forEach(function (p) { p.classList.add('cerrando'); setTimeout(function () { p.remove(); }, 260); });
         if (!d.premio) return mostrarBandera(esc, n, d, finTodo);
         esc.classList.add('cambio');
         diaTimeout(function () { esc.classList.remove('cambio'); correrPremio(); }, 420);
@@ -2481,7 +2549,7 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
      ===================================================================== */
   var NOMBRE_RETO = { quiz: 'Cuestionario', memoria: 'Memoria', ahorcado: 'Ahorcado', cifrado: 'Mensaje cifrado', morse: 'Código Morse',
     candado: 'Candado', linterna: 'Linterna', sopa: 'Sopa de letras', deslizante: 'Rompecabezas', laberinto: 'Laberinto',
-    atrapa: 'Atrapa los regalos', simon: 'Simón dice', mision: 'Misión secreta', ordena: 'Ordena la historia', pasos: 'Búsqueda del tesoro', boveda: 'La bóveda' };
+    atrapa: 'Atrapa los regalos', simon: 'Simón dice', mision: 'Misión secreta', ordena: 'Ordena la historia', pasos: 'Búsqueda del tesoro', boveda: 'La bóveda', escape: 'Cuarto de escape' };
   var ILUS_MEMORIA = ['calcetin', 'bola-nieve', 'jengibre', 'esfera', 'arbol', 'muneco-taza'].map(function (n) { return 'ilustraciones/' + n + '.png'; });
 
   function normalizar(t) { return String(t || '').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Z0-9Ñ]/g, ''); }
@@ -2523,6 +2591,45 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
       else { mensaje(m, 'Casi… inténtalo otra vez', false); f.classList.remove('sacudir'); void f.offsetWidth; f.classList.add('sacudir'); }
     });
     return f;
+  }
+
+  /* Llena una .sala con cosas que se arrastran. cosas: [ilustración, x %, y %, ancho %, 'abajo'|'arriba', giro°, id].
+     Al tocar una cosa sin moverla se llama alTocar(id, el). Devuelve { id: elemento } de las que tienen id. */
+  function poblarSala(sala, cosas, alTocar) {
+    var z = 60, porId = {};
+    cosas.forEach(function (c, i) {
+      var el = crear('div', 'sala-cosa', '<img src="ilustraciones/' + c[0] + '.png" alt="" draggable="false">');
+      el.style.left = (c[1] - c[3] / 2) + '%'; el.style.width = c[3] + '%';
+      if (c[4] === 'abajo') el.style.bottom = (100 - c[2]) + '%'; else el.style.top = c[2] + '%';
+      el.style.zIndex = 2 + i;
+      if (c[5]) el.style.rotate = c[5] + 'deg';
+      if (c[6]) { porId[c[6]] = el; el.dataset.id = c[6]; }
+      sala.append(el);
+      var x0, y0, l0, t0, movio;
+      el.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); el.setPointerCapture(e.pointerId);
+        x0 = e.clientX; y0 = e.clientY; l0 = el.offsetLeft; t0 = el.offsetTop; movio = false;
+        el.style.top = t0 / sala.offsetHeight * 100 + '%'; el.style.bottom = 'auto';
+        el.classList.add('agarrada'); el.style.zIndex = 100 + (++z);
+      });
+      el.addEventListener('pointermove', function (e) {
+        if (!el.classList.contains('agarrada')) return;
+        var dx = e.clientX - x0, dy = e.clientY - y0;
+        if (!movio && Math.abs(dx) + Math.abs(dy) > 4) { movio = true; Sfx.papel(.3); }
+        var W = sala.offsetWidth, H = sala.offsetHeight;
+        el.style.left = Math.max(-el.offsetWidth * .5, Math.min(W - el.offsetWidth * .5, l0 + dx)) / W * 100 + '%';
+        el.style.top = Math.max(-el.offsetHeight * .5, Math.min(H - el.offsetHeight * .4, t0 + dy)) / H * 100 + '%';
+      });
+      function soltar() {
+        if (!el.classList.contains('agarrada')) return;
+        el.classList.remove('agarrada');
+        if (movio) return;
+        el.classList.remove('toque'); void el.offsetWidth; el.classList.add('toque');
+        if (alTocar) alTocar(c[6] || null, el, c[0]); else Sfx.pop();
+      }
+      el.addEventListener('pointerup', soltar); el.addEventListener('pointercancel', soltar);
+    });
+    return porId;
   }
 
   var RETOS = {
@@ -2868,35 +2975,7 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
       var sala = $('.sala', caja), guir = $('.guirnalda', caja), inter = $('.interruptor:not(.senuelo)', caja), z = 60;
       alLimpiar(function () { vivo = false; });
 
-      COSAS.forEach(function (c, i) {
-        var el = crear('div', 'sala-cosa', '<img src="ilustraciones/' + c[0] + '.png" alt="" draggable="false">');
-        el.style.left = (c[1] - c[3] / 2) + '%'; el.style.width = c[3] + '%';
-        if (c[4] === 'abajo') el.style.bottom = (100 - c[2]) + '%'; else el.style.top = c[2] + '%';
-        el.style.zIndex = 2 + i;
-        if (c[5]) el.style.rotate = c[5] + 'deg';
-        sala.append(el);
-        var x0, y0, l0, t0, movio;
-        el.addEventListener('pointerdown', function (e) {
-          e.preventDefault(); el.setPointerCapture(e.pointerId);
-          x0 = e.clientX; y0 = e.clientY; l0 = el.offsetLeft; t0 = el.offsetTop; movio = false;
-          el.style.top = t0 / sala.offsetHeight * 100 + '%'; el.style.bottom = 'auto';
-          el.classList.add('agarrada'); el.style.zIndex = 100 + (++z);
-        });
-        el.addEventListener('pointermove', function (e) {
-          if (!el.classList.contains('agarrada')) return;
-          var dx = e.clientX - x0, dy = e.clientY - y0;
-          if (!movio && Math.abs(dx) + Math.abs(dy) > 4) { movio = true; Sfx.papel(.3); }
-          var W = sala.offsetWidth, H = sala.offsetHeight;
-          el.style.left = Math.max(-el.offsetWidth * .5, Math.min(W - el.offsetWidth * .5, l0 + dx)) / W * 100 + '%';
-          el.style.top = Math.max(-el.offsetHeight * .5, Math.min(H - el.offsetHeight * .4, t0 + dy)) / H * 100 + '%';
-        });
-        function soltar() {
-          if (!el.classList.contains('agarrada')) return;
-          el.classList.remove('agarrada');
-          if (!movio) { el.classList.remove('toque'); void el.offsetWidth; el.classList.add('toque'); Sfx.pop(); }
-        }
-        el.addEventListener('pointerup', soltar); el.addEventListener('pointercancel', soltar);
-      });
+      poblarSala(sala, COSAS);
 
       function tocar() {
         var mia = ++ronda, seq = [], u = 280;
@@ -3041,6 +3120,305 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
         if (normalizar(v) !== palabra) return false;
         vivo = false; guir.classList.add('on'); exito(caja, fin); return true;
       }), pst);
+    },
+
+    /* ---- ESCAPE: la misma sala del día 8, pero ahora es un cuarto de escape.
+       Pasos: 1) encontrar la llave dorada (debajo de algo) · 2) abrir el baúl → nota con la hora ·
+       3) poner el reloj en esa hora → se cae una lupa · 4) mirar el cuadro con la lupa → qué contar ·
+       5) contar y abrir la caja fuerte → manivela · 6) darle cuerda a la cajita de música.
+       Distracciones: una llave oxidada, un papelito burlón, la lata de galletas, la maleta, el gramófono… ---- */
+    escape: function (esc, r, fin, n) {
+      var COSAS = [
+        /* en la pared */
+        ['corona', 52, 12, 12, 'arriba'], ['sala/reloj-pared', 31, 22, 7, 'abajo', 0, 'reloj'], ['sala/cuadro', 66, 33, 10, 'abajo', -3, 'cuadro'],
+        ['sala/cuadro', 6, 30, 8, 'abajo', 2, 'cuadrito'], ['sala/calendario-pared', 31, 32, 5, 'arriba', -3], ['corona', 73, 22, 6, 'arriba'], ['corona', 5.5, 4, 7, 'arriba', 4],
+        ['arbol', 16, 82, 21, 'abajo'],
+        /* repisas */
+        ['sala/libros', 76, 14.8, 7, 'abajo', -4], ['bola-nieve', 82.5, 14.8, 7, 'abajo'], ['sala/oso', 90.5, 14.8, 4, 'abajo', 4], ['sala/radio', 89.5, 14.8, 7, 'abajo'],   /* un tercer oso, escondido detrás del radio */
+        ['sala/cascanueces', 79.5, 29.5, 3.5, 'abajo'], ['mono', 84.5, 29.5, 8, 'abajo'], ['sala/reno', 89.5, 29.5, 5, 'abajo'], ['esfera', 94.5, 29.5, 4.5, 'abajo'],
+        ['sala/tren', 78.5, 44.6, 7, 'abajo'], ['muneco-taza', 85, 44.6, 8, 'abajo'], ['sala/flor-pascua', 91, 44.6, 6, 'abajo'],
+        ['sala/cadena-papel', 83, 15.5, 18, 'arriba', -2], ['calcetin', 80, 45.6, 4, 'arriba', 6], ['calcetin', 93, 30.3, 3.5, 'arriba', -4],
+        /* repisa de la chimenea */
+        ['sala/vela', 35.5, 38.4, 3.5, 'abajo'], ['nina-regalo', 40, 38.4, 7, 'abajo'], ['sala/farol', 45.5, 38.4, 4, 'abajo'],
+        ['sala/frasco-bastones', 50, 38.4, 3.5, 'abajo', 4], ['sala/cajita-musica', 56.5, 38.4, 7.5, 'abajo', 0, 'cajita'], ['jengibre', 63, 38.4, 9, 'abajo'],
+        ['sala/taza-cocoa', 68.5, 38.4, 5, 'abajo'],
+        ['cinta', 52, 40.5, 26, 'arriba'], ['calcetin', 66, 41.5, 6, 'arriba'], ['sala/bufanda', 38, 40, 7, 'arriba', 6], ['sala/mitones', 45, 41, 6, 'arriba', -5],
+        /* mesita */
+        ['sala/canasta-pinas', 86, 59.2, 7, 'abajo'], ['sala/gato', 92.5, 59.2, 8, 'abajo'],
+        ['sala/caja-fuerte', 88, 74, 7, 'abajo', 0, 'fuerte'], ['sala/papel-regalo', 93.5, 74, 6, 'abajo', 12],
+        /* techo */
+        ['sala/cadena-papel', 50, 1, 22, 'arriba', 3], ['sala/muerdago', 40.5, 0, 5.5, 'arriba'], ['sala/calendario-pared', 66, 3, 6.5, 'arriba', 4],
+        /* el piso, de atrás hacia adelante */
+        ['sala/perchero', 32, 80, 8, 'abajo'], ['sala/lena', 37.5, 80, 7, 'abajo'], ['sala/pino-maceta', 67, 79, 5, 'abajo'],
+        ['sala/lampara', 73, 80, 5, 'abajo'], ['sala/guitarra', 78.5, 82, 6, 'abajo', -8], ['sala/regadera', 3, 86, 7, 'abajo', -6],
+        ['muneco', 41, 84, 5.5, 'abajo'], ['sala/luces-enredadas', 51, 84, 9, 'abajo'], ['sala/gramofono', 60.5, 85, 6.5, 'abajo', 0, 'gramofono'],
+        ['sala/regalos', 10, 90, 10, 'abajo'], ['sala/regalos-pila', 24, 88, 8, 'abajo'], ['sala/juegos', 29, 91, 7, 'abajo', -6],
+        ['sala/paraguero', 36, 89, 4.5, 'abajo', 5], ['sala/caballito', 76, 90, 10, 'abajo'], ['sala/cajas', 67, 92, 8, 'abajo'],
+        ['sala/caja-guirnalda', 45, 93, 11, 'abajo', -5], ['sala/discos', 39.5, 92, 6.5, 'abajo', 4, 'discos'], ['sala/tambor', 52, 86, 5.5, 'abajo', 8],
+        ['sala/baul', 57, 99.5, 11, 'abajo', 0, 'baul'], ['sala/maleta', 70.5, 99.5, 8.5, 'abajo', -4, 'maleta'],
+        ['sala/oso', 17, 97, 8, 'abajo', 6], ['sala/cojin', 34, 97, 9, 'abajo', -10], ['calcetin', 8.5, 99.5, 3.5, 'abajo', 75],
+        ['sala/canasta-lana', 4, 99.5, 8, 'abajo'], ['sala/cojines-manta', 24, 99.5, 10, 'abajo'], ['sala/galletas', 42, 99.5, 7, 'abajo', 4],
+        ['sala/lata', 48, 99.5, 5.5, 'abajo', 0, 'lata'], ['sala/canasta-ropa', 63.5, 99.5, 8, 'abajo', -3],
+        ['sala/sillon', 89, 99.5, 15, 'abajo'], ['sala/oso', 88, 89, 6, 'abajo', -5], ['sala/pantuflas', 79, 99.5, 7, 'abajo', -8]
+      ];
+      /* una corona más, recostada detrás del caballito, y un calendario más junto a la mesita */
+      COSAS.splice(COSAS.findIndex(function (c) { return c[0] === 'sala/caballito'; }), 0, ['corona', 79, 86, 6.5, 'abajo', -8]);
+      COSAS.splice(COSAS.findIndex(function (c) { return c[0] === 'sala/canasta-pinas'; }), 0, ['sala/calendario-pared', 96.5, 47, 4.5, 'arriba', 6]);
+      /* cosas escondidas debajo de otras: [clave, x %, y %, ancho %, giro°] */
+      var ESCONDIDOS = [['llaveD', 15.5, 93.5, 2.2, 78], ['llaveO', 6, 25, 1.8, -24], ['notaFalsa', 34, 94, 3.2, 8]];
+      var ITEMS = {
+        inicio: ['sala/nota', 'la nota que tenías en el bolsillo', 0],
+        llaveD: ['sala/llave-dorada', 'una llave dorada', 1], llaveO: ['sala/llave-oxidada', 'una llave oxidada', 1],
+        notaFalsa: ['sala/nota', 'un papelito', 0], nota: ['sala/nota', 'la nota del baúl', 0], lupa: ['sala/lupa', 'una lupa', 1],
+        pistaCuadro: ['sala/nota', 'lo que decía el cuadro', 0], manivela: ['sala/manivela', 'una manivela', 1],
+        notaFuerte: ['sala/nota', 'la nota de la caja fuerte', 0]
+      };
+      /* el código de la caja fuerte se cuenta en la sala: coronas, calendarios y osos (no calcetines: el árbol tiene adornos de calcetín) */
+      var CUENTA = ['corona', 'sala/calendario-pared', 'sala/oso'];
+      var codigo = CUENTA.map(function (nom) { return COSAS.filter(function (c) { return c[0] === nom; }).length % 10; }).join('');
+      var hora = String(r.hora || '7:30').split(':'), HH = (parseInt(hora[0], 10) || 12) % 12, MM = Math.round((parseInt(hora[1], 10) || 0) / 5) * 5 % 60;
+      var horaTxt = (HH || 12) + ':' + (MM < 10 ? '0' : '') + MM;
+
+      estado.salas = estado.salas || {};
+      var st = estado.salas[n] = estado.salas[n] || {};
+      function guardar() { guardarEstado(); }
+
+      var caja = tarjetaReto('morse escape', '<div class="sala"></div><div class="bolsillo"><span class="bolsillo-tit">Bolsillo</span><div class="huecos"></div></div>');
+      var sala = $('.sala', caja), huecos = $('.huecos', caja), enMano = null, papel = null, zoom = null, listo = false;
+      var pst = pista(r.pista || (r.oscuro !== false ? 'Está oscuro… por suerte tienes una linterna: muévela con el ratón (o el dedo). Arrastra para mover las cosas, toca para revisarlas.'
+        : 'La sala está cerrada y llena de cosas… y algunas esconden secretos. Arrastra para mover, toca para revisar.'));
+      function decir(t) { pst.textContent = t; pst.style.animation = 'none'; void pst.offsetWidth; pst.style.animation = ''; }
+
+      var porId = poblarSala(sala, COSAS, tocarCosa);
+      /* a oscuras: una capa negra con un hueco que sigue al ratón (o al dedo) = la linterna; la chimenea alumbra un poquito */
+      if (r.oscuro !== false) {
+        sala.append(crear('div', 'escape-oscuro'), crear('div', 'escape-haz'));
+        var alumbrar = function (e) {
+          var rc = sala.getBoundingClientRect();
+          var arriba = e.pointerType === 'touch' ? sala.clientWidth * .07 : 0;   /* con el dedo, la luz va un poco arriba para que el dedo no la tape */
+          sala.style.setProperty('--lx', (e.clientX - rc.left) + 'px'); sala.style.setProperty('--ly', (e.clientY - rc.top - arriba) + 'px');
+        };
+        sala.addEventListener('pointermove', alumbrar); sala.addEventListener('pointerdown', alumbrar);
+      }
+      function img(nom) { return '<img src="ilustraciones/' + nom + '.png" alt="" draggable="false">'; }
+      /* cambia la ilustración de una cosa conservando la escala del dibujo */
+      function cambiar(id, nom, izq) {
+        var el = porId[id], im = $('img', el);
+        function ya() {
+          var nuevo = new Image();
+          nuevo.onload = function () {
+            var w0 = parseFloat(el.style.width), w = w0 * nuevo.naturalWidth / im.naturalWidth;
+            if (!izq) el.style.left = (parseFloat(el.style.left) + (w0 - w) / 2) + '%';   /* centrado, o anclado a la izquierda */
+            el.style.width = w + '%'; im.src = nuevo.src;
+          };
+          nuevo.src = 'ilustraciones/' + nom + '.png';
+        }
+        if (im.complete && im.naturalWidth) ya(); else im.addEventListener('load', ya, { once: true });
+      }
+
+      /* ---- el bolsillo ---- */
+      function pintarBolsillo() {
+        huecos.innerHTML = '';
+        Object.keys(ITEMS).forEach(function (k) {
+          if (!st['tiene_' + k] || st['usado_' + k]) return;
+          var b = crear('button', 'hueco' + (enMano === k ? ' elegido' : '') + (st.nuevo === k ? ' nuevo' : ''), img(ITEMS[k][0]));
+          b.title = ITEMS[k][1]; b.setAttribute('aria-label', ITEMS[k][1]);
+          b.addEventListener('click', function () {
+            Sfx.clic();
+            if (!ITEMS[k][2]) { leer(k); return; }
+            enMano = enMano === k ? null : k;
+            sala.classList.toggle('usando', !!enMano);
+            decir(enMano ? 'Tienes en la mano ' + ITEMS[k][1] + '. Toca algo de la sala para usarla.' : 'Guardaste ' + ITEMS[k][1] + '.');
+            pintarBolsillo();
+          });
+          huecos.append(b);
+        });
+        if (!huecos.children.length) huecos.innerHTML = '<span class="vacio">vacío</span>';
+        st.nuevo = null;
+      }
+      function guardarEnBolsillo(k, texto) {
+        st['tiene_' + k] = true; st.nuevo = k; guardar();
+        Sfx.pop(); pintarBolsillo();
+        if (texto) decir(texto);
+        if (!ITEMS[k][2]) leer(k);
+      }
+      function soltarDeLaMano() { enMano = null; sala.classList.remove('usando'); pintarBolsillo(); }
+
+      /* ---- papeles que se leen: cada uno es un acertijo que lleva al siguiente paso ---- */
+      /* la hora del reloj: con 7:30 va el acertijo de la semana; con otra hora, la nota la dice tal cual (o usa pistaHora) */
+      var acertijoHora = r.pistaHora || (HH === 7 && MM === 30
+        ? 'El reloj de la pared se quedó dormido.<br>Despiértalo a tantas en punto como días tiene una semana…<br>solo que llegas tarde: la aguja larga ya se cansó y está mirando al suelo.'
+        : 'El reloj de la pared se quedó dormido.<br>Despiértalo a las <b>' + horaTxt + '</b> y verás.');
+      function leer(k) {
+        var h4, cuerpo;
+        if (k === 'inicio') {
+          h4 = 'Una nota en tu bolsillo';
+          cuerpo = '<p>Nadie guarda secretos como los hermanos</p>';
+        }
+        if (k === 'notaFalsa') { h4 = 'Un papelito'; cuerpo = '<p>¿De verdad creíste que iba a ser tan fácil?</p><p>Sigue buscando</p>'; }
+        if (k === 'nota') { h4 = 'Nota del baúl'; cuerpo = '<p>' + acertijoHora + '</p>'; }
+        if (k === 'pistaCuadro') {
+          h4 = 'En la esquina del cuadro';
+          cuerpo = '<p>Lo que <b>cuentan</b> los refranes:</p><ol class="acertijo">' +
+            '<li><em>A rey muerto, rey puesto.</em></li>' +
+            '<li><em>Cada día con su afán</em></li>' +
+            '<li>Por fuera de hierro, por dentro de algodón.</li></ol>';
+        }
+        if (k === 'notaFuerte') {
+          h4 = 'Nota de la caja fuerte';
+          cuerpo = '<p>La vida da muchas vueltas, pero hay que saber escuchar la música.</p>';
+        }
+        abrirPapel(h4, cuerpo);
+      }
+      function abrirPapel(h4, cuerpo) {
+        if (papel) papel.remove();
+        papel = crear('div', 'papel-morse papel-nota', '<button class="cerrar-papel" aria-label="Cerrar">×</button><h4>' + h4 + '</h4>' + cuerpo);
+        document.body.append(papel);
+        Sfx.papel(.5);
+        $('.cerrar-papel', papel).addEventListener('click', function () {
+          var p = papel; papel = null; p.classList.add('cerrando');
+          setTimeout(function () { p.remove(); }, 260);
+        });
+      }
+      alLimpiar(function () { if (papel) papel.remove(); papel = null; });
+
+      /* ---- lo escondido: botones debajo de las cosas ---- */
+      function ponerEscondido(k, x, y, w, giro, cae) {
+        var b = crear('button', 'escondido' + (cae ? ' cae' : ''), img(ITEMS[k][0]));
+        b.setAttribute('aria-label', ITEMS[k][1]);
+        b.style.left = x + '%'; b.style.top = y + '%'; b.style.width = w + '%'; b.style.rotate = giro + 'deg';
+        b.addEventListener('click', function () {
+          if (listo) return;
+          b.classList.add('recogido'); setTimeout(function () { b.remove(); }, 300);
+          var txt = { llaveD: '¡Una llave dorada! ¿Qué abrirá?', llaveO: 'Una llave vieja y oxidada… quién sabe si sirva.', notaFalsa: 'Un papelito escondido…', lupa: 'Tienes una lupa.' }[k];
+          guardarEnBolsillo(k, txt);
+        });
+        sala.append(b);
+      }
+      ESCONDIDOS.forEach(function (e) { if (!st['tiene_' + e[0]]) ponerEscondido(e[0], e[1], e[2], e[3], e[4]); });
+      var LUPA = [25.5, 75, 5, -30];
+      if (st.reloj && !st.tiene_lupa) ponerEscondido('lupa', LUPA[0], LUPA[1], LUPA[2], LUPA[3]);
+
+      /* ---- acercamientos: el reloj y la caja fuerte ---- */
+      function abrirZoom(html) {
+        cerrarZoom();
+        zoom = crear('div', 'sala-zoom', '<div class="zoom-caja"><button class="cerrar-papel" aria-label="Cerrar">×</button>' + html + '</div>');
+        zoom.addEventListener('click', function (e) { if (e.target === zoom) cerrarZoom(); });
+        $('.cerrar-papel', zoom).addEventListener('click', cerrarZoom);
+        sala.append(zoom); Sfx.papel(.3);
+        return zoom;
+      }
+      function cerrarZoom() { if (zoom) zoom.remove(); zoom = null; }
+      var h = 10, m = 10;
+      function abrirReloj() {
+        var marcas = '';
+        for (var i = 0; i < 12; i++) marcas += '<span class="marca" style="rotate:' + i * 30 + 'deg"></span>';
+        var z = abrirZoom('<h4>El reloj</h4><div class="reloj-cara">' + marcas + '<span class="aguja hora"></span><span class="aguja min"></span><span class="eje"></span></div>' +
+          '<div class="reloj-ctrl"><span>Hora</span><button data-d="h-1">◀</button><button data-d="h1">▶</button><span>Minutos</span><button data-d="m-5">◀</button><button data-d="m5">▶</button></div>');
+        function mostrar() {
+          $('.aguja.hora', z).style.rotate = ((h % 12) * 30 + m / 2) + 'deg';
+          $('.aguja.min', z).style.rotate = (m * 6) + 'deg';
+        }
+        z.querySelectorAll('[data-d]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            if (st.reloj) return;
+            var d = b.dataset.d, v = parseInt(d.slice(1), 10);
+            if (d[0] === 'h') h = (h + v + 12) % 12; else { m += v; if (m >= 60) { m -= 60; h = (h + 1) % 12; } if (m < 0) { m += 60; h = (h + 11) % 12; } }
+            Sfx.tecla('x'); mostrar();
+            if (h % 12 === HH && m === MM) {
+              st.reloj = true; guardar();
+              diaTimeout(function () {
+                cerrarZoom(); Sfx.campanada();
+                porId.reloj.classList.remove('toque'); void porId.reloj.offsetWidth; porId.reloj.classList.add('toque');
+                decir('¡Tin, tan! Algo se soltó de detrás del reloj y cayó al piso.');
+                ponerEscondido('lupa', LUPA[0], LUPA[1], LUPA[2], LUPA[3], true);
+              }, 650);
+            }
+          });
+        });
+        if (st.reloj) { h = HH; m = MM; }
+        mostrar();
+      }
+      var ruedas = codigo.split('').map(function () { return 0; });
+      function abrirFuerte() {
+        var z = abrirZoom('<h4>La caja fuerte</h4><div class="fuerte-ruedas">' + ruedas.map(function (v, i) {
+          return '<div class="fuerte-rueda" data-i="' + i + '"><button data-s="1">▲</button><span>' + v + '</span><button data-s="-1">▼</button></div>';
+        }).join('') + '</div><button class="boton manija">Girar la manija</button>');
+        z.querySelectorAll('.fuerte-rueda button').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var w = b.parentNode, i = +w.dataset.i;
+            ruedas[i] = (ruedas[i] + (+b.dataset.s) + 10) % 10; $('span', w).textContent = ruedas[i]; Sfx.tecla('x');
+          });
+        });
+        $('.manija', z).addEventListener('click', function () {
+          if (ruedas.join('') !== codigo) {
+            Sfx.error(); var c = $('.zoom-caja', z); c.classList.remove('sacudir'); void c.offsetWidth; c.classList.add('sacudir');
+            return;
+          }
+          st.fuerte = true; guardar(); Sfx.candado(); Sfx.puerta(.15);
+          cerrarZoom(); cambiar('fuerte', 'sala/caja-fuerte-abierta', true);
+          diaTimeout(function () { st.tiene_manivela = true; guardarEnBolsillo('notaFuerte', '¡Se abrió! Adentro había una manivela pequeñita… y otra nota.'); }, 600);
+        });
+      }
+
+      /* ---- tocar cosas de la sala ---- */
+      var CHISTES_LUPA = ['De cerca se ve igual… pero más grande.', 'Polvo. Mucho polvo.', 'Hmm… nada escrito aquí.', 'Visto con lupa sigue siendo lo mismo.', 'Nada. Pero te ves muy de detective.'];
+      function tocarCosa(id, el) {
+        if (listo) return;
+        if (enMano) return usar(enMano, id);
+        Sfx.pop();
+        if (id === 'baul') decir(st.baul ? 'El baúl ya está abierto y vacío.' : 'Un baúl de madera. Guarda algo, pero no se deja abrir así no más.');
+        else if (id === 'reloj') abrirReloj();
+        else if (id === 'cuadro') decir(st.tiene_pistaCuadro ? 'La cabaña nevada. Ya leíste lo que decía la esquina.' : 'Una cabaña nevada. En una esquina hay unos puntitos raros.');
+        else if (id === 'cuadrito') decir('Una cabaña nevada, pequeñita. Se parece a otra que hay en la sala.');
+        else if (id === 'fuerte') { if (st.fuerte) decir('La caja fuerte está abierta y vacía.'); else abrirFuerte(); }
+        else if (id === 'cajita') decir('Una cajita de madera con flores pintadas. Tiene un agujerito en un costado.');
+        else if (id === 'lata') {
+          st.lata = !st.lata; cambiar('lata', st.lata ? 'sala/lata-abierta' : 'sala/lata'); Sfx.papel(.2);
+          decir(st.lata ? 'Una lata de galletas… llena de botones de costura. Clásico.' : 'Mejor la tapo otra vez.');
+        }
+        else if (id === 'gramofono') { Sfx.rayado(); decir('El disco está rayado: «feliz navidad, feliz navidad, feliz nav…»'); }
+        else if (id === 'maleta') decir('Está llena de ropa de verano. Nada útil aquí.');
+        else if (id === 'discos') decir('Discos viejos de villancicos. Ninguno tiene nada escrito.');
+      }
+      function usar(k, id) {
+        var llave = k === 'llaveD' || k === 'llaveO';
+        if (k === 'llaveD' && id === 'baul' && !st.baul) {
+          st.baul = true; st.usado_llaveD = true; guardar(); soltarDeLaMano();
+          Sfx.candado(); Sfx.puerta(.2); cambiar('baul', 'sala/baul-abierto');
+          diaTimeout(function () { guardarEnBolsillo('nota', 'El baúl se abrió. Adentro solo había una nota.'); }, 650);
+          return;
+        }
+        if (k === 'llaveO' && id === 'baul' && !st.baul) { Sfx.error(); return decir('La llave oxidada entra, pero no gira.'); }
+        if (llave && id === 'fuerte') { Sfx.error(); return decir('La caja fuerte no tiene cerradura de llave: tiene ruedas con números.'); }
+        if (llave && id === 'cajita') { Sfx.error(); return decir('La cajita no tiene cerradura… pero sí un huequito al lado.'); }
+        if (llave && (id === 'maleta' || id === 'lata')) { Sfx.error(); return decir('Esto no tiene cerradura.'); }
+        if (k === 'lupa' && id === 'cuadro') {
+          soltarDeLaMano();
+          if (st.tiene_pistaCuadro) return leer('pistaCuadro');
+          return guardarEnBolsillo('pistaCuadro', 'Con la lupa se lee algo en la esquina del cuadro…');
+        }
+        if (k === 'lupa' && id === 'cuadrito') { Sfx.pop(); return decir('Con la lupa se lee una firma diminuta: «copia». La original está más cerca del fuego.'); }
+        if (k === 'lupa') { Sfx.pop(); return decir(CHISTES_LUPA[Math.floor(Math.random() * CHISTES_LUPA.length)]); }
+        if (k === 'manivela' && id === 'cajita') {
+          listo = true; st.usado_manivela = true; guardar(); soltarDeLaMano();
+          cambiar('cajita', 'sala/cajita-musica-abierta');
+          decir('♪ La cajita empieza a sonar… ♪');
+          diaTimeout(function () { exito(caja, fin); }, Sfx.cajita());
+          return;
+        }
+        if (k === 'manivela') { Sfx.error(); return decir('La manivela no encaja aquí.'); }
+        Sfx.error(); decir('Eso no sirve aquí.');
+      }
+
+      /* lo que ya se había hecho antes de cerrar el día */
+      if (st.baul) cambiar('baul', 'sala/baul-abierto');
+      if (st.fuerte) cambiar('fuerte', 'sala/caja-fuerte-abierta', true);
+      if (st.lata) cambiar('lata', 'sala/lata-abierta');
+      /* empieza con una nota en el bolsillo: el primer acertijo */
+      if (!st.tiene_inicio) { st.tiene_inicio = true; guardar(); diaTimeout(function () { if (!papel) leer('inicio'); }, 2200); }
+      pintarBolsillo();
+      esc.append(caja, pst);
     },
 
     /* ---- CANDADO: girar los números hasta la combinación ---- */

@@ -155,11 +155,11 @@ var DIAS = [
     bandera: { codigo: 'BANDERA{UBICAR}', donde: 'invisible' }
   },
    {
-    titulo: 'A oscuras',
-    musica: '',
-    reto: { tipo: 'linterna', imagen: '', mensaje: 'la palabra secreta es CHOCOLATE', respuesta: 'CHOCOLATE' },
-    premio: { tipo: 'foto', foto: '', pie: 'Esa tarde', texto: 'Una de mis fotos favoritas de nosotros.' },
-    bandera: { codigo: 'BANDERA{luz-en-la-oscuridad}', donde: 'consola' }
+    titulo: 'Cuarto de escape',
+    musica: 'https://www.youtube.com/watch?v=EloXaKNp2co',
+    reto: { tipo: 'escape', hora: '2:45', pistaHora: 'Bajando del tercero a un cuarto' },
+    premio: { tipo: 'foto', foto: 'fotos/10.jpeg', pie: 'Por más besos así', texto: 'Mi lugar es donde sea pero abrazándote.' },
+    bandera: { codigo: 'BANDERA{RADIANTE}', donde: 'consola' }
   },
    {
     titulo: 'El candado',
