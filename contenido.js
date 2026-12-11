@@ -164,9 +164,9 @@ var DIAS = [
    {
     titulo: 'El candado',
     musica: '',
-    reto: { tipo: 'candado', combinacion: '1402', pistas: ['Primer número: el día en que nos conocimos', 'Los dos del medio: …', 'El último: cuántas veces fuimos a la playa'] },
-    premio: { tipo: 'vale', vale: 'Un masaje de 20 minutos', detalle: 'Sin interrupciones y con música suave.', texto: 'Canjeable cualquier noche de esta semana.' },
-    bandera: { codigo: 'BANDERA{clic-clac}', donde: 'mundo', pista: 'Está pegada debajo de la mesa del comedor.' }
+    reto: { tipo: 'candado', combinacion: '142123', pistas: ['Las pistas están en puertas ya abiertas (1, 5, 6)'] },
+    premio: { tipo: 'vale', vale: 'Una invitación a almorzar', detalle: 'Toca en enero porque ando sin plata.' },
+    bandera: { codigo: 'BANDERA{CLIC}', donde: 'premio' }
   },
    {
     titulo: 'Atrapa los regalos',
