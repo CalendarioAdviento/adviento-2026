@@ -730,7 +730,13 @@ details summary{cursor:pointer;color:var(--nogal);font-size:14px}
 .flechas [data-d="2"]{grid-column:2;grid-row:2}
 .flechas [data-d="1"]{grid-column:3;grid-row:2}
 /* atrapa */
-.atrapa canvas{width:100%;border:3px solid var(--tinta);cursor:none}
+.atrapa canvas{width:100%;border:3px solid var(--tinta);cursor:none;touch-action:none}
+.trampas-leyenda{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;font-size:14px;color:var(--nogal)}
+.trampas-leyenda img{height:30px;width:auto}
+.solo-vale{display:flex;align-items:center;gap:8px;font-family:'Special Elite',monospace;font-size:15px;color:var(--nogal)}
+.solo-vale img{height:40px;width:auto;filter:drop-shadow(0 0 6px rgba(201,162,39,.8))}
+.marcador.resta .pts{animation:restaPts .5s}
+@keyframes restaPts{0%,100%{translate:0;color:inherit}20%{translate:-5px;color:#A01E2D}50%{translate:5px;color:#A01E2D}75%{translate:-3px}}
 .marcador{display:flex;justify-content:space-between;width:100%;font-family:'Alfa Slab One',serif;font-size:20px}
 .atrapa .empezar-juego{position:absolute;top:50%;left:50%;translate:-50% -50%}
 /* simón */
@@ -1471,6 +1477,13 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
         ruido(2.2, { filtro: 'highpass', f: 3000, vol: .05, ataque: .05 });
         for (var k = 0; k < 6; k++) { tono(523, .22, { tipo: 'triangle', vol: .07, cuando: k * .36 }); tono(659, .12, { tipo: 'triangle', vol: .05, cuando: k * .36 + .18 }); ruido(.02, { f: 1500, vol: .2, cuando: k * .36 + .33 }); }
       },
+      /* trampa atrapada: estallido sordo y un "buuu" que baja */
+      trampa: function () {
+        if (!listo()) return;
+        ruido(.7, { filtro: 'lowpass', f: 900, hasta: 120, vol: .5 }); tono(110, .5, { vol: .3, hasta: 40 });
+        tono(392, .3, { tipo: 'square', vol: .04, cuando: .45 }); tono(370, .3, { tipo: 'square', vol: .04, cuando: .75 }); tono(349, .3, { tipo: 'square', vol: .04, cuando: 1.05 }); tono(330, .8, { tipo: 'square', vol: .04, cuando: 1.35, hasta: 300 });
+      },
+      atrapar: function () { if (!listo()) return; tono(1046, .07, { tipo: 'triangle', vol: .07 }); tono(1568, .1, { tipo: 'triangle', vol: .05, cuando: .05 }); },
       /* el viaje: viento que crece, traqueteo del proyector y la puerta que se abre a la mitad */
       viaje: function (ms) {
         if (!listo()) return;
@@ -3575,37 +3588,129 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
     },
 
     /* ---- ATRAPA LOS REGALOS: mover la taza con el ratón ---- */
-    atrapa: function (esc, r, fin) {
-      var META = r.meta || 15, SEG = r.segundos || 30;
-      var caja = tarjetaReto('atrapa', '<div class="marcador"><span class="pts">0 / ' + META + '</span><span class="tiempo">' + SEG + ' s</span></div><canvas width="640" height="400"></canvas><button class="boton empezar-juego">¡Empezar!</button>');
-      var cv = $('canvas', caja), ctx = cv.getContext('2d'), W = 640, H = 400, x = W / 2, cosas = [], pts = 0, vivo = false, fin0 = 0, ultimo = 0;
-      var imgs = ['mono', 'esfera', 'calcetin', 'jengibre'].map(function (n) { var im = new Image(); im.src = 'ilustraciones/' + n + '.png'; return im; });
-      var taza = new Image(); taza.src = 'ilustraciones/muneco-taza.png';
-      cv.addEventListener('pointermove', function (e) { var rc = cv.getBoundingClientRect(); x = (e.clientX - rc.left) * W / rc.width; });
+    /* velocidad: multiplica la rapidez de caída (1 = normal); con más de 1, además se aceleran con
+       el tiempo y algunos bajan zigzagueando. trampas: proporción de cosas que son trampas (0 a 1).
+       Atrapar una trampa bloquea el reto esperaMin minutos (por defecto 60).
+       frecuencia: cuántas cosas caen por segundo (menos = más difícil llegar a la meta).
+       escolta: probabilidad de que un regalo baje con una trampa pegada detrás. */
+    atrapa: function (esc, r, fin, n) {
+      var META = r.meta || 15, SEG = r.segundos || 30, VEL = r.velocidad || 1, TRAMPAS = r.trampas || 0;
+      var FREC = r.frecuencia || 2.2 * Math.min(2, VEL), ESCOLTA = r.escolta == null ? TRAMPAS * .6 : r.escolta;
+      var espera = (r.esperaMin == null ? 60 : r.esperaMin) * 60000;
+      var cargar = function (nom) { var im = new Image(); im.src = 'ilustraciones/' + nom + '.png'; return im; };
+      var NOM_REGALOS = ['mono', 'esfera', 'calcetin', 'jengibre'], imgs = NOM_REGALOS.map(cargar);
+      /* objetivo: solo cuenta ese tipo de regalo ('mono', 'esfera', 'calcetin', 'jengibre' o 'azar' = uno distinto
+         en cada intento). Atrapar otro regalo resta un punto. */
+      var OBJ = r.objetivo || '', objetivo = -1;
+      function elegirObjetivo() { objetivo = OBJ === 'azar' ? Math.floor(Math.random() * imgs.length) : NOM_REGALOS.indexOf(OBJ); }
+      elegirObjetivo();
+      var NOM_MALAS = ['carbon', 'bomba', 'caja-sorpresa', 'coles'], malas = TRAMPAS ? NOM_MALAS.map(cargar) : [];
+      var taza = cargar('muneco-taza');
+      var cuanto = espera >= 3600000 && espera % 3600000 === 0 ? (espera / 3600000 === 1 ? '1 hora' : espera / 3600000 + ' horas') : Math.round(espera / 60000) + ' minutos';
+      var p = pista(TRAMPAS
+        ? 'Atrapa ' + META + ' regalos' + (OBJ ? ' (solo del tipo que se indica; los demás restan)' : '') + ' en ' + SEG + ' s… pero si atrapas una trampa, tendrás que esperar ' + cuanto + ' para volver a intentarlo'
+        : 'Mueve el ratón para atrapar ' + META + ' regalos antes de que se acabe el tiempo');
+      var caja = null, vivo = false;
+      estado.esperas = estado.esperas || {};
       alLimpiar(function () { vivo = false; });
-      function bucle(now) {
-        if (!vivo) return;
-        if (!ultimo) ultimo = now; var dt = Math.min(50, now - ultimo); ultimo = now;
-        if (Math.random() < .035) cosas.push({ x: 30 + Math.random() * (W - 60), y: -40, v: 1.6 + Math.random() * 2.2, im: imgs[Math.floor(Math.random() * imgs.length)], s: 34 + Math.random() * 14 });
-        ctx.fillStyle = '#1F2E26'; ctx.fillRect(0, 0, W, H);
-        cosas = cosas.filter(function (c) {
-          c.y += c.v * dt / 16;
-          if (c.y > H - 70 && c.y < H - 30 && Math.abs(c.x - x) < 55) { pts++; $('.pts', caja).textContent = pts + ' / ' + META; return false; }
-          if (c.im.complete) ctx.drawImage(c.im, c.x - c.s / 2, c.y - c.s / 2, c.s, c.s * c.im.height / c.im.width);
-          return c.y < H + 40;
+      esc.append(p);
+
+      function jugar() {
+        if (caja) caja.remove();
+        p.style.visibility = '';
+        caja = tarjetaReto('atrapa', '<div class="marcador"><span class="pts">0 / ' + META + '</span>' +
+          (objetivo >= 0 ? '<span class="solo-vale">Solo vale <img src="ilustraciones/' + NOM_REGALOS[objetivo] + '.png" alt=""></span>' : '') +
+          '<span class="tiempo">' + SEG + ' s</span></div><canvas width="640" height="400"></canvas>' +
+          (TRAMPAS ? '<div class="trampas-leyenda"><span>No atrapes:</span>' + NOM_MALAS.map(function (m) { return '<img src="ilustraciones/' + m + '.png" alt="">'; }).join('') + '</div>' : '') +
+          '<button class="boton empezar-juego">¡Empezar!</button>');
+        esc.insertBefore(caja, p);
+        var cv = $('canvas', caja), ctx = cv.getContext('2d'), W = 640, H = 400, x = W / 2, cosas = [], pts = 0, fin0 = 0, ultimo = 0, t0 = 0;
+        function mover(e) { var rc = cv.getBoundingClientRect(); x = Math.max(40, Math.min(W - 40, (e.clientX - rc.left) * W / rc.width)); }
+        cv.addEventListener('pointermove', mover); cv.addEventListener('pointerdown', mover);
+        function fondo() { ctx.fillStyle = '#1F2E26'; ctx.fillRect(0, 0, W, H); }
+        function dibujar(c) {
+          if (!c.im.complete) return;
+          var h = c.s * c.im.height / c.im.width;
+          ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rot); ctx.drawImage(c.im, -c.s / 2, -h / 2, c.s, h); ctx.restore();
+        }
+        function trampa(c) {
+          vivo = false; Sfx.trampa();
+          /* destello y la trampa en grande, para que quede claro qué pasó */
+          var k = 0;
+          (function boom() {
+            k++; fondo();
+            ctx.fillStyle = 'rgba(160,30,45,' + (k < 6 ? .85 : .55) + ')'; ctx.fillRect(0, 0, W, H);
+            var s = Math.min(170, 60 + k * 9), h = s * c.im.height / c.im.width;
+            if (c.im.complete) ctx.drawImage(c.im, W / 2 - s / 2, H / 2 - h / 2 - 20, s, h);
+            ctx.fillStyle = '#F4E9D6'; ctx.textAlign = 'center'; ctx.font = "46px 'Alfa Slab One', serif";
+            ctx.fillText('¡TRAMPA!', W / 2, H - 40);
+            if (k < 16) diaRaf(boom);
+          })();
+          if (espera) {
+            estado.esperas[n] = Date.now() + espera; guardarEstado();
+            diaTimeout(bloqueado, 1900);
+          } else diaTimeout(function () { otraVez(); }, 1200);
+        }
+        function otraVez() { var b = $('.empezar-juego', caja); b.textContent = '¡Otra vez!'; b.classList.remove('oculto'); }
+        function bucle(now) {
+          if (!vivo) return;
+          if (!ultimo) { ultimo = now; t0 = now; }
+          var dt = Math.min(50, now - ultimo); ultimo = now;
+          var avance = Math.min(1, (now - t0) / (SEG * 1000)), acel = VEL > 1 ? 1 + .6 * avance : 1;
+          if (Math.random() < FREC * acel * dt / 1000) {
+            var mala = malas.length && Math.random() < TRAMPAS;
+            var c = {
+              x0: 40 + Math.random() * (W - 80), y: -40, mala: mala,
+              v: (1.6 + Math.random() * 2.2) * VEL * acel,
+              tipo: mala ? -1 : Math.floor(Math.random() * imgs.length),
+              s: mala ? 40 + Math.random() * 12 : 34 + Math.random() * 14,
+              zig: VEL > 1 && Math.random() < .45 ? 20 + Math.random() * 35 : 0, fase: Math.random() * 6.3,
+              rot: 0, giro: (Math.random() - .5) * .006
+            };
+            c.im = mala ? malas[Math.floor(Math.random() * malas.length)] : imgs[c.tipo];
+            cosas.push(c);
+            /* escolta: a veces un regalo baja con una trampa pegada detrás; hay que atraparlo y quitarse rápido */
+            if (!mala && malas.length && Math.random() < ESCOLTA) cosas.push({
+              x0: c.x0 + (Math.random() - .5) * 50, y: c.y - 55 - Math.random() * 35, mala: true, v: c.v,
+              im: malas[Math.floor(Math.random() * malas.length)], s: 40 + Math.random() * 12,
+              zig: c.zig, fase: c.fase, rot: 0, giro: (Math.random() - .5) * .006
+            });
+          }
+          fondo();
+          var atrapada = null;
+          cosas = cosas.filter(function (c) {
+            c.y += c.v * dt / 16; c.rot += c.giro * dt;
+            c.x = Math.max(25, Math.min(W - 25, c.x0 + Math.sin(c.y / 45 + c.fase) * c.zig));
+            if (!atrapada && c.y > H - 70 && c.y < H - 30 && Math.abs(c.x - x) < (c.mala ? 45 : 52)) {
+              if (c.mala) { atrapada = c; return false; }
+              if (objetivo < 0 || c.tipo === objetivo) { pts++; Sfx.atrapar(); }
+              else { pts = Math.max(0, pts - 1); Sfx.error(); var m = $('.marcador', caja); m.classList.remove('resta'); void m.offsetWidth; m.classList.add('resta'); }
+              $('.pts', caja).textContent = pts + ' / ' + META; return false;
+            }
+            dibujar(c);
+            return c.y < H + 40;
+          });
+          if (taza.complete) ctx.drawImage(taza, x - 60, H - 100, 120, 115);
+          if (atrapada) return trampa(atrapada);
+          var resta = Math.max(0, Math.ceil((fin0 - now) / 1000)); $('.tiempo', caja).textContent = resta + ' s';
+          if (pts >= META) { vivo = false; delete estado.esperas[n]; guardarEstado(); return exito(caja, fin); }
+          if (resta <= 0) { vivo = false; return otraVez(); }
+          diaRaf(bucle);
+        }
+        $('.empezar-juego', caja).addEventListener('click', function () {
+          if (OBJ === 'azar' && this.textContent.indexOf('Otra') >= 0) { elegirObjetivo(); $('.solo-vale img', caja).src = 'ilustraciones/' + NOM_REGALOS[objetivo] + '.png'; }
+          this.classList.add('oculto'); pts = 0; cosas = []; $('.pts', caja).textContent = '0 / ' + META;
+          vivo = true; ultimo = 0; fin0 = performance.now() + SEG * 1000; diaRaf(bucle);
         });
-        if (taza.complete) ctx.drawImage(taza, x - 60, H - 100, 120, 115);
-        var resta = Math.max(0, Math.ceil((fin0 - now) / 1000)); $('.tiempo', caja).textContent = resta + ' s';
-        if (pts >= META) { vivo = false; return exito(caja, fin); }
-        if (resta <= 0) { vivo = false; $('.empezar-juego', caja).textContent = '¡Otra vez!'; $('.empezar-juego', caja).classList.remove('oculto'); return; }
-        diaRaf(bucle);
+        fondo();
       }
-      $('.empezar-juego', caja).addEventListener('click', function () {
-        this.classList.add('oculto'); pts = 0; cosas = []; $('.pts', caja).textContent = '0 / ' + META;
-        vivo = true; ultimo = 0; fin0 = performance.now() + SEG * 1000; diaRaf(bucle);
-      });
-      ctx.fillStyle = '#1F2E26'; ctx.fillRect(0, 0, W, H);
-      esc.append(caja, pista('Mueve el ratón para atrapar ' + META + ' regalos antes de que se acabe el tiempo'));
+      function bloqueado() {
+        if (caja) caja.remove();
+        p.style.visibility = 'hidden';
+        caja = tarjetaReto('espera'); esc.insertBefore(caja, p);
+        pantallaEspera(caja, n, '¡Atrapaste una trampa!', 'Los regalos volverán a caer en', jugar);
+      }
+      if ((estado.esperas[n] || 0) > Date.now()) bloqueado(); else jugar();
     },
 
     /* ---- SIMÓN DICE: repetir la secuencia de luces ---- */
