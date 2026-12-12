@@ -172,8 +172,8 @@ var DIAS = [
     titulo: 'Atrapa los regalos',
     musica: 'https://www.youtube.com/watch?v=jZamukwjmNk',
     reto: { tipo: 'atrapa', objetivo: 'azar', meta: 10, segundos: 30, velocidad: 2, frecuencia: 2.6, trampas: 0.35, escolta: 0.3, esperaMin: 60 },
-    premio: { tipo: 'raspa', premio: '¡Una cita sorpresa!', texto: 'Ponte cómoda el sábado. Yo me encargo de todo lo demás.' },
-    bandera: { codigo: 'BANDERA{manos-rapidas}', donde: 'titulo' }
+    premio: { tipo: 'raspa', premio: 'Un abrazo gigante', texto: 'De esos que no te quieres soltar nunca.' },
+    bandera: { codigo: 'BANDERA{AGILIDAD}', donde: 'titulo' }
   },
    {
     titulo: 'Nuestra historia',
