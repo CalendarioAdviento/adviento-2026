@@ -82,7 +82,7 @@ var DIAS = [
    {
     titulo: 'Memoria de nosotros',
     musica: 'https://www.youtube.com/watch?v=zjpSX6fCPDc',
-    reto: { tipo: 'memoria', fallos: 3, esperaMin: 60, imagenes: [] },
+    reto: { tipo: 'memoria', fallos: 5, esperaMin: 60, imagenes: [] },
     premio: { tipo: 'foto', foto: 'fotos/3.jpeg', pie: 'Nuestro primer 3/12 juntos', texto: '5 años después y me emociona verte así de hermosa todos los días' },
 
     bandera: { codigo: 'BANDERA{INOLVIDABLE}', donde: 'foto', pista: '' }
@@ -150,7 +150,7 @@ var DIAS = [
       {pista: 'Mi primer regalo de cumple', buscar: 'pie'},
       {pista: '6 meses', buscar: 'picnic'},
       {pista: 'Zoológico', buscar: 'jaimeduque'}
-    ], tam: 37 },
+    ], tam: 20 },
     premio: { tipo: 'carta', saludo: 'Mi vida:', texto: 'Hoy solo quiero recordarte lo mucho que te admiro.\nEres increíble, aunque a veces no lo veas.' },
     bandera: { codigo: 'BANDERA{UBICAR}', donde: 'invisible' }
   },
@@ -163,7 +163,7 @@ var DIAS = [
   },
    {
     titulo: 'El candado',
-    musica: '',
+    musica: 'https://www.youtube.com/watch?v=e9vSD4KLM0Y',
     reto: { tipo: 'candado', combinacion: '142123', pistas: ['Las pistas están en puertas ya abiertas (1, 5, 6)'] },
     premio: { tipo: 'vale', vale: 'Una invitación a almorzar', detalle: 'Toca en enero porque ando sin plata.' },
     bandera: { codigo: 'BANDERA{CLIC}', donde: 'premio' }
