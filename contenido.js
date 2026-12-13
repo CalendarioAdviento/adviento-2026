@@ -176,11 +176,11 @@ var DIAS = [
     bandera: { codigo: 'BANDERA{AGILIDAD}', donde: 'titulo' }
   },
    {
-    titulo: 'Nuestra historia',
+    titulo: 'Siete diferencias',
     musica: '',
-    reto: { tipo: 'ordena', instruccion: 'Ordena estos momentos de más antiguo a más reciente', items: ['Nos conocimos', 'Primera cita', 'Primer viaje', 'Primera Navidad juntos'] },
-    premio: { tipo: 'bola', texto: 'Si pudiera guardar un momento en una bola de nieve, sería cualquiera contigo.' },
-    bandera: { codigo: 'BANDERA{linea-del-tiempo}', donde: 'premio' }
+    reto: { tipo: 'diferencias', fallos: 3, esperaMin: 60 },
+    premio: { tipo: 'bola', texto: 'Así como coleccionas bolas de nieve, vamos a coleccionar momentos juntos.' },
+    bandera: { codigo: 'BANDERA{INDIFERENTE}', donde: 'premio' }
   },
    {
     titulo: 'El laberinto',
@@ -191,72 +191,68 @@ var DIAS = [
   },
 
    {
-    titulo: 'Simón dice',
+    titulo: 'El trile',
     musica: '',
-    reto: { tipo: 'simon', rondas: 5 },
+    reto: { tipo: 'trile', rondas: 3, cambios: [7, 11, 16], velocidades: [430, 310, 210] },
     premio: { tipo: 'cancion', cancion: 'Para bailar', artista: 'Tu artista favorito', audio: '', enlace: '', texto: 'Esta es para bailarla en la sala, tú y yo.' },
     bandera: { codigo: 'BANDERA{buena-memoria-de-luces}', donde: 'premio' }
   },
    {
-    titulo: '¿Quién lo dijo?',
+    titulo: '¿Quién se comió las galletas?',
     musica: '',
-    reto: { tipo: 'quiz', preguntas: [
-      { p: '"Frase graciosa número 1"', opciones: ['Tú', 'Yo', 'Tu mamá'], correcta: 0 },
-      { p: '"Frase graciosa número 2"', opciones: ['Tú', 'Yo', 'Un amigo'], correcta: 1 }
-    ] },
+    reto: { tipo: 'detective', intentos: 2, esperaMin: 60 },
     premio: { tipo: 'foto', foto: '', pie: 'Tú y yo', texto: 'Me encanta esta foto porque se nota lo felices que estábamos.' },
     bandera: { codigo: 'BANDERA{eso-lo-dijiste-tu}', donde: 'invisible' }
   },
    {
-    titulo: 'Otro mensaje cifrado',
+    titulo: 'El teléfono',
     musica: '',
-    reto: { tipo: 'cifrado', mensaje: 'BUSCA EN EL LIBRO AZUL DE LA REPISA', desplazamiento: 11 },
+    reto: { tipo: 'telefono', numero: '3117', acertijo: 'Llámame. Mi número es: los días que tiene diciembre, seguidos de las puertas que llevas abiertas contando esta.',
+      audio: '', mensaje: 'Aquí va lo que dice tu mensaje de voz (graba un audio, guárdalo en canciones/ y pon la ruta en audio).' },
     premio: { tipo: 'carta', saludo: 'Mi amor:', texto: 'Te quiero por tu risa, por tus abrazos, por cómo me cuidas…\nY por mil cosas más que no caben en esta hoja.' },
-    bandera: { codigo: 'BANDERA{entre-paginas}', donde: 'mundo', pista: 'El mensaje cifrado te dice dónde está.' }
+    bandera: { codigo: 'BANDERA{entre-paginas}', donde: 'mundo', pista: 'El mensaje de voz te dice dónde está.' }
   },
    {
-    titulo: 'Memoria navideña',
+    titulo: 'La balanza',
     musica: '',
-    reto: { tipo: 'memoria', imagenes: [] },
+    reto: { tipo: 'balanza', regalos: 12, pesadas: 3, esperaMin: 60 },
     premio: { tipo: 'vale', vale: 'Un día sin quehaceres', detalle: 'Yo lavo, yo cocino, tú descansas.', texto: 'Sin fecha de vencimiento.' },
     bandera: { codigo: 'BANDERA{parejas}', donde: 'premio' }
   },
    {
-    titulo: 'Adivina otra vez',
+    titulo: 'Pinta por números',
     musica: '',
-    reto: { tipo: 'ahorcado', frase: 'CHOCOLATE CALIENTE', pista: 'Lo que tomamos cuando hace frío' },
+    reto: { tipo: 'nonograma' },
     premio: { tipo: 'raspa', premio: '¡Chocolate caliente!', texto: 'Con malvaviscos, como te gusta.' },
     bandera: { codigo: 'BANDERA{con-malvaviscos}', donde: 'titulo' }
   },
    {
-    titulo: 'Otro candado',
+    titulo: 'La caja fuerte',
     musica: '',
-    reto: { tipo: 'candado', combinacion: '2512', pistas: ['Piensa en el día más importante de diciembre…'] },
+    reto: { tipo: 'ganzua', combinacion: [12, 33, 7] },
     premio: { tipo: 'bola', texto: 'Faltan pocos días… ¿lista para el final?' },
     bandera: { codigo: 'BANDERA{casi-navidad}', donde: 'mundo', pista: 'Mira dentro de la bota de Navidad.' }
   },
    {
-    titulo: 'Rompecabezas difícil',
+    titulo: 'Conecta las luces',
     musica: '',
-    reto: { tipo: 'deslizante', imagen: '', tam: 4 },
+    reto: { tipo: 'luces', filas: 5, columnas: 6 },
     premio: { tipo: 'foto', foto: '', pie: 'Siempre tú', texto: 'Gracias por cada foto, cada viaje y cada día normal a tu lado.' },
     bandera: { codigo: 'BANDERA{paciencia}', donde: 'consola' }
   },
 
    {
-    titulo: 'Las luces otra vez',
+    titulo: 'Espejos y linterna',
     musica: '',
-    reto: { tipo: 'morse', palabra: 'TEQUIERO' },
+    reto: { tipo: 'espejos' },
     premio: { tipo: 'cancion', cancion: 'Navidad contigo', artista: 'Tu artista favorito', audio: '', enlace: '', texto: 'Ponla mientras decoramos el árbol.' },
     bandera: { codigo: 'BANDERA{te-quiero-en-morse}', donde: 'invisible' }
   },
    {
-    titulo: 'La última búsqueda',
+    titulo: 'Las jarras',
     musica: '',
-    reto: { tipo: 'pasos', intro: 'Una última búsqueda antes de la bóveda.', pasos: [
-      { pista: 'Donde dejamos las llaves al llegar…', respuesta: 'LLAVE' },
-      { pista: 'En el bolsillo de tu abrigo favorito.', respuesta: 'ABRIGO' }
-    ] },
+    reto: { tipo: 'jarras', jarras: [3, 5], meta: 4,
+      pregunta: { texto: 'Última pregunta antes de la bóveda: ¿qué le pones siempre a tu chocolate?', respuesta: 'MALVAVISCOS' } },
     premio: { tipo: 'vale', vale: 'Un abrazo eterno', detalle: 'Válido para siempre, todas las veces que quieras.', texto: 'Este no se vence nunca.' },
     bandera: { codigo: 'BANDERA{ultima-pieza}', donde: 'mundo', pista: 'Está dentro de la caja de adornos de Navidad.' }
   },
