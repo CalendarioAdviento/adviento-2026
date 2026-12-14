@@ -177,14 +177,14 @@ var DIAS = [
   },
    {
     titulo: 'Siete diferencias',
-    musica: '',
+    musica: 'https://www.youtube.com/watch?v=2fQY-0B7jLY',
     reto: { tipo: 'diferencias', fallos: 3, esperaMin: 60 },
     premio: { tipo: 'bola', texto: 'Así como coleccionas bolas de nieve, vamos a coleccionar momentos juntos.' },
     bandera: { codigo: 'BANDERA{INDIFERENTE}', donde: 'premio' }
   },
    {
     titulo: 'El laberinto',
-    musica: '',
+    musica: 'https://www.youtube.com/watch?v=2rn-vMbFglI',
     reto: { tipo: 'laberinto', tam: 25, radio: 1.4, esperaMin: 60, items: { estrella: 2, linterna: 2, reloj: 3, bumeran: 4 } },
     premio: { tipo: 'regalo', papel: 'p-pino-lunares', texto: 'Tu regalo de hoy está escondido en la cocina. Pista: algo dulce.' },
     bandera: { codigo: 'BANDERA{NIEBLA}', donde: 'consola' }
