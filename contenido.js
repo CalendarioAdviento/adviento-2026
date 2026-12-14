@@ -185,9 +185,9 @@ var DIAS = [
    {
     titulo: 'El laberinto',
     musica: '',
-    reto: { tipo: 'laberinto', tam: 9 },
+    reto: { tipo: 'laberinto', tam: 25, radio: 1.4, esperaMin: 60, items: { estrella: 2, linterna: 2, reloj: 3, bumeran: 4 } },
     premio: { tipo: 'regalo', papel: 'p-pino-lunares', texto: 'Tu regalo de hoy está escondido en la cocina. Pista: algo dulce.' },
-    bandera: { codigo: 'BANDERA{salida-encontrada}', donde: 'consola' }
+    bandera: { codigo: 'BANDERA{NIEBLA}', donde: 'consola' }
   },
 
    {

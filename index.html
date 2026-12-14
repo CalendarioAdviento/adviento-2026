@@ -722,7 +722,16 @@ details summary{cursor:pointer;color:var(--nogal);font-size:14px}
 .tablero-piezas.completo{gap:0}
 .muestra{width:90px;border:3px solid var(--tinta);background:var(--lino)}
 /* laberinto */
-.laberinto canvas{width:min(400px,80vw);border:3px solid var(--tinta);image-rendering:auto}
+.laberinto canvas{width:min(520px,88vw);border:3px solid var(--tinta);image-rendering:auto;touch-action:none;background:var(--tinta)}
+.lab-efectos{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:32px}
+.lab-efecto{display:flex;align-items:center;gap:6px;font-family:'Special Elite',monospace;font-size:14px;background:var(--papel);border:2px solid var(--tinta);border-radius:16px;padding:2px 10px 2px 4px}
+.lab-efecto img{height:24px;width:auto}
+.lab-leyenda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;width:min(520px,88vw);font-size:14px;line-height:1.25;text-align:left}
+.lab-leyenda>div{display:flex;align-items:center;gap:8px}
+.lab-leyenda img{width:38px;height:38px;object-fit:contain;flex:none}
+.lab-leyenda .malo b{color:var(--arandano)}
+.lab-leyenda .bueno b{color:var(--pino)}
+@media (max-width:520px){.lab-leyenda{grid-template-columns:1fr}}
 .flechas{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,44px);gap:6px}
 .flechas button{font-size:18px;border:3px solid var(--tinta);background:var(--avena);cursor:pointer}
 .flechas [data-d="0"]{grid-column:2}
@@ -2787,9 +2796,9 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
     function limpiar() { piezas.forEach(function (x) { x.remove(); }); piezas = []; }
     function jugar() {
       limpiar(); var mia = ++ronda;
-      armar(poner, function () {
+      armar(poner, function (sinEspera) {   /* perder(true) = volver a empezar sin esperar */
         if (mia !== ronda) return; ronda++;
-        if (ms) { estado.esperas[n] = Date.now() + ms; guardarEstado(); diaTimeout(bloqueado, 1400); }
+        if (ms && sinEspera !== true) { estado.esperas[n] = Date.now() + ms; guardarEstado(); diaTimeout(bloqueado, 1400); }
         else diaTimeout(jugar, 1600);
       });
     }
@@ -4273,45 +4282,159 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
       esc.append(caja, pista('Toca las piezas junto al hueco para moverlas'));
     },
 
-    /* ---- LABERINTO: llevar a la niña hasta el regalo (flechas o botones) ---- */
-    laberinto: function (esc, r, fin) {
-      var N = r.tam || 9, paredes = [], vis = [], i;
-      for (i = 0; i < N * N; i++) { paredes.push([true, true, true, true]); vis.push(false); }   /* arriba, derecha, abajo, izquierda */
-      (function cavar(p) {
-        vis[p] = true;
-        barajar([[0, -N], [1, 1], [2, N], [3, -1]]).forEach(function (d) {
-          var q = p + d[1], f = Math.floor(p / N), c = p % N;
-          if (d[0] === 1 && c === N - 1 || d[0] === 3 && c === 0 || q < 0 || q >= N * N || vis[q]) return;
-          paredes[p][d[0]] = false; paredes[q][(d[0] + 2) % 4] = false; cavar(q);
-        });
-      })(0);
-      var T = 40, caja = tarjetaReto('laberinto', '<canvas width="' + N * T + '" height="' + N * T + '"></canvas><div class="flechas"><button data-d="0">▲</button><button data-d="3">◀</button><button data-d="2">▼</button><button data-d="1">▶</button></div>');
-      var cv = $('canvas', caja), ctx = cv.getContext('2d'), yo = 0, meta = N * N - 1, listo = false;
-      var nina = new Image(); nina.src = 'ilustraciones/nina-regalo.png';
-      var regalo = new Image(); regalo.src = 'ilustraciones/mono.png';
-      function dibujar() {
-        ctx.fillStyle = '#FBF6EC'; ctx.fillRect(0, 0, cv.width, cv.height);
-        ctx.strokeStyle = '#231F1C'; ctx.lineWidth = 3; ctx.lineCap = 'round';
-        paredes.forEach(function (w, p) {
-          var x = (p % N) * T, y = Math.floor(p / N) * T; ctx.beginPath();
-          if (w[0]) { ctx.moveTo(x, y); ctx.lineTo(x + T, y); } if (w[1]) { ctx.moveTo(x + T, y); ctx.lineTo(x + T, y + T); }
-          if (w[2]) { ctx.moveTo(x, y + T); ctx.lineTo(x + T, y + T); } if (w[3]) { ctx.moveTo(x, y); ctx.lineTo(x, y + T); }
-          ctx.stroke();
-        });
-        if (regalo.complete) ctx.drawImage(regalo, (meta % N) * T + 4, Math.floor(meta / N) * T + 6, T - 8, T - 12);
-        if (nina.complete) ctx.drawImage(nina, (yo % N) * T + 9, Math.floor(yo / N) * T + 2, T - 18, T - 4);
+    /* ---- LABERINTO A OSCURAS: solo se ve lo que alumbra la linterna alrededor de la niña ---- */
+    /* tam: casillas por lado. radio: tamaño de la luz (en casillas). esperaMin: espera del reloj de arena.
+       items: cuántos hay de cada uno { estrella, linterna, reloj, bumeran }. Los malos (reloj y bumerán)
+       nunca quedan en el único camino al regalo, así que siempre se pueden esquivar. */
+    laberinto: function (esc, r, fin, n) {
+      var N = r.tam || 15, RADIO = r.radio || 1.8, ESPERA = r.esperaMin == null ? 60 : r.esperaMin;
+      var CANT = Object.assign({ estrella: 2, linterna: 2, reloj: 3, bumeran: 4 }, r.items || {});
+      var cuanto = ESPERA >= 60 && ESPERA % 60 === 0 ? (ESPERA === 60 ? '1 hora' : ESPERA / 60 + ' horas') : ESPERA + ' minutos';
+      var ITEMS = {
+        estrella: { img: 'lab-estrella', bueno: true, nombre: 'Estrella', texto: 'quita la oscuridad por 2 segundos' },
+        linterna: { img: 'lab-linterna', bueno: true, nombre: 'Linterna', texto: 'agranda tu luz por 5 segundos' },
+        reloj: { img: 'lab-reloj', nombre: 'Reloj de arena', texto: 'pierdes y tienes que esperar ' + cuanto },
+        bumeran: { img: 'lab-bumeran', nombre: 'Bumerán', texto: 'te devuelve al inicio con un laberinto nuevo' }
+      };
+      var imgs = {};
+      Object.keys(ITEMS).concat(['nina-regalo', 'mono']).forEach(function (k) {
+        var im = new Image(); im.src = 'ilustraciones/' + (ITEMS[k] ? ITEMS[k].img : k) + '.png'; imgs[k] = im;
+      });
+      var leyenda = '<div class="lab-leyenda">' + Object.keys(ITEMS).map(function (k) {
+        var it = ITEMS[k];
+        return '<div class="' + (it.bueno ? 'bueno' : 'malo') + '"><img src="ilustraciones/' + it.img + '.png" alt=""><span><b>' + it.nombre + ':</b> ' + it.texto + '</span></div>';
+      }).join('') + '</div>';
+
+      var actual = null;   /* el mover() de la ronda en pantalla */
+      function tecla(e) {
+        var d = { ArrowUp: 0, ArrowRight: 1, ArrowDown: 2, ArrowLeft: 3, w: 0, d: 1, s: 2, a: 3 }[e.key];
+        if (d === undefined || !actual || !actual.caja.isConnected) return;
+        e.preventDefault(); actual.mover(d);
       }
-      nina.onload = regalo.onload = dibujar;
-      function mover(d) {
-        if (listo || paredes[yo][d]) return;
-        yo += [-N, 1, N, -1][d]; dibujar();
-        if (yo === meta) { listo = true; exito(caja, fin); }
-      }
-      $('.flechas', caja).addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) mover(+b.dataset.d); });
-      function tecla(e) { var d = { ArrowUp: 0, ArrowRight: 1, ArrowDown: 2, ArrowLeft: 3, w: 0, d: 1, s: 2, a: 3 }[e.key]; if (d !== undefined) { e.preventDefault(); mover(d); } }
       document.addEventListener('keydown', tecla); alLimpiar(function () { document.removeEventListener('keydown', tecla); });
-      dibujar();
-      esc.append(caja, pista('Usa las flechas del teclado (o los botones) para llegar al regalo'));
+
+      conEspera(esc, n, ESPERA, '¡Se volteó el reloj de arena!', 'Tendrás que esperar para volver a entrar al laberinto.', function (poner, perder) {
+        /* laberinto perfecto (un solo camino entre dos casillas), cavado sin recursión */
+        var paredes = [], vis = [], i;
+        for (i = 0; i < N * N; i++) { paredes.push([true, true, true, true]); vis.push(false); }   /* arriba, derecha, abajo, izquierda */
+        var pila = [0]; vis[0] = true;
+        while (pila.length) {
+          var p = pila[pila.length - 1], c = p % N;
+          var vec = [[0, -N], [1, 1], [2, N], [3, -1]].filter(function (d) {
+            var q = p + d[1];
+            return !(d[0] === 1 && c === N - 1 || d[0] === 3 && c === 0 || q < 0 || q >= N * N || vis[q]);
+          });
+          if (!vec.length) { pila.pop(); continue; }
+          var d = vec[Math.floor(Math.random() * vec.length)], q = p + d[1];
+          paredes[p][d[0]] = false; paredes[q][(d[0] + 2) % 4] = false; vis[q] = true; pila.push(q);
+        }
+        var META = N * N - 1, dist = [0], padre = [], cola = [0];
+        while (cola.length) {
+          var a = cola.shift();
+          [-N, 1, N, -1].forEach(function (dd, k) { var b = a + dd; if (!paredes[a][k] && dist[b] == null) { dist[b] = dist[a] + 1; padre[b] = a; cola.push(b); } });
+        }
+        var enCamino = {}, x;
+        for (x = META; x !== undefined; x = padre[x]) enCamino[x] = true;
+        var libres = barajar(dist.map(function (v, k) { return v > 3 && k !== META ? k : -1; }).filter(function (k) { return k >= 0; }));
+        var item = {};
+        ['reloj', 'bumeran', 'estrella', 'linterna'].forEach(function (tipo) {
+          for (var j = 0, falta = CANT[tipo]; j < libres.length && falta > 0; j++) {
+            var k = libres[j];
+            if (item[k] || !ITEMS[tipo].bueno && enCamino[k]) continue;
+            item[k] = tipo; falta--;
+          }
+        });
+
+        var T = 32, W = N * T;
+        var caja = poner(tarjetaReto('laberinto', '<div class="lab-efectos"></div><canvas width="' + W + '" height="' + W + '"></canvas>' + leyenda +
+          '<div class="flechas"><button data-d="0" aria-label="Arriba">▲</button><button data-d="3" aria-label="Izquierda">◀</button><button data-d="2" aria-label="Abajo">▼</button><button data-d="1" aria-label="Derecha">▶</button></div>'));
+        var cv = $('canvas', caja), ctx = cv.getContext('2d'), hud = $('.lab-efectos', caja);
+        /* las paredes se dibujan una sola vez */
+        var fondo = document.createElement('canvas'); fondo.width = fondo.height = W;
+        var fctx = fondo.getContext('2d');
+        fctx.fillStyle = '#FBF6EC'; fctx.fillRect(0, 0, W, W);
+        fctx.strokeStyle = '#231F1C'; fctx.lineWidth = 3; fctx.lineCap = 'round'; fctx.beginPath();
+        paredes.forEach(function (w, p) {
+          var x = (p % N) * T, y = Math.floor(p / N) * T;
+          if (w[0]) { fctx.moveTo(x, y); fctx.lineTo(x + T, y); } if (w[1]) { fctx.moveTo(x + T, y); fctx.lineTo(x + T, y + T); }
+          if (w[2]) { fctx.moveTo(x, y + T); fctx.lineTo(x + T, y + T); } if (w[3]) { fctx.moveTo(x, y); fctx.lineTo(x, y + T); }
+        });
+        fctx.stroke();
+        var osc = document.createElement('canvas'); osc.width = osc.height = W;
+        var octx = osc.getContext('2d');
+
+        var yo = 0, desde = 0, tMov = -1e9, MOV = 110, pend = null, listo = false;
+        var finLuz = 0, finGrande = 0, luz = 0, radio = RADIO, aviso = null, hudTxt = '';
+        function centro(p) { return [(p % N) * T + T / 2, Math.floor(p / N) * T + T / 2]; }
+        function imagen(im, cx, cy, s) {
+          if (!im.complete || !im.naturalWidth) return;
+          var k = s / Math.max(im.naturalWidth, im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+          ctx.drawImage(im, cx - w / 2, cy - h / 2, w, h);
+        }
+        function cuadro(t) {
+          if (!caja.isConnected) return;
+          if (pend !== null && t - tMov >= MOV * .7) { var dd = pend; pend = null; mover(dd); }
+          var k = Math.min(1, Math.max(0, (t - tMov) / MOV)), a = centro(desde), b = centro(yo);
+          var px = a[0] + (b[0] - a[0]) * k, py = a[1] + (b[1] - a[1]) * k;
+          ctx.drawImage(fondo, 0, 0);
+          Object.keys(item).forEach(function (c) { var m = centro(+c); imagen(imgs[item[c]], m[0], m[1], T - 6); });
+          var g0 = centro(META); imagen(imgs.mono, g0[0], g0[1], T - 6);
+          imagen(imgs['nina-regalo'], px, py, T - 2);
+          /* la oscuridad, con un agujero suave donde alumbra la linterna */
+          var quedan = finLuz - t, objLuz = quedan > 0 ? (quedan < 1200 && Math.floor(t / 130) % 2 ? .55 : 1) : 0;
+          luz += (objLuz - luz) * .18;
+          radio += ((t < finGrande ? RADIO * 2.3 : RADIO) - radio) * .1;
+          if (luz < .985) {
+            octx.globalCompositeOperation = 'source-over'; octx.clearRect(0, 0, W, W);
+            octx.fillStyle = 'rgba(20,15,13,' + (1 - luz) + ')'; octx.fillRect(0, 0, W, W);
+            octx.globalCompositeOperation = 'destination-out';
+            var R = radio * T + Math.sin(t / 170) * 1.5, g = octx.createRadialGradient(px, py, R * .4, px, py, R);
+            g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+            octx.fillStyle = g; octx.beginPath(); octx.arc(px, py, R, 0, Math.PI * 2); octx.fill();
+            ctx.drawImage(osc, 0, 0);
+          }
+          if (aviso && t - aviso.t < 1600) {
+            ctx.font = "bold 22px 'Alfa Slab One', serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            var tw = ctx.measureText(aviso.texto).width + 28;
+            ctx.fillStyle = aviso.malo ? '#A4262C' : '#2F4A3A'; ctx.fillRect((W - tw) / 2, W / 2 - 22, tw, 44);
+            ctx.strokeStyle = '#231F1C'; ctx.lineWidth = 3; ctx.strokeRect((W - tw) / 2, W / 2 - 22, tw, 44);
+            ctx.fillStyle = '#FBF6EC'; ctx.fillText(aviso.texto, W / 2, W / 2 + 1);
+          }
+          var txt = '';
+          if (finLuz - t > 0 && finLuz < Infinity) txt += '<span class="lab-efecto"><img src="ilustraciones/lab-estrella.png" alt="">Sin oscuridad: ' + Math.ceil((finLuz - t) / 1000) + ' s</span>';
+          if (finGrande - t > 0) txt += '<span class="lab-efecto"><img src="ilustraciones/lab-linterna.png" alt="">Luz grande: ' + Math.ceil((finGrande - t) / 1000) + ' s</span>';
+          if (txt !== hudTxt) { hud.innerHTML = hudTxt = txt; }
+          diaRaf(cuadro);
+        }
+        function recoger(tipo, t) {
+          var it = ITEMS[tipo];
+          if (tipo === 'estrella') { finLuz = t + 2000; Sfx.bien(); aviso = { texto: '¡Estrella! Todo se ve', t: t }; }
+          else if (tipo === 'linterna') { finGrande = t + 5000; Sfx.atrapar(); aviso = { texto: '¡Linterna! Más luz', t: t }; }
+          else if (tipo === 'reloj') { listo = true; Sfx.trampa(); aviso = { texto: '¡' + it.nombre + '!', t: t, malo: true }; perder(); }
+          else { listo = true; Sfx.error(); aviso = { texto: '¡Bumerán! Al inicio', t: t, malo: true }; perder(true); }
+        }
+        function mover(d) {
+          if (listo || paredes[yo][d]) return;
+          var t = performance.now();
+          if (t - tMov < MOV * .7) { pend = d; return; }
+          desde = yo; yo += [-N, 1, N, -1][d]; tMov = t;
+          if (item[yo]) { var tipo = item[yo]; delete item[yo]; recoger(tipo, t); }
+          if (!listo && yo === META) { listo = true; finLuz = Infinity; exito(caja, fin); }
+        }
+        actual = { caja: caja, mover: mover };
+        /* botones: mantener presionado sigue avanzando */
+        var rep = null, flechas = $('.flechas', caja);
+        function soltar() { clearInterval(rep); rep = null; }
+        flechas.addEventListener('pointerdown', function (e) {
+          var bt = e.target.closest('button'); if (!bt) return;
+          e.preventDefault(); soltar(); var dir = +bt.dataset.d; mover(dir);
+          rep = diaInterval(function () { if (!caja.isConnected) return soltar(); mover(dir); }, 150);
+        });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { flechas.addEventListener(ev, soltar); });
+        flechas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+        diaRaf(cuadro);
+      });
+      esc.append(pista('Lleva a la niña hasta el regalo, en la esquina de abajo a la derecha, con las flechas del teclado o los botones. Está oscuro: solo ves lo que alumbra tu linterna.'));
     },
 
     /* ---- ATRAPA LOS REGALOS: mover la taza con el ratón ---- */
