@@ -193,7 +193,7 @@ var DIAS = [
    {
     titulo: 'El trile',
     musica: 'https://www.youtube.com/watch?v=NoWqnjmh8KU',
-    reto: { tipo: 'trile', rondas: 5, cambios: [7, 11, 16, 19, 23], velocidades: [430, 310, 210, 140, 100] },
+    reto: { tipo: 'trile', rondas: 5, cambios: [7, 11, 16, 19, 23], velocidades: [430, 310, 210, 140, 100], esperaMin: 60 },
     premio: { tipo: 'raspa', premio: 'Un masaje en los pies' },
     bandera: { codigo: 'BANDERA{AÑO}', donde: 'premio' }
   },
