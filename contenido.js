@@ -200,9 +200,37 @@ var DIAS = [
    {
     titulo: '¿Quién se comió las galletas?',
     musica: '',
-    reto: { tipo: 'detective', intentos: 2, esperaMin: 60 },
-    premio: { tipo: 'foto', foto: '', pie: 'Tú y yo', texto: 'Me encanta esta foto porque se nota lo felices que estábamos.' },
-    bandera: { codigo: 'BANDERA{eso-lo-dijiste-tu}', donde: 'invisible' }
+    reto: {
+      tipo: 'detective', intentos: 2, esperaMin: 60,
+      preseleccion: {
+        cantidad: 4, intentos: 2, finales: [0, 1, 2, 3],
+        instruccion: 'En la audiencia preliminar no se juzga quién comió la galleta: se determina quiénes tuvieron acceso a la chimenea. Solo puedes usar las pruebas admitidas. Forma la única lista de cuatro nombres compatible con todo el expediente.',
+        pruebas: [
+          'Acta de la cerradura: durante la ventana relevante (21:06–21:13), <mark>exactamente cuatro</mark> de estos siete sospechosos tuvieron acceso a la chimenea.',
+          'Peritaje de cenizas: el gato y el reno comparten condición de acceso (ambos entraron o ninguno entró). Lo mismo ocurre, por separado, con el cascanueces y el muñeco de nieve.',
+          'Informe de residuos: el número de personas con acceso dentro del grupo gato–reno–cascanueces–muñeco de nieve es <mark>estrictamente mayor</mark> que el número con acceso dentro del grupo oso–moño–galleta de jengibre.'
+        ],
+        sospechosos: [
+          { nombre: 'El gato', img: 'sala/gato' },
+          { nombre: 'El reno', img: 'sala/reno' },
+          { nombre: 'El cascanueces', img: 'sala/cascanueces' },
+          { nombre: 'El muñeco de nieve', img: 'muneco' },
+          { nombre: 'El oso de peluche', img: 'sala/oso' },
+          { nombre: 'El moño de cinta', img: 'mono' },
+          { nombre: 'La galleta de jengibre', img: 'jengibre' }
+        ]
+      },
+      regla: 'La bandeja quedó vacía a las 21:10. Los cuatro declararon bajo juramento y el registro de la chimenea demuestra que <mark>exactamente dos declaraciones completas son verdaderas</mark>. Las otras dos son falsas.',
+      sospechosos: [
+        { nombre: 'El reno', img: 'sala/reno', dice: '«El gato y yo tenemos la misma condición: los dos inocentes o los dos culpables.»' },
+        { nombre: 'El gato', img: 'sala/gato', dice: '«El reno es inocente, entonces el cascanueces es culpable.»' },
+        { nombre: 'El cascanueces', img: 'sala/cascanueces', dice: '«El muñeco de nieve es inocente.»' },
+        { nombre: 'El muñeco de nieve', img: 'muneco', dice: '«La declaración del reno es falsa.»' }
+      ],
+      culpable: 1
+    },
+    premio: { tipo: 'foto', foto: 'fotos/16.jpeg', pie: 'Tú y yo', texto: 'Algún día haremos mercado para nuestra casita.' },
+    bandera: { codigo: 'BANDERA{1-ACUSADO}', donde: 'invisible' }
   },
    {
     titulo: 'El teléfono',

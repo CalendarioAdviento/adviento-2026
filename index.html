@@ -779,7 +779,20 @@ details summary{cursor:pointer;color:var(--nogal);font-size:14px}
 .sospechoso.inocente::after,.sospechoso.culpable::after{position:absolute;top:38%;left:50%;translate:-50% -50%;rotate:-14deg;font:20px 'Alfa Slab One',serif;padding:2px 8px;border:3px solid;animation:pop .35s both}
 .sospechoso.inocente::after{content:"INOCENTE";color:var(--pino)}
 .sospechoso.culpable::after{content:"¡CULPABLE!";color:var(--arandano);background:var(--papel)}
+.dossier-pruebas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;counter-reset:prueba}
+.dossier-prueba{position:relative;margin:0;padding:12px 10px 10px 34px;background:var(--avena);border:2px solid var(--tinta);font-size:13px;line-height:1.4;text-align:left}
+.dossier-prueba::before{counter-increment:prueba;content:counter(prueba);position:absolute;left:8px;top:10px;width:18px;height:18px;background:var(--arandano);color:var(--papel);border-radius:50%;font:12px/18px 'Alfa Slab One',serif;text-align:center}
+.seleccion-sospechosos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.seleccion-sospechoso{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:158px;padding:10px 7px;border:2.5px solid var(--tinta);background:var(--papel);font:inherit;color:var(--tinta);text-align:center;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
+.seleccion-sospechoso:hover{background:var(--mostaza);transform:translateY(-3px)}
+.seleccion-sospechoso img{height:76px;width:auto;max-width:100%;object-fit:contain}
+.seleccion-sospechoso h4{margin:0;font-family:'Abril Fatface',serif;font-weight:400;font-size:15px}
+.seleccion-sospechoso span{margin-top:auto;font:12px 'Alfa Slab One',serif;color:var(--arandano)}
+.seleccion-sospechoso.elegido{background:var(--mostaza);box-shadow:inset 0 0 0 3px var(--arandano)}
+.seleccion-sospechoso.elegido span{color:var(--tinta)}
+.detective-preseleccion .presentar-lista{margin-top:4px}
 @media (max-width:640px){.sospechosos{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.dossier-pruebas{grid-template-columns:1fr}.seleccion-sospechosos{grid-template-columns:repeat(2,1fr)}}
 /* teléfono de disco */
 .tel-pantalla{min-width:200px;padding:6px 16px;background:var(--tinta);color:#FFE6A6;font:26px 'Alfa Slab One',serif;letter-spacing:.12em;text-align:center;border-radius:4px}
 .tel-disco{position:relative;width:min(300px,76vw);aspect-ratio:1;border-radius:50%;background:var(--tinta);box-shadow:4px 6px 0 rgba(35,31,28,.3)}
@@ -3768,22 +3781,62 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
       ];
       var REGLA = r.regla || 'Alguien se comió las galletas que estaban en la chimenea. Los cuatro sospechosos declararon, pero <mark>solo uno dice la verdad</mark>.';
       var CULPABLE = r.culpable == null ? 2 : r.culpable, INTENTOS = r.intentos || 2;
+      var PRESELECCION = r.preseleccion;
       conEspera(esc, n, r.esperaMin == null ? 60 : r.esperaMin, 'El culpable se escapó', 'El caso se reabre en', function (poner, perder) {
-        var quedan = INTENTOS, acabado = false;
-        var caja = poner(tarjetaReto('detective', '<small class="reto-cont">EXPEDIENTE Nº 16</small><h3>¿Quién se comió las galletas?</h3><p class="reto-pista">' + REGLA + '</p>' +
-          '<div class="sospechosos">' + S.map(function (s, i) {
-            return '<div class="sospechoso" data-i="' + i + '"><img src="ilustraciones/' + s.img + '.png" alt=""><h4>' + s.nombre + '</h4><p>«' + s.dice + '»</p><button class="boton claro acusar">Acusar</button></div>';
-          }).join('') + '</div><p class="reto-msg">Tienes ' + INTENTOS + ' acusaciones.</p>'));
-        var msg = $('.reto-msg', caja);
-        caja.querySelectorAll('.acusar').forEach(function (b) {
-          b.addEventListener('click', function () {
-            if (acabado) return;
-            var tarjeta = b.parentNode, i = +tarjeta.dataset.i;
-            if (i === CULPABLE) { acabado = true; tarjeta.classList.add('culpable'); mensaje(msg, '¡Caso cerrado!', true); return exito(caja, fin); }
-            quedan--; tarjeta.classList.add('inocente'); b.disabled = true;
-            if (quedan <= 0) { acabado = true; mensaje(msg, 'Era inocente… y ya no te quedan acusaciones', false); return perder(); }
-            mensaje(msg, 'Era inocente. Te queda ' + quedan + ' acusación' + (quedan === 1 ? '' : 'es') + '.', false);
+        var caja = poner(tarjetaReto('detective'));
+
+        function interrogar() {
+          var quedan = INTENTOS, acabado = false;
+          caja.classList.remove('detective-pruebas', 'detective-preseleccion');
+          caja.innerHTML = '<small class="reto-cont">EXPEDIENTE Nº 16 · INTERROGATORIO</small><h3>¿Quién se comió las galletas?</h3><p class="reto-pista">' + REGLA + '</p>' +
+            '<div class="sospechosos">' + S.map(function (s, i) {
+              return '<div class="sospechoso" data-i="' + i + '"><img src="ilustraciones/' + s.img + '.png" alt=""><h4>' + s.nombre + '</h4><p>«' + s.dice + '»</p><button class="boton claro acusar">Acusar</button></div>';
+            }).join('') + '</div><p class="reto-msg">Tienes ' + INTENTOS + ' acusaciones.</p>';
+          var msg = $('.reto-msg', caja);
+          caja.querySelectorAll('.acusar').forEach(function (b) {
+            b.addEventListener('click', function () {
+              if (acabado) return;
+              var tarjeta = b.parentNode, i = +tarjeta.dataset.i;
+              if (i === CULPABLE) { acabado = true; tarjeta.classList.add('culpable'); mensaje(msg, '¡Caso cerrado!', true); return exito(caja, fin); }
+              quedan--; tarjeta.classList.add('inocente'); b.disabled = true;
+              if (quedan <= 0) { acabado = true; mensaje(msg, 'Era inocente… y ya no te quedan acusaciones', false); return perder(); }
+              mensaje(msg, 'Era inocente. Te queda ' + quedan + ' acusación' + (quedan === 1 ? '' : 'es') + '.', false);
+            });
           });
+        }
+
+        if (!PRESELECCION) return interrogar();
+        var TODOS = PRESELECCION.sospechosos || S, FINALES = PRESELECCION.finales || [], MAX = PRESELECCION.cantidad || FINALES.length || 4;
+        var intentosPrevios = PRESELECCION.intentos || INTENTOS, elegidos = [];
+        caja.classList.add('detective-preseleccion');
+        caja.innerHTML = '<small class="reto-cont">EXPEDIENTE Nº 16 · AUDIENCIA PRELIMINAR</small><h3>¿Quiénes pasan al interrogatorio?</h3><p class="reto-pista">' + (PRESELECCION.instruccion || 'Examina las pruebas admitidas y selecciona exactamente a quienes necesariamente tuvieron acceso a la chimenea.') + '</p>' +
+          '<div class="dossier-pruebas">' + (PRESELECCION.pruebas || []).map(function (p) { return '<p class="dossier-prueba">' + p + '</p>'; }).join('') + '</div>' +
+          '<div class="seleccion-sospechosos">' + TODOS.map(function (s, i) {
+            return '<button class="seleccion-sospechoso" type="button" data-i="' + i + '"><img src="ilustraciones/' + s.img + '.png" alt=""><h4>' + s.nombre + '</h4><span>Seleccionar</span></button>';
+          }).join('') + '</div><p class="reto-msg">Selecciona ' + MAX + ' sospechosos para la lista final.</p><button class="boton verde presentar-lista">Presentar lista final</button>';
+        var aviso = $('.reto-msg', caja), presentar = $('.presentar-lista', caja);
+        function refrescarSeleccion() {
+          caja.querySelectorAll('.seleccion-sospechoso').forEach(function (b) {
+            var activo = elegidos.indexOf(+b.dataset.i) !== -1;
+            b.classList.toggle('elegido', activo); $('span', b).textContent = activo ? 'En la lista' : 'Seleccionar';
+          });
+          aviso.textContent = elegidos.length === MAX ? 'Lista completa. Contrástala con cada prueba antes de presentarla.' : 'Has seleccionado ' + elegidos.length + ' de ' + MAX + ' sospechosos.';
+        }
+        caja.querySelectorAll('.seleccion-sospechoso').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var i = +b.dataset.i, pos = elegidos.indexOf(i);
+            if (pos === -1) { if (elegidos.length >= MAX) return mensaje(aviso, 'La lista ya tiene ' + MAX + ' nombres. Retira uno antes de añadir otro.', false); elegidos.push(i); }
+            else elegidos.splice(pos, 1);
+            Sfx.papel(.18); refrescarSeleccion();
+          });
+        });
+        presentar.addEventListener('click', function () {
+          if (elegidos.length !== MAX) return mensaje(aviso, 'La lista debe contener exactamente ' + MAX + ' nombres.', false);
+          var correcta = elegidos.slice().sort().join(',') === FINALES.slice().sort().join(',');
+          if (correcta) { mensaje(aviso, 'Lista admitida. Ahora puedes contrastar sus declaraciones.', true); return diaTimeout(interrogar, 750); }
+          intentosPrevios--;
+          if (!intentosPrevios) { mensaje(aviso, 'La lista contradice al menos una prueba admitida.', false); return perder(); }
+          mensaje(aviso, 'Esa lista no satisface todo el expediente. Te queda ' + intentosPrevios + ' intento.', false);
         });
       });
     },
