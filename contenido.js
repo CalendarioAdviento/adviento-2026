@@ -199,7 +199,7 @@ var DIAS = [
   },
    {
     titulo: '¿Quién se comió las galletas?',
-    musica: '',
+    musica: 'https://www.youtube.com/watch?v=iNKxl_-nFTk',
     reto: {
       tipo: 'detective', intentos: 2, esperaMin: 60,
       preseleccion: {
