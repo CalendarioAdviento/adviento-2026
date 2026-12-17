@@ -234,11 +234,11 @@ var DIAS = [
   },
    {
     titulo: 'El teléfono',
-    musica: '',
-    reto: { tipo: 'telefono', numero: '3117', acertijo: 'Llámame. Mi número es: los días que tiene diciembre, seguidos de las puertas que llevas abiertas contando esta.',
-      audio: '', mensaje: 'Aquí va lo que dice tu mensaje de voz (graba un audio, guárdalo en canciones/ y pon la ruta en audio).' },
-    premio: { tipo: 'carta', saludo: 'Mi amor:', texto: 'Te quiero por tu risa, por tus abrazos, por cómo me cuidas…\nY por mil cosas más que no caben en esta hoja.' },
-    bandera: { codigo: 'BANDERA{entre-paginas}', donde: 'mundo', pista: 'El mensaje de voz te dice dónde está.' }
+    musica: 'https://www.youtube.com/watch?v=2Vv-BfVoq4g',
+    reto: { tipo: 'telefono', numero: '54610', acertijo: 'Estos días quiero escucharte',
+      audio: 'canciones/Grabacion_reversed.mp3'},
+    premio: { tipo: 'carta', saludo: 'Mi amor:', texto: 'Espero que nuestro amor pronto tenga menos llamadas y más tiempo de la mano.' },
+    bandera: { codigo: 'BANDERA{54610}', donde: 'mundo', pista: 'Escucha con atención.' }
   },
    {
     titulo: 'La balanza',
