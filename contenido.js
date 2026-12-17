@@ -236,7 +236,7 @@ var DIAS = [
     titulo: 'El teléfono',
     musica: 'https://www.youtube.com/watch?v=2Vv-BfVoq4g',
     reto: { tipo: 'telefono', numero: '54610', acertijo: 'Estos días quiero escucharte',
-      audio: 'canciones/Grabacion_reversed.mp3'},
+      audio: 'canciones/Grabacion_reversed.mp3', mensaje: 'Escucha con atención.'},
     premio: { tipo: 'carta', saludo: 'Mi amor:', texto: 'Espero que nuestro amor pronto tenga menos llamadas y más tiempo de la mano.' },
     bandera: { codigo: 'BANDERA{54610}', donde: 'mundo', pista: 'Escucha con atención.' }
   },
@@ -245,7 +245,7 @@ var DIAS = [
     musica: '',
     reto: { tipo: 'balanza', regalos: 12, pesadas: 3, esperaMin: 60 },
     premio: { tipo: 'vale', vale: 'Un día sin quehaceres', detalle: 'Yo lavo, yo cocino, tú descansas.', texto: 'Sin fecha de vencimiento.' },
-    bandera: { codigo: 'BANDERA{parejas}', donde: 'premio' }
+    bandera: { codigo: 'BANDERA{2-BALANZAS}', donde: 'premio' }
   },
    {
     titulo: 'Pinta por números',

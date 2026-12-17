@@ -805,6 +805,7 @@ details summary{cursor:pointer;color:var(--nogal);font-size:14px}
 .tel-mensaje{display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 18px;background:var(--avena);border:2.5px dashed var(--tinta);text-align:center;animation:pop .4s both}
 .tel-mensaje p{margin:0;font-size:17px;line-height:1.5}
 .tel-mensaje.oculto{display:none}
+.tel-acciones{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 /* la balanza */
 .bal-escena{position:relative;width:min(420px,86vw);height:190px}
 .bal-pie{position:absolute;left:50%;bottom:0;width:10px;height:150px;margin-left:-5px;background:var(--nogal);border:2px solid var(--tinta)}
@@ -3882,11 +3883,16 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
         diaTimeout(function () {
           msg.textContent = '';
           var m = $('.tel-mensaje', caja);
-          m.innerHTML = '<p>' + (r.mensaje || 'Aquí va tu mensaje de voz. Graba un audio y ponlo en el día 17 (audio: \'canciones/mensaje.mp3\').') + '</p><button class="boton verde">Colgar y seguir</button>';
+          m.innerHTML = '<p>' + (r.mensaje || 'Aquí va tu mensaje de voz. Graba un audio y ponlo en el día 17 (audio: \'canciones/mensaje.mp3\').') + '</p><div class="tel-acciones"><button class="boton claro tel-repetir">Volver a llamar</button><button class="boton verde tel-seguir">Colgar y seguir</button></div>';
           m.classList.remove('oculto');
           var audio = r.audio ? new Audio(r.audio) : null;
-          if (audio) { audio.play().catch(function () {}); alLimpiar(function () { audio.pause(); }); }
-          $('.boton', m).addEventListener('click', function () { if (audio) audio.pause(); exito(caja, fin); });
+          function reproducir() {
+            if (!audio) return;
+            audio.pause(); audio.currentTime = 0; audio.play().catch(function () {});
+          }
+          if (audio) { reproducir(); alLimpiar(function () { audio.pause(); }); }
+          $('.tel-repetir', m).addEventListener('click', reproducir);
+          $('.tel-seguir', m).addEventListener('click', function () { if (audio) audio.pause(); exito(caja, fin); });
         }, 2000);
       }
       esc.append(caja, pista('Toca un número del disco para marcarlo. «Colgar» borra lo marcado.'));
