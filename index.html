@@ -807,19 +807,46 @@ details summary{cursor:pointer;color:var(--nogal);font-size:14px}
 .tel-mensaje.oculto{display:none}
 .tel-acciones{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 /* la balanza */
-.bal-escena{position:relative;width:min(420px,86vw);height:190px}
-.bal-pie{position:absolute;left:50%;bottom:0;width:10px;height:150px;margin-left:-5px;background:var(--nogal);border:2px solid var(--tinta)}
-.bal-pie::after{content:"";position:absolute;left:50%;bottom:-2px;width:90px;height:14px;translate:-50% 0;background:var(--nogal);border:2px solid var(--tinta);border-radius:6px 6px 0 0}
-.bal-brazo{position:absolute;left:8%;right:8%;top:38px;height:10px;background:var(--mostaza);border:2px solid var(--tinta);border-radius:5px;z-index:2;transition:rotate .6s cubic-bezier(.3,1.4,.5,1)}
-.bal-plato{position:absolute;top:56px;width:40%;min-height:64px;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;gap:3px;padding:4px 4px 8px;
-  border-bottom:6px solid var(--tinta);border-radius:0 0 50% 50% / 0 0 30% 30%;background:rgba(201,151,63,.18);transition:translate .6s cubic-bezier(.3,1.4,.5,1)}
+.bal-escena{position:relative;width:min(360px,86vw);aspect-ratio:242/229;margin:-8px 0}
+.bal-dibujo{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.bal-dibujo use{transform-box:view-box;transition:transform .6s cubic-bezier(.15,.7,.25,1)}
+.bal-brazo{transform-origin:50% 14.63%}
+.bal-escena.inclinada-izq .bal-brazo{transform:rotate(-9deg)}
+.bal-escena.inclinada-der .bal-brazo{transform:rotate(9deg)}
+.bal-escena.inclinada-izq .bal-carga-izq,.bal-escena.inclinada-izq .bal-plato.izq{transform:translate(4px,13px)}
+.bal-escena.inclinada-izq .bal-carga-der,.bal-escena.inclinada-izq .bal-plato.der{transform:translate(-4px,-13px)}
+.bal-escena.inclinada-der .bal-carga-izq,.bal-escena.inclinada-der .bal-plato.izq{transform:translate(-4px,-13px)}
+.bal-escena.inclinada-der .bal-carga-der,.bal-escena.inclinada-der .bal-plato.der{transform:translate(4px,13px)}
+.bal-escena.moviendose.inclinada-izq .bal-brazo{animation:vigaIzq .72s cubic-bezier(.15,.7,.25,1)}
+.bal-escena.moviendose.inclinada-der .bal-brazo{animation:vigaDer .72s cubic-bezier(.15,.7,.25,1)}
+.bal-escena.moviendose:not(.inclinada-izq):not(.inclinada-der) .bal-brazo{animation:vigaNivel .72s cubic-bezier(.15,.7,.25,1)}
+@keyframes vigaIzq{0%{transform:rotate(0)}38%{transform:rotate(-12deg)}60%{transform:rotate(-7deg)}82%{transform:rotate(-9.5deg)}100%{transform:rotate(-9deg)}}
+@keyframes vigaDer{0%{transform:rotate(0)}38%{transform:rotate(12deg)}60%{transform:rotate(7deg)}82%{transform:rotate(9.5deg)}100%{transform:rotate(9deg)}}
+@keyframes vigaNivel{0%,100%{transform:rotate(0)}38%{transform:rotate(-1.5deg)}60%{transform:rotate(1deg)}82%{transform:rotate(-.5deg)}}
+.bal-escena.moviendose.inclinada-izq .bal-carga-izq,.bal-escena.moviendose.inclinada-izq .bal-plato.izq{animation:cargaBajaIzq .72s cubic-bezier(.15,.7,.25,1)}
+.bal-escena.moviendose.inclinada-izq .bal-carga-der,.bal-escena.moviendose.inclinada-izq .bal-plato.der{animation:cargaSubeDer .72s cubic-bezier(.15,.7,.25,1)}
+.bal-escena.moviendose.inclinada-der .bal-carga-izq,.bal-escena.moviendose.inclinada-der .bal-plato.izq{animation:cargaSubeIzq .72s cubic-bezier(.15,.7,.25,1)}
+.bal-escena.moviendose.inclinada-der .bal-carga-der,.bal-escena.moviendose.inclinada-der .bal-plato.der{animation:cargaBajaDer .72s cubic-bezier(.15,.7,.25,1)}
+@keyframes cargaBajaIzq{0%{transform:translate(0,0)}38%{transform:translate(5px,16px)}60%{transform:translate(2px,10px)}82%{transform:translate(5px,14px)}100%{transform:translate(4px,13px)}}
+@keyframes cargaSubeDer{0%{transform:translate(0,0)}38%{transform:translate(-5px,-16px)}60%{transform:translate(-2px,-10px)}82%{transform:translate(-5px,-14px)}100%{transform:translate(-4px,-13px)}}
+@keyframes cargaSubeIzq{0%{transform:translate(0,0)}38%{transform:translate(-5px,-16px)}60%{transform:translate(-2px,-10px)}82%{transform:translate(-5px,-14px)}100%{transform:translate(-4px,-13px)}}
+@keyframes cargaBajaDer{0%{transform:translate(0,0)}38%{transform:translate(5px,16px)}60%{transform:translate(2px,10px)}82%{transform:translate(5px,14px)}100%{transform:translate(4px,13px)}}
+.bal-escena.moviendose:not(.inclinada-izq):not(.inclinada-der) .bal-carga-izq,.bal-escena.moviendose:not(.inclinada-izq):not(.inclinada-der) .bal-carga-der,.bal-escena.moviendose:not(.inclinada-izq):not(.inclinada-der) .bal-plato{animation:cargaNivel .72s cubic-bezier(.15,.7,.25,1)}
+@keyframes cargaNivel{0%,100%{transform:translate(0,0)}38%{transform:translate(0,4px)}60%{transform:translate(0,-2px)}82%{transform:translate(0,1px)}}
+.bal-plato{position:absolute;top:43%;width:36%;height:14%;display:flex;flex-wrap:wrap;align-content:flex-end;align-items:flex-end;justify-content:center;gap:0;padding:0 1%;overflow:visible;transition:transform .6s cubic-bezier(.15,.7,.25,1)}
 .bal-plato.izq{left:0}.bal-plato.der{right:0}
 .bal-mesa{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:50px}
-.bal-regalo{width:42px;height:40px;border:2.5px solid var(--tinta);cursor:pointer;font:15px 'Alfa Slab One',serif;color:var(--papel);padding:0;
-  background:linear-gradient(90deg,transparent 42%,var(--papel) 42% 58%,transparent 58%),var(--c);box-shadow:2px 3px 0 rgba(35,31,28,.3);text-shadow:0 0 3px var(--tinta)}
-.bal-plato .bal-regalo{width:34px;height:32px;font-size:13px}
-.eligiendo .bal-regalo:hover{outline:3px solid var(--mostaza)}
-.bal-regalo.elegido{outline:4px solid var(--mostaza);translate:0 -6px}
+.bal-regalo{position:relative;display:grid;place-items:center;width:44px;height:46px;padding:1px;border:0;background:transparent;cursor:pointer;transition:scale .16s,filter .16s}
+.bal-regalo img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(1px 2px 1px rgba(35,31,28,.3));pointer-events:none}
+.bal-numero{position:absolute;right:-2px;bottom:-1px;min-width:16px;height:16px;padding:0 2px;border-radius:50%;background:var(--papel);border:1px solid var(--tinta);color:var(--tinta);font:10px/14px 'Alfa Slab One',serif;text-align:center}
+.bal-plato .bal-regalo{width:24%;height:55%;margin-bottom:-9px;padding:0}
+.bal-plato .bal-numero{right:-2px;bottom:-1px;min-width:12px;height:12px;font-size:8px;line-height:10px}
+.eligiendo .bal-regalo:hover{scale:1.1}
+.bal-regalo.elegido{filter:drop-shadow(0 0 5px var(--mostaza));scale:1.12}
+.bal-regalo.moviendo{animation:regaloCae .42s cubic-bezier(.25,.75,.3,1) var(--demora,0ms) both}
+.bal-regalo.sacudiendo{animation:regaloAcompana .72s cubic-bezier(.15,.7,.25,1)}
+@keyframes regaloCae{0%{transform:translateY(-28px) rotate(-8deg) scale(.82)}72%{transform:translateY(4px) rotate(2deg) scale(1.04)}100%{transform:translateY(0) rotate(0) scale(1)}}
+@keyframes regaloAcompana{0%{translate:0 -4px}48%{translate:0 4px}72%{translate:0 -2px}88%{translate:0 1px}100%{translate:0 0}}
 .bal-historia{margin:0;padding-left:22px;font-size:15px;line-height:1.6;align-self:stretch}
 .bal-botones{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 /* pinta por números */
@@ -3900,17 +3927,23 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
 
     /* ---- LA BALANZA: 12 regalos, uno pesa distinto, 3 pesadas ---- */
     balanza: function (esc, r, fin, n) {
-      var N = r.regalos || 12, PESADAS = r.pesadas || 3, COL = ['var(--arandano)', 'var(--pino)', 'var(--mostaza)', 'var(--nogal)'];
+      var N = r.regalos || 12, PESADAS = r.pesadas || 3;
       conEspera(esc, n, r.esperaMin == null ? 60 : r.esperaMin, 'Ese no era', 'Los regalos se volverán a mezclar en', function (poner, perder) {
         var raro = Math.floor(Math.random() * N), pesado = Math.random() < .5, usadas = 0, modo = 'pesar', elegido = -1, acabado = false;
         var caja = poner(tarjetaReto('balanza', '<p class="reto-pista">Uno de estos ' + N + ' regalos pesa distinto, pero no sabes si más o menos. Toca un regalo para ponerlo en un plato. Tienes <b>' + PESADAS + ' pesadas</b>.</p>' +
-          '<div class="bal-escena"><div class="bal-brazo"></div><div class="bal-plato izq"></div><div class="bal-plato der"></div><div class="bal-pie"></div></div>' +
+          '<div class="bal-escena"><svg class="bal-dibujo" viewBox="0 0 242 229" aria-hidden="true" focusable="false"><use class="bal-soporte" href="ilustraciones/antique-balance.svg#soporte"></use><use class="bal-brazo" href="ilustraciones/antique-balance.svg#brazo"></use><use class="bal-carga-izq" href="ilustraciones/antique-balance.svg#cuerdas-izq"></use><use class="bal-carga-der" href="ilustraciones/antique-balance.svg#cuerdas-der"></use><use class="bal-carga-izq" href="ilustraciones/antique-balance.svg#plato-izq"></use><use class="bal-carga-der" href="ilustraciones/antique-balance.svg#plato-der"></use><use class="bal-eje" href="ilustraciones/antique-balance.svg#eje"></use></svg><div class="bal-plato izq"></div><div class="bal-plato der"></div></div>' +
           '<div class="bal-mesa"></div><ol class="bal-historia"></ol>' +
-          '<div class="bal-botones"><button class="boton bal-pesar">Pesar (' + PESADAS + ')</button><button class="boton claro bal-saber">Ya sé cuál es</button></div><p class="reto-msg"></p>'));
-        var mesa = $('.bal-mesa', caja), izq = $('.bal-plato.izq', caja), der = $('.bal-plato.der', caja), brazo = $('.bal-brazo', caja), msg = $('.reto-msg', caja);
+          '<div class="bal-botones"><button class="boton bal-pesar">Pesar (' + PESADAS + ')</button><button class="boton claro bal-limpiar" title="Baja todos los regalos y nivela la balanza">Limpiar todo</button><button class="boton claro bal-saber">Ya sé cuál es</button></div><p class="reto-msg"></p>'));
+        var mesa = $('.bal-mesa', caja), izq = $('.bal-plato.izq', caja), der = $('.bal-plato.der', caja), escena = $('.bal-escena', caja), msg = $('.reto-msg', caja);
+        function animar(el, clase) { el.classList.remove('moviendo', 'sacudiendo', 'moviendose'); void el.offsetWidth; el.classList.add(clase); }
+        escena.addEventListener('animationend', function (e) { if (e.target.classList.contains('bal-brazo')) escena.classList.remove('moviendose'); });
         var regalos = [];
         for (var i = 0; i < N; i++) {
-          var g = crear('button', 'bal-regalo', String(i + 1)); g.dataset.i = i; g.style.setProperty('--c', COL[i % COL.length]);
+          var g = crear('button', 'bal-regalo'), im = crear('img'), numero = crear('span', 'bal-numero', String(i + 1));
+          g.type = 'button'; g.dataset.i = i; g.setAttribute('aria-label', 'Regalo ' + (i + 1));
+          g.style.setProperty('--demora', (i * 18) + 'ms');
+          im.src = 'ilustraciones/regalo-' + (i % 5 + 1) + '.png'; im.alt = ''; g.append(im, numero);
+          g.addEventListener('animationend', function () { this.classList.remove('moviendo', 'sacudiendo'); });
           g.addEventListener('click', clicRegalo); mesa.append(g); regalos.push(g);
         }
         function clicRegalo() {
@@ -3924,28 +3957,35 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
             return;
           }
           (g.parentNode === mesa ? izq : g.parentNode === izq ? der : mesa).append(g);
-          inclinar(0); Sfx.pop();
+          animar(g, 'moviendo'); inclinar(0, true); Sfx.pop();
         }
         function peso(plato) { return [].reduce.call(plato.children, function (s, g) { return s + (+g.dataset.i === raro ? (pesado ? 1.5 : .5) : 1); }, 0); }
-        function inclinar(dif) {
-          var ang = dif > 0 ? -9 : dif < 0 ? 9 : 0;
-          brazo.style.rotate = ang + 'deg'; izq.style.translate = '0 ' + (-ang * 2.2) + 'px'; der.style.translate = '0 ' + (ang * 2.2) + 'px';
+        function inclinar(dif, mover) {
+          var estado = dif > 0 ? 'izq' : dif < 0 ? 'der' : 'nivel';
+          escena.classList.toggle('inclinada-izq', estado === 'izq');
+          escena.classList.toggle('inclinada-der', estado === 'der');
+          if (mover) animar(escena, 'moviendose');
         }
         $('.bal-pesar', caja).addEventListener('click', function () {
           if (acabado || modo !== 'pesar') return;
           if (usadas >= PESADAS) return mensaje(msg, 'Ya usaste tus ' + PESADAS + ' pesadas', false);
           if (!izq.children.length || !der.children.length) return mensaje(msg, 'Pon regalos en los dos platos', false);
           usadas++; this.textContent = 'Pesar (' + (PESADAS - usadas) + ')';
-          var dif = peso(izq) - peso(der); inclinar(dif); Sfx.estampa();
+          var dif = peso(izq) - peso(der); inclinar(dif, true); [].forEach.call(izq.children, function (g) { animar(g, 'sacudiendo'); }); [].forEach.call(der.children, function (g) { animar(g, 'sacudiendo'); }); Sfx.estampa();
           var nums = function (p) { return [].map.call(p.children, function (g) { return g.textContent; }).join(', '); };
           var li = crear('li', '', '<b>' + nums(izq) + '</b> contra <b>' + nums(der) + '</b>: ' + (dif > 0 ? 'baja la izquierda' : dif < 0 ? 'baja la derecha' : 'quedan iguales'));
           $('.bal-historia', caja).append(li);
           msg.textContent = '';
         });
+        $('.bal-limpiar', caja).addEventListener('click', function () {
+          if (acabado || modo !== 'pesar') return;
+          regalos.forEach(function (g) { mesa.append(g); animar(g, 'moviendo'); });
+          inclinar(0, true); msg.textContent = ''; msg.className = 'reto-msg'; Sfx.pop();
+        });
         $('.bal-saber', caja).addEventListener('click', function () {
           if (acabado) return;
           modo = 'elegir'; caja.classList.add('eligiendo');
-          regalos.forEach(function (g) { mesa.append(g); }); inclinar(0);
+          regalos.forEach(function (g) { mesa.append(g); animar(g, 'moviendo'); }); inclinar(0, true);
           msg.textContent = 'Toca el regalo distinto'; msg.className = 'reto-msg';
         });
         function responder(mas) {

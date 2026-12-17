@@ -244,7 +244,7 @@ var DIAS = [
     titulo: 'La balanza',
     musica: '',
     reto: { tipo: 'balanza', regalos: 12, pesadas: 3, esperaMin: 60 },
-    premio: { tipo: 'vale', vale: 'Un día sin quehaceres', detalle: 'Yo lavo, yo cocino, tú descansas.', texto: 'Sin fecha de vencimiento.' },
+    premio: { tipo: 'vale', vale: 'Un picnic con lectura', detalle: 'Comidita, tu kobo y aire fresco.', texto: 'Sin fecha de vencimiento.' },
     bandera: { codigo: 'BANDERA{2-BALANZAS}', donde: 'premio' }
   },
    {
