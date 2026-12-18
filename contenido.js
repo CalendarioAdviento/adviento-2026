@@ -242,14 +242,14 @@ var DIAS = [
   },
    {
     titulo: 'La balanza',
-    musica: '',
+    musica: 'https://www.youtube.com/watch?v=hNDtsPMX7p0',
     reto: { tipo: 'balanza', regalos: 12, pesadas: 3, esperaMin: 60 },
     premio: { tipo: 'vale', vale: 'Un picnic con lectura', detalle: 'Comidita, tu kobo y aire fresco.', texto: 'Sin fecha de vencimiento.' },
     bandera: { codigo: 'BANDERA{2-BALANZAS}', donde: 'premio' }
   },
    {
     titulo: 'Pinta por números',
-    musica: '',
+    musica: 'https://www.youtube.com/watch?v=ApCIF4NOtec',
     reto: { tipo: 'nonograma' },
     premio: { tipo: 'raspa', premio: '¡Chocolate caliente!', texto: 'Con malvaviscos, como te gusta.' },
     bandera: { codigo: 'BANDERA{con-malvaviscos}', donde: 'titulo' }
