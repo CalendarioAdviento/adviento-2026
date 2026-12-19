@@ -861,6 +861,47 @@ details summary{cursor:pointer;color:var(--nogal);font-size:14px}
 .nono-modo{display:flex;gap:10px}
 .nono-modo .boton{font-size:15px;padding:7px 16px}
 .nono-modo .boton:not(.activo){background:var(--papel);color:var(--tinta)}
+.nono-rgb-encabezado{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;width:100%}
+.nono-rgb-vista{width:min(140px,34vw);height:auto;max-height:210px;image-rendering:pixelated;border:2px solid var(--tinta);background:var(--papel);box-shadow:3px 4px 0 rgba(35,31,28,.25);object-fit:contain}
+.nono-rgb-pistas{margin:0;text-align:center;color:var(--nogal);font-size:14px}
+.nono-rgb-progreso{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.nono-rgb-canal{padding:5px 10px;border:2px solid var(--tinta);background:var(--papel);font:13px 'Alfa Slab One',serif;opacity:.55}
+.nono-rgb-canal.actual{opacity:1;box-shadow:0 0 0 3px var(--mostaza)}
+.nono-rgb-canal.completo{opacity:1;background:var(--avena)}
+.nono-rgb-tablero{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;max-width:100%;max-height:min(65vh,720px);overflow:auto;border:2px solid var(--tinta);background:var(--papel);overscroll-behavior:contain}
+.nono-rgb-herramientas{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;width:100%}
+.nono-grande{--celda:10px;position:relative;display:grid;grid-template-columns:max-content repeat(var(--cols),var(--celda));grid-template-rows:max-content repeat(var(--rows),var(--celda));gap:1px;width:max-content;max-width:100%;padding:6px;user-select:none;touch-action:none}
+.nono-rgb-tablero .nono-grande{margin:0 auto}
+.nono-grande-pc{width:var(--celda,10px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;color:var(--nogal);font:7px/8px 'Alfa Slab One',serif}
+.nono-grande-pf{display:flex;align-items:center;justify-content:flex-end;padding-right:6px;white-space:nowrap;color:var(--nogal);font:8px 'Alfa Slab One',serif}
+.nono-grande-pc.ok,.nono-grande-pf.ok{color:var(--pino);opacity:.5}
+.nono-grande-celda{width:var(--celda,10px);height:var(--celda,10px);border:1px solid rgba(35,31,28,.28);background:var(--papel);padding:0;cursor:crosshair}
+.nono-grande-celda.llena{background:var(--canal)}
+.nono-grande-celda.marca::after{content:"";display:block;width:4px;height:4px;margin:auto;border-radius:50%;background:var(--arandano)}
+.nono-grande-celda.fija{cursor:not-allowed;border-color:var(--tinta)}
+.nono-grande-celda.fija::after{content:"✓";display:grid;place-items:center;width:100%;height:100%;color:var(--tinta);font-size:7px;line-height:1}
+.nono-grande-celda.fija.llena::after{color:#fff;text-shadow:0 1px 2px var(--tinta)}
+.nono-rgb:fullscreen .nono-grande-celda.fija::after,.nono-rgb.nono-expandido .nono-grande-celda.fija::after{font-size:12px}
+.nono-medidor-seleccion{position:absolute;z-index:2;border:2px solid var(--arandano);pointer-events:none}
+.nono-medidor-cuenta{position:absolute;top:-11px;right:-11px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 4px;border:2px solid var(--tinta);border-radius:3px;background:var(--mostaza);color:var(--tinta);font:12px 'Alfa Slab One',serif;box-shadow:1px 2px 0 rgba(35,31,28,.25)}
+.nono-rgb-pantalla{z-index:3;font-size:13px;padding:6px 12px}
+.nono-rgb:fullscreen,.nono-rgb.nono-expandido{position:fixed;inset:0;z-index:9999;display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,20vw,260px);grid-template-rows:minmax(0,1fr);gap:clamp(12px,2vw,28px);width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:clamp(12px,2.5vw,36px);align-items:stretch;justify-items:stretch;border:0;box-shadow:none;background:var(--papel);overflow:hidden}
+.nono-rgb:fullscreen .nono-rgb-encabezado,.nono-rgb.nono-expandido .nono-rgb-encabezado,.nono-rgb:fullscreen .nono-rgb-progreso,.nono-rgb.nono-expandido .nono-rgb-progreso,.nono-rgb:fullscreen .reto-msg,.nono-rgb.nono-expandido .reto-msg{display:none}
+.nono-rgb:fullscreen .nono-rgb-tablero,.nono-rgb.nono-expandido .nono-rgb-tablero{grid-column:1;grid-row:1;width:100%;height:100%;min-width:0;max-width:none;max-height:none;min-height:0;align-items:center;justify-content:flex-start;border:0;background:transparent}
+.nono-rgb:fullscreen .nono-rgb-herramientas,.nono-rgb.nono-expandido .nono-rgb-herramientas{grid-column:2;grid-row:1;flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:stretch;width:100%;height:100%;padding:16px;border-left:2px solid rgba(35,31,28,.25)}
+.nono-rgb:fullscreen .nono-rgb-modo,.nono-rgb.nono-expandido .nono-rgb-modo{flex-direction:column;gap:10px;width:100%;border:0;box-shadow:none}
+.nono-rgb:fullscreen .nono-rgb-tablero,.nono-rgb.nono-expandido .nono-rgb-tablero{overflow:auto}
+.nono-rgb:fullscreen .nono-grande,.nono-rgb.nono-expandido .nono-grande{--celda:clamp(14px,1.8vh,26px);max-width:none;margin:auto}
+.nono-rgb:fullscreen .nono-grande-pc,.nono-rgb.nono-expandido .nono-grande-pc{font-size:clamp(9px,1.15vh,15px);line-height:var(--celda)}
+.nono-rgb:fullscreen .nono-grande-pf,.nono-rgb.nono-expandido .nono-grande-pf{font-size:clamp(10px,1.25vh,16px)}
+.nono-rgb:fullscreen .nono-rgb-pantalla,.nono-rgb.nono-expandido .nono-rgb-pantalla,.nono-rgb:fullscreen .nono-modo .boton,.nono-rgb.nono-expandido .nono-modo .boton,.nono-rgb:fullscreen .nono-reiniciar,.nono-rgb.nono-expandido .nono-reiniciar{width:100%;font-size:clamp(15px,1.35vw,21px);padding:12px 10px}
+.nono-rgb .nono-modo{gap:0;border:2px solid var(--tinta);box-shadow:3px 4px 0 rgba(35,31,28,.25)}
+.nono-rgb .nono-modo .boton{box-shadow:none;translate:0 0}
+.nono-rgb .nono-modo .boton[aria-pressed="true"]{background:var(--pino);color:var(--papel);outline:2px solid var(--tinta);outline-offset:-3px}
+.nono-rgb .nono-modo .boton[aria-pressed="false"]{background:var(--papel);color:var(--tinta)}
+.nono-rgb .nono-modo .boton:disabled{opacity:.5;cursor:wait}
+.nono-rgb .nono-reiniciar{font-size:15px;padding:7px 16px}
+.nono-rgb .nono-reiniciar:disabled{opacity:.5;cursor:wait}
 /* caja fuerte por oído */
 .gz-caja{position:relative;width:min(300px,76vw);aspect-ratio:1;border-radius:18px;background:#3d4a44;border:3px solid var(--tinta);box-shadow:inset 0 0 0 10px #33403a,5px 7px 0 rgba(35,31,28,.3);display:grid;place-items:center}
 .gz-indice{position:absolute;top:5%;left:50%;width:0;height:0;margin-left:-9px;border:9px solid transparent;border-top:14px solid var(--mostaza);z-index:2}
@@ -3996,8 +4037,309 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
       });
     },
 
+    _nonogramaRGB: function (esc, r, fin, n) {
+      var ALTO = Math.max(1, Math.floor(+r.alto || +r.tam || 64));
+      var ANCHO = Math.max(1, Math.floor(+r.ancho || +r.tam || 64)), CANALES = [
+        { nombre: 'Rojo', simbolo: 'R', color: '#d93636', umbral: 120 },
+        { nombre: 'Verde', simbolo: 'G', color: '#38864c', umbral: 64 },
+        { nombre: 'Azul', simbolo: 'B', color: '#3978c6', umbral: 80 }
+      ];
+      function matrizGuardadaValida(m, booleanos) {
+        return Array.isArray(m) && m.length === ALTO && m.every(function (fila) {
+          return Array.isArray(fila) && fila.length === ANCHO && fila.every(function (v) {
+            return booleanos ? typeof v === 'boolean' : v === 0 || v === 1 || v === 2;
+          });
+        });
+      }
+      function copiarMatriz(m) { return m.map(function (fila) { return fila.slice(); }); }
+      var claveProgreso = String(n || 'sin-dia') + '|' + r.imagen + '|' + ALTO + 'x' + ANCHO;
+      if (!estado.nonogramasRGB || typeof estado.nonogramasRGB !== 'object') estado.nonogramasRGB = {};
+      var progresoReto = estado.nonogramasRGB[claveProgreso];
+      if (!progresoReto || progresoReto.imagen !== r.imagen || progresoReto.alto !== ALTO || progresoReto.ancho !== ANCHO) {
+        progresoReto = { imagen: r.imagen, alto: ALTO, ancho: ANCHO, canal: 0, completo: false, soluciones: [null, null, null], tableros: [null, null, null] };
+        estado.nonogramasRGB[claveProgreso] = progresoReto;
+      }
+      if (!Array.isArray(progresoReto.soluciones) || progresoReto.soluciones.length !== 3) progresoReto.soluciones = [null, null, null];
+      if (!Array.isArray(progresoReto.tableros) || progresoReto.tableros.length !== 3) progresoReto.tableros = [null, null, null];
+      var soluciones = [];
+      for (var si = 0; si < 3; si++) {
+        soluciones[si] = matrizGuardadaValida(progresoReto.soluciones[si], true) ? copiarMatriz(progresoReto.soluciones[si]) : null;
+        if (!soluciones[si]) progresoReto.soluciones[si] = null;
+        if (!matrizGuardadaValida(progresoReto.tableros[si], false)) progresoReto.tableros[si] = null;
+      }
+      var finalizado = soluciones.every(function (solucion) { return !!solucion; });
+      var canalGuardado = Math.floor(+progresoReto.canal || 0);
+      var canal = finalizado ? 2 : (canalGuardado >= 0 && canalGuardado <= 2 ? canalGuardado : 0);
+      var caja = tarjetaReto('nonograma nono-rgb', '<div class="nono-rgb-encabezado"><canvas class="nono-rgb-vista" width="' + ANCHO + '" height="' + ALTO + '" aria-label="Vista previa de los canales de color resueltos"></canvas><p class="nono-rgb-pistas">Resuelve cada canal por separado. Al combinar rojo, verde y azul aparecerá la imagen.</p></div>' +
+        '<div class="nono-rgb-progreso"></div><p class="reto-msg">Cargando la imagen…</p><div class="nono-rgb-tablero"><div class="nono-grande" style="--cols:' + ANCHO + ';--rows:' + ALTO + '"></div></div>' +
+        '<div class="nono-rgb-herramientas"><button type="button" class="boton claro nono-rgb-pantalla" aria-pressed="false">Ver en pantalla completa</button><div class="nono-modo nono-rgb-modo" role="group" aria-label="Modo de la cuadrícula"><button type="button" class="boton nono-pintar activo" aria-pressed="true">Pintar</button><button type="button" class="boton claro nono-marcar" aria-pressed="false">Marcar ✕</button><button type="button" class="boton claro nono-contar" aria-label="Contar cuadros arrastrando" aria-pressed="false">Contar cuadros</button></div><button type="button" class="boton claro nono-reiniciar" disabled>Reiniciar</button></div>');
+      var vista = $('.nono-rgb-vista', caja), vistaCtx = vista.getContext('2d'), tablero = $('.nono-grande', caja);
+      var scrollTablero = $('.nono-rgb-tablero', caja), pantallaBtn = $('.nono-rgb-pantalla', caja);
+      var msg = $('.reto-msg', caja), progreso = $('.nono-rgb-progreso', caja), fuente = new Image();
+      var objetivo = [], silueta = [], imagenVista = null, modo = 1, valor = null;
+      var pintarBtn = $('.nono-pintar', caja), marcarBtn = $('.nono-marcar', caja), contarBtn = $('.nono-contar', caja), reiniciarBtn = $('.nono-reiniciar', caja);
+      var rectanguloMedicion = null, inicioMedicion = null, finMedicion = null, arrastrandoMedicion = false, punteroMedicion = null;
+      function limpiarMedicion() {
+        if (rectanguloMedicion && rectanguloMedicion.parentNode) rectanguloMedicion.parentNode.removeChild(rectanguloMedicion);
+        rectanguloMedicion = null; inicioMedicion = null; finMedicion = null; arrastrandoMedicion = false; punteroMedicion = null;
+      }
+      function seleccionarModo(nuevo) {
+        if (nuevo !== 3) limpiarMedicion();
+        modo = nuevo;
+        pintarBtn.classList.toggle('activo', modo === 1); pintarBtn.setAttribute('aria-pressed', modo === 1 ? 'true' : 'false');
+        marcarBtn.classList.toggle('activo', modo === 2); marcarBtn.setAttribute('aria-pressed', modo === 2 ? 'true' : 'false');
+        contarBtn.classList.toggle('activo', modo === 3); contarBtn.setAttribute('aria-pressed', modo === 3 ? 'true' : 'false');
+      }
+      pintarBtn.addEventListener('click', function () { seleccionarModo(1); });
+      marcarBtn.addEventListener('click', function () { seleccionarModo(2); });
+      contarBtn.addEventListener('click', function () { seleccionarModo(3); });
+      function guardarProgreso(tableroActual, indiceTablero) {
+        progresoReto.canal = finalizado ? 3 : canal;
+        progresoReto.completo = finalizado;
+        progresoReto.soluciones = soluciones.map(function (solucion) { return solucion ? copiarMatriz(solucion) : null; });
+        if (typeof indiceTablero === 'number') {
+          progresoReto.tableros[indiceTablero] = soluciones[indiceTablero] || !tableroActual ? null : copiarMatriz(tableroActual);
+        }
+        guardarEstado();
+      }
+      function actualizarBotonPantalla() {
+        var activo = document.fullscreenElement === caja || caja.classList.contains('nono-expandido');
+        pantallaBtn.textContent = activo ? 'Salir de pantalla completa' : 'Ver en pantalla completa';
+        pantallaBtn.setAttribute('aria-pressed', activo ? 'true' : 'false');
+      }
+      function reubicarMedicion() {
+        if (!rectanguloMedicion || !finMedicion) return;
+        requestAnimationFrame(function () {
+          if (caja.isConnected && rectanguloMedicion && finMedicion) mostrarMedicion(finMedicion.f, finMedicion.c);
+        });
+      }
+      function alternarPantalla() {
+        if (document.fullscreenElement === caja) {
+          document.exitFullscreen().catch(function () { mensaje(msg, 'No se pudo cerrar el modo de pantalla completa.', false); });
+        } else if (caja.classList.contains('nono-expandido')) {
+          caja.classList.remove('nono-expandido'); actualizarBotonPantalla(); reubicarMedicion();
+        } else if (caja.requestFullscreen) {
+          caja.requestFullscreen().catch(function () {
+            caja.classList.add('nono-expandido'); actualizarBotonPantalla();
+            reubicarMedicion();
+            mensaje(msg, 'El modo de pantalla completa no estuvo disponible; el tablero se amplió en la ventana.', false);
+          });
+        } else {
+          caja.classList.add('nono-expandido'); actualizarBotonPantalla(); reubicarMedicion();
+        }
+      }
+      pantallaBtn.addEventListener('click', alternarPantalla);
+      function sincronizarPantalla() {
+        if (document.fullscreenElement !== caja) caja.classList.remove('nono-expandido');
+        actualizarBotonPantalla(); reubicarMedicion();
+      }
+      function escaparPantalla(e) {
+        if (e.key === 'Escape' && caja.classList.contains('nono-expandido')) {
+          caja.classList.remove('nono-expandido'); actualizarBotonPantalla(); reubicarMedicion();
+        }
+      }
+      document.addEventListener('fullscreenchange', sincronizarPantalla); document.addEventListener('keydown', escaparPantalla); window.addEventListener('resize', reubicarMedicion);
+      alLimpiar(function () { document.removeEventListener('fullscreenchange', sincronizarPantalla); document.removeEventListener('keydown', escaparPantalla); window.removeEventListener('resize', reubicarMedicion); });
+      function pistasDe(a) {
+        var out = [], k = 0;
+        a.forEach(function (v) { if (v) k++; else if (k) { out.push(k); k = 0; } });
+        if (k) out.push(k);
+        return out.length ? out : [0];
+      }
+      function columna(m, c) { return m.map(function (f) { return f[c]; }); }
+      function mismaPista(a, b) { return a.join(',') === b.join(','); }
+      function mostrarMedicion(f, c) {
+        finMedicion = { f: f, c: c };
+        var f0 = Math.min(inicioMedicion.f, f), f1 = Math.max(inicioMedicion.f, f);
+        var c0 = Math.min(inicioMedicion.c, c), c1 = Math.max(inicioMedicion.c, c);
+        var total = (f1 - f0 + 1) * (c1 - c0 + 1);
+        if (!rectanguloMedicion) {
+          rectanguloMedicion = document.createElement('div');
+          rectanguloMedicion.className = 'nono-medidor-seleccion';
+          var etiqueta = document.createElement('span');
+          etiqueta.className = 'nono-medidor-cuenta';
+          etiqueta.setAttribute('aria-live', 'polite');
+          rectanguloMedicion.appendChild(etiqueta);
+          tablero.appendChild(rectanguloMedicion);
+        }
+        var primeraCelda = tablero.querySelector('.nono-grande-celda[data-f="' + f0 + '"][data-c="' + c0 + '"]');
+        var ultimaCelda = tablero.querySelector('.nono-grande-celda[data-f="' + f1 + '"][data-c="' + c1 + '"]');
+        if (!primeraCelda || !ultimaCelda || !rectanguloMedicion) return;
+        var primera = primeraCelda.getBoundingClientRect(), ultima = ultimaCelda.getBoundingClientRect();
+        var tableroRect = tablero.getBoundingClientRect();
+        rectanguloMedicion.style.left = (primera.left - tableroRect.left - tablero.clientLeft) + 'px';
+        rectanguloMedicion.style.top = (primera.top - tableroRect.top - tablero.clientTop) + 'px';
+        rectanguloMedicion.style.width = (ultima.right - primera.left) + 'px';
+        rectanguloMedicion.style.height = (ultima.bottom - primera.top) + 'px';
+        rectanguloMedicion.setAttribute('aria-label', total + (total === 1 ? ' cuadro' : ' cuadros'));
+        rectanguloMedicion.firstChild.textContent = total;
+      }
+      function pintarPixel(f, c, tab) {
+        var i = (f * ANCHO + c) * 4, visible = false;
+        for (var k = 0; k < 3; k++) {
+          var pix = soluciones[k] ? soluciones[k][f][c] : (k === canal && tab ? tab[f][c] === 1 : false);
+          imagenVista.data[i + k] = pix ? 255 : 0;
+          if (pix) visible = true;
+        }
+        imagenVista.data[i + 3] = visible ? 255 : 0;
+      }
+      function pintarVista(tab, fila, columna) {
+        if (typeof fila === 'number') pintarPixel(fila, columna, tab);
+        else for (var f = 0; f < ALTO; f++) for (var c = 0; c < ANCHO; c++) pintarPixel(f, c, tab);
+        vistaCtx.putImageData(imagenVista, 0, 0);
+      }
+      function pintarProgreso() {
+        progreso.innerHTML = CANALES.map(function (it, i) {
+          return '<span class="nono-rgb-canal' + (i === canal ? ' actual' : '') + (soluciones[i] ? ' completo' : '') + '">' +
+            it.simbolo + ' · ' + it.nombre + (soluciones[i] ? ' ✓' : '') + '</span>';
+        }).join('');
+      }
+      function iniciarCanal() {
+        var mascara = objetivo[canal], PF = mascara.map(pistasDe), PC = [];
+        for (var c = 0; c < ANCHO; c++) PC.push(pistasDe(columna(mascara, c)));
+        var tableroGuardado = progresoReto.tableros[canal];
+        var tab = matrizGuardadaValida(tableroGuardado, false) ? copiarMatriz(tableroGuardado) : mascara.map(function (f) { return f.map(function () { return 0; }); });
+        if (soluciones[canal]) tab = soluciones[canal].map(function (fila) { return fila.map(function (v) { return v ? 1 : 0; }); });
+        var cantidadFijas = [15, 10, 5][canal], cantidadPintadas = Math.ceil(cantidadFijas / 2), cantidadVacias = cantidadFijas - cantidadPintadas;
+        var candidatasPintadas = [], candidatasVacias = [], fijas = mascara.map(function (f) { return f.map(function () { return false; }); });
+        for (var ff = 0; ff < ALTO; ff++) for (var cc = 0; cc < ANCHO; cc++) (mascara[ff][cc] ? candidatasPintadas : candidatasVacias).push({ f: ff, c: cc });
+        if (candidatasPintadas.length < cantidadPintadas || candidatasVacias.length < cantidadVacias) throw new Error('El canal ' + CANALES[canal].nombre + ' no tiene suficientes casillas pintadas o vacías para las soluciones iniciales.');
+        function fijarCandidatas(candidatas, cantidad, valorFijo) {
+          for (var fi = 0; fi < cantidad; fi++) {
+            var fija = candidatas[Math.floor((fi + .5) * candidatas.length / cantidad)];
+            fijas[fija.f][fija.c] = true; tab[fija.f][fija.c] = valorFijo;
+          }
+        }
+        fijarCandidatas(candidatasPintadas, cantidadPintadas, 1);
+        fijarCandidatas(candidatasVacias, cantidadVacias, 0);
+        var filasOK = [], columnasOK = [], cuentaFilas = 0, cuentaColumnas = 0, hecho = !!soluciones[canal];
+        var html = '<span></span>';
+        scrollTablero.scrollTop = 0; scrollTablero.scrollLeft = 0;
+        PC.forEach(function (p) { html += '<span class="nono-grande-pc">' + p.join('<br>') + '</span>'; });
+        for (var f = 0; f < ALTO; f++) {
+          html += '<span class="nono-grande-pf">' + PF[f].join(' ') + '</span>';
+          for (var c = 0; c < ANCHO; c++) html += '<button type="button" class="nono-grande-celda' + (fijas[f][c] ? ' fija' + (tab[f][c] === 1 ? ' llena' : '') : '') + '" data-f="' + f + '" data-c="' + c + '"' + (fijas[f][c] ? ' data-fija="true" aria-disabled="true"' : '') + ' aria-label="Fila ' + (f + 1) + ', columna ' + (c + 1) + (fijas[f][c] ? ', ya resuelta, ' + (tab[f][c] === 1 ? 'pintada' : 'vacía') : '') + '"></button>';
+        }
+        limpiarMedicion();
+        tablero.innerHTML = html;
+        var pistasFila = tablero.querySelectorAll('.nono-grande-pf'), pistasColumna = tablero.querySelectorAll('.nono-grande-pc');
+        tablero.style.setProperty('--canal', CANALES[canal].color);
+        pintarProgreso();
+        function comprobarFila(f) {
+          var ok = mismaPista(pistasDe(tab[f].map(function (v) { return v === 1; })), PF[f]);
+          if (filasOK[f] !== ok) { if (ok) cuentaFilas++; else if (filasOK[f]) cuentaFilas--; filasOK[f] = ok; }
+          pistasFila[f].classList.toggle('ok', ok);
+        }
+        function comprobarColumna(c) {
+          var ok = mismaPista(pistasDe(columna(tab, c).map(function (v) { return v === 1; })), PC[c]);
+          if (columnasOK[c] !== ok) { if (ok) cuentaColumnas++; else if (columnasOK[c]) cuentaColumnas--; columnasOK[c] = ok; }
+          pistasColumna[c].classList.toggle('ok', ok);
+        }
+        function poner(b, v) {
+          var f = +b.dataset.f, c = +b.dataset.c;
+          if (b.dataset.fija === 'true' || tab[f][c] === v) return;
+          tab[f][c] = v;
+          b.classList.toggle('llena', v === 1); b.classList.toggle('marca', v === 2);
+          comprobarFila(f); comprobarColumna(c); pintarVista(tab, f, c);
+          guardarProgreso(tab, canal);
+          if (!hecho && cuentaFilas === ALTO && cuentaColumnas === ANCHO) {
+            hecho = true; soluciones[canal] = tab.map(function (fl) { return fl.map(function (v1) { return v1 === 1; }); });
+            guardarProgreso(null, canal);
+            pintarVista(); canal++;
+            if (canal === 3) {
+              canal = 2;
+              finalizado = true; reiniciarBtn.disabled = true; pintarProgreso(); caja.classList.add('nono-listo');
+              guardarProgreso();
+              mensaje(msg, '¡Los tres canales formaron la imagen!', true); exito(caja, fin);
+            } else {
+              guardarProgreso();
+              msg.textContent = '¡Canal resuelto! Sigue con ' + CANALES[canal].nombre + '.';
+              iniciarCanal();
+            }
+          }
+        }
+        tablero.querySelectorAll('.nono-grande-celda').forEach(function (b) {
+          b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+          b.addEventListener('pointerdown', function (e) {
+            if (finalizado || hecho) return;
+            e.preventDefault();
+            if (modo === 3) {
+              if (e.button !== 0) return;
+              valor = null; inicioMedicion = { f: +b.dataset.f, c: +b.dataset.c }; arrastrandoMedicion = true; punteroMedicion = e.pointerId;
+              mostrarMedicion(inicioMedicion.f, inicioMedicion.c);
+              return;
+            }
+            if (b.dataset.fija === 'true') return;
+            var v = e.button === 2 ? 2 : modo;
+            valor = tab[+b.dataset.f][+b.dataset.c] === v ? 0 : v;
+            poner(b, valor); Sfx.clic();
+            if (b.hasPointerCapture && b.hasPointerCapture(e.pointerId)) b.releasePointerCapture(e.pointerId);
+          });
+          b.addEventListener('pointerenter', function () { if (valor !== null && !finalizado && !hecho) poner(b, valor); });
+          var f = +b.dataset.f, c = +b.dataset.c;
+          b.classList.toggle('llena', tab[f][c] === 1); b.classList.toggle('marca', tab[f][c] === 2);
+        });
+        for (var f = 0; f < ALTO; f++) comprobarFila(f);
+        for (var c = 0; c < ANCHO; c++) comprobarColumna(c);
+        pintarVista(tab);
+      }
+      function moverMedicion(e) {
+        if (!arrastrandoMedicion || e.pointerId !== punteroMedicion) return;
+        var destino = document.elementFromPoint(e.clientX, e.clientY);
+        if (destino && destino.closest) destino = destino.closest('.nono-grande-celda');
+        if (destino && tablero.contains(destino)) mostrarMedicion(+destino.dataset.f, +destino.dataset.c);
+      }
+      function soltar(e) {
+        valor = null;
+        if (punteroMedicion === null || e.pointerId === punteroMedicion) {
+          arrastrandoMedicion = false; punteroMedicion = null;
+        }
+      }
+      document.addEventListener('pointermove', moverMedicion); document.addEventListener('pointerup', soltar); document.addEventListener('pointercancel', soltar);
+      alLimpiar(function () { document.removeEventListener('pointermove', moverMedicion); document.removeEventListener('pointerup', soltar); document.removeEventListener('pointercancel', soltar); });
+      fuente.onload = function () {
+        var tmp = document.createElement('canvas');
+        tmp.width = ANCHO; tmp.height = ALTO;
+        var ctx = tmp.getContext('2d');
+        var escala = Math.min(ANCHO / fuente.naturalWidth, ALTO / fuente.naturalHeight);
+        var ancho = Math.max(1, Math.round(fuente.naturalWidth * escala)), alto = Math.max(1, Math.round(fuente.naturalHeight * escala));
+        ctx.clearRect(0, 0, ANCHO, ALTO); ctx.drawImage(fuente, Math.floor((ANCHO - ancho) / 2), Math.floor((ALTO - alto) / 2), ancho, alto);
+        var px = ctx.getImageData(0, 0, ANCHO, ALTO).data;
+        imagenVista = vistaCtx.createImageData(ANCHO, ALTO);
+        for (var k = 0; k < 3; k++) objetivo[k] = [];
+        for (var f = 0; f < ALTO; f++) {
+          silueta[f] = []; for (k = 0; k < 3; k++) objetivo[k][f] = [];
+          for (var c = 0; c < ANCHO; c++) {
+            var i = (f * ANCHO + c) * 4, visible = px[i + 3] >= 128;
+            silueta[f][c] = visible;
+            for (k = 0; k < 3; k++) objetivo[k][f][c] = visible && px[i + k] >= CANALES[k].umbral;
+          }
+        }
+        reiniciarBtn.disabled = finalizado;
+        if (finalizado) {
+          caja.classList.add('nono-listo');
+          msg.textContent = 'El reto ya está resuelto. Tu progreso quedó guardado.';
+        } else if (progresoReto.tableros[canal]) {
+          msg.textContent = 'Progreso guardado. Continúa con el canal ' + CANALES[canal].nombre + '.';
+        } else {
+          msg.textContent = 'Resuelve las pistas de cada canal; las casillas se combinan en la vista previa.';
+        }
+        pintarVista(); iniciarCanal();
+      };
+      fuente.onerror = function () { mensaje(msg, 'No se pudo cargar la imagen del reto: ' + r.imagen, false); };
+      reiniciarBtn.addEventListener('click', function () {
+        if (finalizado || !window.confirm('¿Reiniciar solo el canal ' + CANALES[canal].nombre + '? Se conservarán los demás canales.')) return;
+        progresoReto.tableros[canal] = null; guardarProgreso(null, canal);
+        valor = null; seleccionarModo(1); pintarVista(); iniciarCanal();
+        msg.textContent = 'Canal ' + CANALES[canal].nombre + ' reiniciado. Las casillas ya resueltas se mantienen.';
+      });
+      fuente.src = r.imagen;
+      esc.append(caja, pista('Cada cuadrícula muestra las pistas de un canal RGB. Las filas y columnas correctas se marcan en verde; puedes arrastrar para pintar varias casillas o usar «Contar cuadros» para medir un rectángulo.'));
+    },
+
     /* ---- PINTA POR NÚMEROS (nonograma): los números dicen cuántas casillas seguidas se pintan ---- */
-    nonograma: function (esc, r, fin) {
+    nonograma: function (esc, r, fin, n) {
+      if (r.imagen) return RETOS._nonogramaRGB(esc, r, fin, n);
       var DIB = (r.dibujo || [
         '....##....',
         '...####...',
