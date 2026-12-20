@@ -4200,7 +4200,7 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
         var tableroGuardado = progresoReto.tableros[canal];
         var tab = matrizGuardadaValida(tableroGuardado, false) ? copiarMatriz(tableroGuardado) : mascara.map(function (f) { return f.map(function () { return 0; }); });
         if (soluciones[canal]) tab = soluciones[canal].map(function (fila) { return fila.map(function (v) { return v ? 1 : 0; }); });
-        var cantidadFijas = [15, 10, 5][canal], cantidadPintadas = Math.ceil(cantidadFijas / 2), cantidadVacias = cantidadFijas - cantidadPintadas;
+        var cantidadFijas = [250, 200, 150][canal], cantidadPintadas = Math.ceil(cantidadFijas / 2), cantidadVacias = cantidadFijas - cantidadPintadas;
         var candidatasPintadas = [], candidatasVacias = [], fijas = mascara.map(function (f) { return f.map(function () { return false; }); });
         for (var ff = 0; ff < ALTO; ff++) for (var cc = 0; cc < ANCHO; cc++) (mascara[ff][cc] ? candidatasPintadas : candidatasVacias).push({ f: ff, c: cc });
         if (candidatasPintadas.length < cantidadPintadas || candidatasVacias.length < cantidadVacias) throw new Error('El canal ' + CANALES[canal].nombre + ' no tiene suficientes casillas pintadas o vacías para las soluciones iniciales.');

@@ -251,8 +251,8 @@ var DIAS = [
     titulo: 'Pinta por números',
     musica: 'https://www.youtube.com/watch?v=ApCIF4NOtec',
     reto: { tipo: 'nonograma', imagen: 'ilustraciones/calcetin.png', alto: 50, ancho: 28 },
-    premio: { tipo: 'raspa', premio: '¡Chocolate caliente!', texto: 'Con malvaviscos, como te gusta.' },
-    bandera: { codigo: 'BANDERA{con-malvaviscos}', donde: 'titulo' }
+    premio: { tipo: 'raspa', premio: 'Muchos picos en la frente' },
+    bandera: { codigo: 'BANDERA{3-COLORES}', donde: 'titulo' }
   },
    {
     titulo: 'La caja fuerte',
