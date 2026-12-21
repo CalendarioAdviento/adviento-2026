@@ -263,10 +263,10 @@ var DIAS = [
   },
    {
     titulo: 'Conecta las luces',
-    musica: '',
+    musica: 'https://www.youtube.com/watch?v=EBRjq_etkEM',
     reto: { tipo: 'luces', filas: 17, columnas: 14 },
-    premio: { tipo: 'foto', foto: '', pie: 'Siempre tú', texto: 'Gracias por cada foto, cada viaje y cada día normal a tu lado.' },
-    bandera: { codigo: 'BANDERA{paciencia}', donde: 'consola' }
+    premio: { tipo: 'foto', foto: 'fotos/21.jpeg', pie: 'Siempre tú', texto: 'Gracias por cada foto, cada viaje y cada día normal a tu lado.' },
+    bandera: { codigo: 'BANDERA{4-LUCES}', donde: 'consola' }
   },
 
    {
