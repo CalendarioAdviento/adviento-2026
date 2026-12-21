@@ -256,15 +256,15 @@ var DIAS = [
   },
    {
     titulo: 'La caja fuerte',
-    musica: '',
-    reto: { tipo: 'ganzua', combinacion: [12, 33, 7] },
+    musica: 'https://www.youtube.com/watch?v=rg_zwK_sSEY',
+    reto: { tipo: 'ganzua', combinacion: [8, 31, 22, 14, 19, 7], cajaImg: 'ilustraciones/Vintage safe box.svg', perillaImg: 'ilustraciones/combination-dial.svg' },
     premio: { tipo: 'bola', texto: 'Faltan pocos días… ¿lista para el final?' },
-    bandera: { codigo: 'BANDERA{casi-navidad}', donde: 'mundo', pista: 'Mira dentro de la bota de Navidad.' }
+    bandera: { codigo: 'BANDERA{METICULOSO}', donde: 'premio'}
   },
    {
     titulo: 'Conecta las luces',
     musica: '',
-    reto: { tipo: 'luces', filas: 5, columnas: 6 },
+    reto: { tipo: 'luces', filas: 17, columnas: 14 },
     premio: { tipo: 'foto', foto: '', pie: 'Siempre tú', texto: 'Gracias por cada foto, cada viaje y cada día normal a tu lado.' },
     bandera: { codigo: 'BANDERA{paciencia}', donde: 'consola' }
   },
