@@ -4425,7 +4425,7 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
 
     /* ---- CAJA FUERTE POR OÍDO: el clic suena distinto en el número correcto; ahí se cambia de sentido ---- */
     ganzua: function (esc, r, fin, n) {
-      var COMBO = r.combinacion || [12, 33, 7], MAXN = r.numeros || 40, SENT = [1, -1, 1];
+      var COMBO = r.combinacion || [12, 33, 7], MAXN = r.numeros || 40, SENT = [1, -1, 1 ,-1, 1];
       estado.esperas = estado.esperas || {};
       if ((estado.esperas[n] || 0) > Date.now()) {
         var espera = tarjetaReto('espera');
