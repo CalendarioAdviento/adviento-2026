@@ -524,6 +524,8 @@ button{font:inherit;color:inherit}
 .reto h3{font-family:'Abril Fatface',serif;font-weight:400;font-size:24px;margin:0;text-align:center;line-height:1.25}
 .reto-cont{font-family:'Abril Fatface',serif;letter-spacing:.2em;color:var(--pino);font-size:13px}
 .reto-pista{margin:0;text-align:center;font-size:16px;line-height:1.5;color:var(--nogal)}
+.mensaje-dia{width:min(760px,94vw)}
+.mensaje-dia .mensaje-dia-titulo{max-width:620px;font-size:clamp(24px,3vw,34px);line-height:1.25;color:var(--arandano)}
 /* resaltador amarillo (<mark>) y subíndice (<sub>) dentro de las pistas */
 .reto mark{color:inherit;padding:0 .18em;margin:0 -.04em;border-radius:.2em .5em .3em .45em;
   background:linear-gradient(100deg,rgba(255,226,64,.15),rgba(255,226,64,.8) 6%,rgba(255,220,40,.65) 94%,rgba(255,226,64,.2));
@@ -933,19 +935,31 @@ details summary{cursor:pointer;color:var(--nogal);font-size:14px}
 .luces-progreso{margin:0;font-weight:700;color:var(--pino);text-align:center}
 @media(max-width:520px){.luces-tablero{grid-template-columns:20px repeat(var(--c),minmax(30px,1fr)) 34px;gap:2px}.luces-enchufe{width:20px;height:28px}}
 /* espejos y linterna */
-.esp-tablero{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,52px));gap:0;background:#1f2a25;border:3px solid var(--tinta);padding:0}
+.esp-scroll{width:100%;max-width:640px;margin:auto;overflow-x:auto}
+.esp-tablero{position:relative;display:grid;width:100%;max-width:640px;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0;background:#1f2a25;border:3px solid var(--tinta);padding:0}
 .esp-rayo{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .esp-celda{aspect-ratio:1;border:1px solid rgba(255,255,255,.06);background:transparent;padding:0;position:relative}
 .esp-celda img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain}
+.esp-celda.espejo,.esp-celda.divisor,.esp-celda.union{z-index:4}
 .esp-celda.espejo{cursor:pointer}
-.esp-celda.espejo i{position:absolute;left:4%;right:4%;top:50%;height:16%;margin-top:-8%;background:linear-gradient(#ffffff,#a9c6d0);border:2.5px solid #0d0b0a;box-shadow:0 0 6px rgba(200,230,240,.5);border-radius:3px;rotate:-45deg;transition:rotate .2s}
-.esp-celda.espejo.inv i{rotate:45deg}
+.esp-celda.espejo img{rotate:90deg;transition:rotate .2s,filter .2s}
+.esp-celda.espejo.inv img{rotate:0deg}
 .esp-celda.espejo:hover{background:rgba(255,255,255,.06)}
+.esp-celda.espejo.pulsando img{filter:drop-shadow(0 0 8px #FFE6A6)}
+.esp-celda.meta{background:#D5A84F}
 .esp-celda.meta img{filter:brightness(.5)}
 .llega .esp-celda.meta img{filter:drop-shadow(0 0 12px #FFE6A6)}
+.esp-leyenda{width:100%;max-width:640px}
+.esp-leyenda h3{font-size:19px}
+.esp-leyenda-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:100%}
+.esp-leyenda-item{display:flex;align-items:center;gap:9px;min-width:0;padding:8px;background:rgba(255,255,255,.38);border:1px solid rgba(59,42,30,.2);border-radius:3px}
+.esp-leyenda-item img{flex:0 0 40px;width:40px;height:40px;object-fit:contain}
+.esp-leyenda-copy{display:block;min-width:0;font-size:12px;line-height:1.25;color:var(--nogal)}
+.esp-leyenda-copy strong{display:block;font-family:'Abril Fatface',serif;font-size:14px;font-weight:400;color:var(--pino)}
 .esp-linterna{position:relative;aspect-ratio:1}
 .esp-linterna::before{content:"";position:absolute;left:10%;top:36%;width:44%;height:28%;background:var(--arandano);border:2px solid var(--tinta);border-radius:3px}
 .esp-linterna::after{content:"";position:absolute;left:52%;top:26%;width:30%;height:48%;background:var(--mostaza);border:2px solid var(--tinta);clip-path:polygon(0 25%,100% 0,100% 100%,0 75%)}
+@media(max-width:520px){.esp-tablero{width:650px;max-width:none}.esp-leyenda-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.esp-leyenda-item{gap:6px;padding:6px}.esp-leyenda-item img{flex-basis:34px;width:34px;height:34px}}
 /* las jarras */
 .jarras-fila{display:flex;gap:40px;align-items:flex-end;justify-content:center}
 .jarra-col{display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -1221,6 +1235,7 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
 <script>
   document.write('<script src="contenido.js?v=' + Date.now() + '"><\/script>');
   document.write('<script src="solucion-luces.js?v=' + Date.now() + '"><\/script>');
+  document.write('<script src="solucion-espejos.js?v=' + Date.now() + '"><\/script>');
 </script>
 <script>
   var SVGNS = 'http://www.w3.org/2000/svg';
@@ -2347,7 +2362,8 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
     var d = DIAS[n - 1], exp = $('#experiencia');
     Musica.dia(d);
     exp.classList.remove('noche');
-    $('.exp-cabecera small', exp).textContent = 'DÍA ' + n + ' · ' + etiquetaDia(d).toUpperCase();
+    var tipoDia = etiquetaDia(d).toUpperCase();
+    $('.exp-cabecera small', exp).textContent = 'DÍA ' + n + (tipoDia ? ' · ' + tipoDia : '');
     $('.exp-cabecera h2', exp).textContent = d.titulo;
     var cab = $('.exp-cabecera', exp);
     cab.style.animation = 'none'; void cab.offsetWidth; cab.style.animation = '';
@@ -2365,6 +2381,15 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
       esc.innerHTML = ''; esc.style.justifyContent = '';
       (EXPERIENCIAS[premio.tipo] || EXPERIENCIAS.carta)(esc, premio, function () { mostrarBandera(esc, n, d, finTodo); }, n);
       recortar(esc);
+    }
+    if (d.mensaje && !d.reto && !d.premio) {
+      var aviso = tarjetaReto('mensaje-dia', '<h3 class="mensaje-dia-titulo"></h3>');
+      $('.mensaje-dia-titulo', aviso).textContent = d.mensaje;
+      esc.append(aviso);
+      if (d.bandera) mostrarBandera(esc, n, d, finTodo);
+      else finTodo();
+      recortar(esc);
+      return;
     }
     if (d.reto && RETOS[d.reto.tipo]) {
       var hecho = false;
@@ -4627,68 +4652,349 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
       esc.append(caja, pista('Conecta la fuente con los cinco árboles a la vez. Las piezas que no conducen corriente son señuelos. Si no ves todo el tablero, deslízalo horizontalmente.'));
     },
 
-    /* ---- ESPEJOS Y LINTERNA: girar los espejos para que la luz llegue al árbol ---- */
+    /* ---- ESPEJOS Y LINTERNA: dividir y reunir haces para llegar al árbol ---- */
     espejos: function (esc, r, fin) {
-      var N = r.tam || 7, FUENTE = r.fuente || 3, META = r.meta || [2, 1];
-      /* [fila, columna, orientación de la solución]; los que no están en el camino son señuelos */
-      var ESPEJOS = r.espejos || [[3, 2, '/'], [1, 2, '/'], [1, 5, '\\'], [5, 5, '/'], [5, 1, '\\'], [0, 3, '/'], [4, 3, '\\'], [6, 2, '/'], [2, 4, '\\'], [6, 5, '\\']];
-      var BLOQUES = r.bloques || [[2, 3], [4, 0], [6, 4], [0, 1]];
-      var orient = {}, tipo = {};
-      ESPEJOS.forEach(function (e) { orient[e[0] + ',' + e[1]] = Math.random() < .5 ? '/' : '\\'; tipo[e[0] + ',' + e[1]] = 'espejo'; });
-      BLOQUES.forEach(function (b) { tipo[b[0] + ',' + b[1]] = 'bloque'; });
-      tipo[META[0] + ',' + META[1]] = 'meta';
-      var html = '<div class="esp-tablero" style="--n:' + (N + 1) + '"><canvas class="esp-rayo"></canvas>';
+      var solucion = window.SOLUCION_ESPEJOS, dibujo = solucion && solucion.dibujo;
+      if (!Array.isArray(dibujo) || !dibujo.length || typeof dibujo[0] !== 'string' ||
+          !dibujo.every(function (fila) { return typeof fila === 'string'; })) {
+        esc.append(tarjetaReto('espejos', '<p class="reto-msg mal">No se pudo leer la solución de solucion-espejos.js.</p>'));
+        return;
+      }
+      var N = r.tam == null ? dibujo.length : Number(r.tam), FUENTE = solucion.fuente;
+      if (!Number.isInteger(N) || N < 9 || N > 25 || dibujo.length !== N ||
+          dibujo.some(function (fila) { return fila.length !== N; })) {
+        esc.append(tarjetaReto('espejos', '<p class="reto-msg mal">El mapa de espejos debe ser cuadrado, de 9 a 25 casillas por lado, y coincidir con tam en contenido.js.</p>'));
+        return;
+      }
+      if (!Number.isInteger(FUENTE) || FUENTE < 0 || FUENTE >= N) {
+        esc.append(tarjetaReto('espejos', '<p class="reto-msg mal">La fila de la linterna en solucion-espejos.js está fuera del tablero.</p>'));
+        return;
+      }
+      var ESPEJOS = [], META = null, divisores = 0, uniones = 0;
+      var orientacionSolucion = {}, orient = {}, tipo = {};
       for (var f = 0; f < N; f++) {
-        html += f === FUENTE ? '<span class="esp-linterna"></span>' : '<span></span>';
+        for (var c = 0; c < N; c++) {
+          var simbolo = dibujo[f].charAt(c), k = f + ',' + c;
+          if (simbolo === '/' || simbolo === 'x') {
+            var direccion = simbolo === '/' ? '/' : '\\';
+            ESPEJOS.push([f, c, direccion]);
+            orientacionSolucion[k] = direccion;
+            orient[k] = Math.random() < .5 ? '/' : '\\';
+            tipo[k] = 'espejo';
+          } else if (simbolo === '#') {
+            tipo[k] = 'bloque';
+          } else if (simbolo === 'S') {
+            divisores++;
+            tipo[k] = 'divisor';
+          } else if (simbolo === 'M') {
+            uniones++;
+            tipo[k] = 'union';
+          } else if (simbolo === 'T') {
+            if (META) {
+              esc.append(tarjetaReto('espejos', '<p class="reto-msg mal">El mapa debe tener un solo árbol (T).</p>'));
+              return;
+            }
+            META = [f, c];
+            tipo[k] = 'meta';
+          } else if (simbolo !== '.') {
+            esc.append(tarjetaReto('espejos', '<p class="reto-msg mal">Símbolo no válido en la fila ' + (f + 1) +
+              ', columna ' + (c + 1) + ' de solucion-espejos.js.</p>'));
+            return;
+          }
+        }
+      }
+      if (!META || !ESPEJOS.length) {
+        esc.append(tarjetaReto('espejos', '<p class="reto-msg mal">El mapa debe incluir un árbol (T) y al menos un espejo.</p>'));
+        return;
+      }
+      if (divisores < 1 || uniones < 1) {
+        esc.append(tarjetaReto('espejos', '<p class="reto-msg mal">El mapa debe incluir al menos un divisor (S) y una unión (M).</p>'));
+        return;
+      }
+      var PASO_MS = 20, PAUSA_ACTIVACION = 160;
+      function simular(orientaciones) {
+        var maxEstados = N * N * 8 + 1;
+        var pendientes = [{ f: FUENTE, c: -1, df: 0, dc: 1, puntos: [[FUENTE, -1]], origen: 0, combinado: false, inicio: 0, pasos: 0 }];
+        var trazos = [], visitados = {}, llegadasUnion = {}, salidasUnion = {};
+        var elementos = {}, espejosRecorridos = [], alcanzoArbol = false, siguienteHaz = 1, procesados = 0;
+        function cerrarTrazo(haz) {
+          trazos.push({ puntos: haz.puntos, inicio: haz.inicio, duracion: haz.pasos * PASO_MS });
+        }
+        while (pendientes.length && procesados < maxEstados) {
+          var haz = pendientes.pop(), f = haz.f, c = haz.c, df = haz.df, dc = haz.dc, puntos = haz.puntos;
+          for (var i = 0; i < maxEstados && procesados < maxEstados; i++) {
+            f += df;
+            c += dc;
+            if (f < 0 || f >= N || c < 0 || c >= N) {
+              puntos.push([f - df * .5, c - dc * .5]);
+              cerrarTrazo(haz);
+              break;
+            }
+            haz.pasos++;
+            var estadoRayo = f + ',' + c + ',' + df + ',' + dc + ',' + (haz.combinado ? '1' : '0');
+            if (visitados[estadoRayo]) {
+              puntos.push([f, c]);
+              cerrarTrazo(haz);
+              break;
+            }
+            visitados[estadoRayo] = true;
+            procesados++;
+            var k = f + ',' + c, celda = tipo[k];
+            if (celda === 'bloque') {
+              puntos.push([f - df * .5, c - dc * .5]);
+              cerrarTrazo(haz);
+              break;
+            }
+            if (celda === 'meta') {
+              puntos.push([f, c]);
+              if (haz.combinado) alcanzoArbol = true;
+              cerrarTrazo(haz);
+              break;
+            }
+            puntos.push([f, c]);
+            if (celda === 'espejo') {
+              elementos[k] = true;
+              if (espejosRecorridos.indexOf(k) < 0) espejosRecorridos.push(k);
+              var anterior = df;
+              if (orientaciones[k] === '/') { df = -dc; dc = -anterior; }
+              else { df = dc; dc = anterior; }
+            } else if (celda === 'divisor') {
+              elementos[k] = true;
+              cerrarTrazo(haz);
+              if (df === 0 && dc === 1) {
+                var activaEn = haz.inicio + haz.pasos * PASO_MS + PAUSA_ACTIVACION;
+                pendientes.push({
+                  f: f, c: c, df: -1, dc: 0, puntos: [[f, c]],
+                  origen: siguienteHaz++, combinado: haz.combinado, inicio: activaEn, pasos: 0
+                });
+                pendientes.push({
+                  f: f, c: c, df: 1, dc: 0, puntos: [[f, c]],
+                  origen: siguienteHaz++, combinado: haz.combinado, inicio: activaEn, pasos: 0
+                });
+              }
+              break;
+            } else if (celda === 'union') {
+              elementos[k] = true;
+              var entradas = llegadasUnion[k] || { norte: {}, sur: {} };
+              var horaLlegada = haz.inicio + haz.pasos * PASO_MS;
+              if (df === 1 && dc === 0 &&
+                  (!Object.prototype.hasOwnProperty.call(entradas.norte, haz.origen) ||
+                   horaLlegada < entradas.norte[haz.origen])) entradas.norte[haz.origen] = horaLlegada;
+              else if (df === -1 && dc === 0 &&
+                  (!Object.prototype.hasOwnProperty.call(entradas.sur, haz.origen) ||
+                   horaLlegada < entradas.sur[haz.origen])) entradas.sur[haz.origen] = horaLlegada;
+              llegadasUnion[k] = entradas;
+              var horaUnion = Infinity;
+              Object.keys(entradas.norte).forEach(function (norte) {
+                Object.keys(entradas.sur).forEach(function (sur) {
+                  if (norte !== sur) horaUnion = Math.min(horaUnion,
+                    Math.max(entradas.norte[norte], entradas.sur[sur]));
+                });
+              });
+              cerrarTrazo(haz);
+              if (isFinite(horaUnion) && typeof salidasUnion[k] === 'undefined') {
+                salidasUnion[k] = horaUnion + PAUSA_ACTIVACION;
+                pendientes.push({
+                  f: f, c: c, df: 0, dc: 1, puntos: [[f, c]],
+                  origen: siguienteHaz++, combinado: true, inicio: salidasUnion[k], pasos: 0
+                });
+              }
+              break;
+            }
+          }
+        }
+        return {
+          llega: alcanzoArbol,
+          trazos: trazos,
+          espejos: espejosRecorridos,
+          elementos: Object.keys(elementos).length
+        };
+      }
+      var rutaSolucion = simular(orientacionSolucion);
+      if (!rutaSolucion.llega) {
+        esc.append(tarjetaReto('espejos', '<p class="reto-msg mal">La solución debe reunir ambos haces y llevar el haz combinado hasta el árbol.</p>'));
+        return;
+      }
+      if (rutaSolucion.elementos < 40) {
+        esc.append(tarjetaReto('espejos', '<p class="reto-msg mal">La ruta de la solución debe atravesar al menos 40 elementos.</p>'));
+        return;
+      }
+      var html = '<div class="esp-scroll"><div class="esp-tablero" style="--n:' + (N + 1) + '"><canvas class="esp-rayo"></canvas>';
+      for (var f = 0; f < N; f++) {
+        html += f === FUENTE ? '<span class="esp-linterna" aria-label="Fuente de luz"></span>' : '<span></span>';
         for (var c = 0; c < N; c++) {
           var k = f + ',' + c, t = tipo[k];
-          if (t === 'espejo') html += '<button class="esp-celda espejo" data-k="' + k + '"><i></i></button>';
+          if (t === 'espejo') html += '<button class="esp-celda espejo" data-k="' + k + '" aria-label="Girar espejo"><img src="ilustraciones/Mirror%20artwork.png" alt="" draggable="false"></button>';
           else if (t === 'bloque') html += '<span class="esp-celda bloque"><img src="ilustraciones/sala/regalos-pila.png" alt=""></span>';
-          else if (t === 'meta') html += '<span class="esp-celda meta"><img src="ilustraciones/arbol.png" alt=""></span>';
+          else if (t === 'meta') html += '<span class="esp-celda meta"><img src="ilustraciones/arbol.png" alt="Árbol"></span>';
+          else if (t === 'divisor') html += '<span class="esp-celda divisor" title="Recibe por la izquierda; emite arriba y abajo" aria-label="Divisor: recibe luz desde la izquierda y la separa hacia arriba y abajo"><img src="ilustraciones/division.png" alt="" draggable="false"></span>';
+          else if (t === 'union') html += '<span class="esp-celda union" title="Recibe desde arriba y abajo; emite a la derecha" aria-label="Unión: recibe dos haces, uno desde arriba y otro desde abajo, y emite hacia la derecha"><img src="ilustraciones/union.png" alt="" draggable="false"></span>';
           else html += '<span class="esp-celda"></span>';
         }
       }
-      html += '</div>';
+      html += '</div></div><section class="esp-leyenda" aria-label="Leyenda del tablero"><h3>Leyenda</h3><div class="esp-leyenda-grid" role="list">' +
+        '<div class="esp-leyenda-item" role="listitem"><img src="ilustraciones/Mirror%20artwork.png" alt=""><span class="esp-leyenda-copy"><strong>Espejo</strong>Rebota la luz. Tócalo para cambiar su dirección.</span></div>' +
+        '<div class="esp-leyenda-item" role="listitem"><img src="ilustraciones/sala/regalos-pila.png" alt=""><span class="esp-leyenda-copy"><strong>Regalos</strong>Bloquean el paso de la luz.</span></div>' +
+        '<div class="esp-leyenda-item" role="listitem"><img src="ilustraciones/division.png" alt=""><span class="esp-leyenda-copy"><strong>Divisor</strong>Recibe por la izquierda y separa la luz hacia arriba y abajo.</span></div>' +
+        '<div class="esp-leyenda-item" role="listitem"><img src="ilustraciones/union.png" alt=""><span class="esp-leyenda-copy"><strong>Unión</strong>Recibe un haz desde arriba y otro desde abajo; emite hacia la derecha.</span></div>' +
+        '<div class="esp-leyenda-item" role="listitem"><img src="ilustraciones/arbol.png" alt=""><span class="esp-leyenda-copy"><strong>Árbol</strong>La meta: lleva hasta aquí el haz unido.</span></div>' +
+        '</div></section>';
       var caja = tarjetaReto('espejos', html), tablero = $('.esp-tablero', caja), cv = $('.esp-rayo', caja), acabado = false;
+      var frameRayo = 0, turnoRayo = 0, espejoPulsado = null, claveUltimoGiro = null, animacionPendiente = false;
       function pintarEspejos() { caja.querySelectorAll('.esp-celda.espejo').forEach(function (b) { b.classList.toggle('inv', orient[b.dataset.k] === '\\'); }); }
-      function trazar() {
-        var f = FUENTE, c = -1, df = 0, dc = 1, puntos = [[f, c]], llega = false;
-        for (var i = 0; i < 200; i++) {
-          f += df; c += dc;
-          if (f < 0 || f >= N || c < 0 || c >= N) { puntos.push([f - df * .5, c - dc * .5]); break; }
-          var t = tipo[f + ',' + c];
-          if (t === 'bloque') { puntos.push([f - df * .5, c - dc * .5]); break; }
-          if (t === 'meta') { puntos.push([f, c]); llega = true; break; }
-          if (t === 'espejo') {
-            puntos.push([f, c]);
-            var o = orient[f + ',' + c], a = df;
-            if (o === '/') { df = -dc; dc = -a; } else { df = dc; dc = a; }
-          }
-        }
+      function trazar(claveInicio, animar) {
+        turnoRayo++;
+        var turno = turnoRayo;
+        if (frameRayo) cancelAnimationFrame(frameRayo);
+        frameRayo = 0;
+        if (espejoPulsado) espejoPulsado.classList.remove('pulsando');
+        espejoPulsado = null;
+        claveUltimoGiro = animar ? claveInicio : null;
+        animacionPendiente = !!animar;
+        var rayo = simular(orient), trazos = rayo.trazos, llega = rayo.llega;
         var W = tablero.clientWidth, cel = W / (N + 1), dpr = window.devicePixelRatio || 1;
-        cv.width = W * dpr; cv.height = W * N / (N + 1) * dpr;
+        var alto = W * N / (N + 1);
+        cv.width = W * dpr; cv.height = alto * dpr;
         var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
         g.lineCap = 'round'; g.lineJoin = 'round';
-        [[14, 'rgba(255,214,120,.35)'], [5, '#FFE6A6']].forEach(function (s) {
-          g.beginPath(); g.lineWidth = s[0]; g.strokeStyle = s[1];
-          puntos.forEach(function (p, i) { var x = (p[1] + 1.5) * cel, y = (p[0] + .5) * cel; if (i) g.lineTo(x, y); else g.moveTo(x - cel * .2, y); });
-          g.stroke();
+        var inicioEspejo = claveInicio ? claveInicio.split(',').map(Number) : null;
+        var rutas = trazos.map(function (trazo) {
+          var recorrido = trazo.puntos.map(function (p, i) {
+            var x = (p[1] + 1.5) * cel, y = (p[0] + .5) * cel;
+            if (!i && p[1] === -1) x -= cel * .2;
+            return [x, y];
+          }), largo = 0;
+          for (var i = 1; i < recorrido.length; i++) {
+            largo += Math.hypot(recorrido[i][0] - recorrido[i - 1][0], recorrido[i][1] - recorrido[i - 1][1]);
+          }
+          return { puntos: recorrido, largo: largo, inicio: trazo.inicio, duracion: trazo.duracion };
         });
-        caja.classList.toggle('llega', llega);
+        var tiempoTotal = 0, tiempoEspejo = null;
+        rutas.forEach(function (ruta) { tiempoTotal = Math.max(tiempoTotal, ruta.inicio + ruta.duracion); });
+        if (inicioEspejo) {
+          trazos.forEach(function (trazo) {
+            for (var i = 0; i < trazo.puntos.length; i++) {
+              var p = trazo.puntos[i];
+              if (p[0] === inicioEspejo[0] && p[1] === inicioEspejo[1]) {
+                var llegada = trazo.inicio + i * PASO_MS;
+                tiempoEspejo = tiempoEspejo === null ? llegada : Math.min(tiempoEspejo, llegada);
+                break;
+              }
+            }
+          });
+        }
+        caja.querySelectorAll('.esp-celda.espejo').forEach(function (b) {
+          if (b.dataset.k === claveInicio) espejoPulsado = b;
+        });
+        function pintar(tiempo, enMovimiento) {
+          g.clearRect(0, 0, W, alto);
+          var cabezas = 0;
+          [[14, 'rgba(255,214,120,.35)'], [5, '#FFE6A6']].forEach(function (s) {
+            g.lineWidth = s[0]; g.strokeStyle = s[1];
+            rutas.forEach(function (ruta) {
+              if (ruta.puntos.length < 2 || !ruta.largo) return;
+              if (enMovimiento && tiempo < ruta.inicio) return;
+              var avance = enMovimiento
+                ? Math.min(1, ruta.duracion ? (tiempo - ruta.inicio) / ruta.duracion : 1)
+                : 1;
+              if (avance <= 0) return;
+              var restante = ruta.largo * avance, primero = ruta.puntos[0];
+              g.beginPath(); g.moveTo(primero[0], primero[1]);
+              for (var i = 1; i < ruta.puntos.length; i++) {
+                var a = ruta.puntos[i - 1], b = ruta.puntos[i];
+                var dx = b[0] - a[0], dy = b[1] - a[1], tramo = Math.hypot(dx, dy);
+                if (restante >= tramo) {
+                  g.lineTo(b[0], b[1]); restante -= tramo;
+                } else {
+                  var fraccion = tramo ? restante / tramo : 0;
+                  g.lineTo(a[0] + dx * fraccion, a[1] + dy * fraccion);
+                  break;
+                }
+              }
+              g.stroke();
+            });
+          });
+          if (enMovimiento) {
+            rutas.forEach(function (ruta) {
+              if (cabezas >= 24 || tiempo < ruta.inicio || !ruta.duracion) return;
+              var avance = Math.min(1, (tiempo - ruta.inicio) / ruta.duracion);
+              if (avance <= 0 || avance >= 1) return;
+              var restante = ruta.largo * avance, punta = ruta.puntos[0];
+              for (var i = 1; i < ruta.puntos.length; i++) {
+                var a = ruta.puntos[i - 1], b = ruta.puntos[i];
+                var dx = b[0] - a[0], dy = b[1] - a[1], tramo = Math.hypot(dx, dy);
+                if (restante < tramo) {
+                  var fraccion = tramo ? restante / tramo : 0;
+                  punta = [a[0] + dx * fraccion, a[1] + dy * fraccion];
+                  break;
+                }
+                restante -= tramo;
+                punta = b;
+              }
+              g.save(); g.shadowColor = '#FFF1BC'; g.shadowBlur = 10; g.fillStyle = '#FFF1BC';
+              g.beginPath(); g.arc(punta[0], punta[1], Math.max(2, cel * .12), 0, Math.PI * 2); g.fill(); g.restore();
+              cabezas++;
+            });
+            if (espejoPulsado && tiempoEspejo !== null && tiempo >= tiempoEspejo &&
+                tiempo < tiempoEspejo + 220) espejoPulsado.classList.add('pulsando');
+            else if (espejoPulsado) espejoPulsado.classList.remove('pulsando');
+            if (inicioEspejo && tiempoEspejo !== null &&
+                tiempo >= tiempoEspejo && tiempo < tiempoEspejo + 220) {
+              var xy = inicioEspejo;
+              g.save(); g.shadowColor = '#FFE6A6'; g.shadowBlur = 12; g.fillStyle = '#FFF1BC';
+              g.beginPath(); g.arc((xy[1] + 1.5) * cel, (xy[0] + .5) * cel, cel * .17, 0, Math.PI * 2);
+              g.fill(); g.restore();
+            }
+          }
+        }
+        if (!animar) {
+          pintar(0, false);
+          caja.classList.toggle('llega', llega);
+          return llega;
+        }
+        caja.classList.remove('llega');
+        var empieza = performance.now(), duracion = Math.max(250, tiempoTotal + 240);
+        function animarRayo(ahora) {
+          if (turno !== turnoRayo) return;
+          var tiempo = ahora - empieza;
+          pintar(tiempo, true);
+          if (tiempo < duracion) {
+            frameRayo = requestAnimationFrame(animarRayo);
+            return;
+          }
+          frameRayo = 0; animacionPendiente = false; claveUltimoGiro = null;
+          if (espejoPulsado) espejoPulsado.classList.remove('pulsando');
+          espejoPulsado = null;
+          caja.classList.toggle('llega', llega);
+          if (llega) { acabado = true; exito(caja, fin); }
+        }
+        frameRayo = requestAnimationFrame(animarRayo);
         return llega;
       }
       caja.querySelectorAll('.esp-celda.espejo').forEach(function (b) {
         b.addEventListener('click', function () {
           if (acabado) return;
           orient[b.dataset.k] = orient[b.dataset.k] === '/' ? '\\' : '/'; pintarEspejos(); Sfx.clic();
-          if (trazar()) { acabado = true; exito(caja, fin); }
+          trazar(b.dataset.k, true);
         });
       });
-      function alCambiar() { if (!acabado) trazar(); }
-      window.addEventListener('resize', alCambiar); alLimpiar(function () { window.removeEventListener('resize', alCambiar); });
+      function alCambiar() { if (!acabado) trazar(claveUltimoGiro, animacionPendiente); }
+      window.addEventListener('resize', alCambiar);
+      alLimpiar(function () {
+        window.removeEventListener('resize', alCambiar);
+        turnoRayo++;
+        if (frameRayo) cancelAnimationFrame(frameRayo);
+        if (espejoPulsado) espejoPulsado.classList.remove('pulsando');
+      });
       pintarEspejos();
-      esc.append(caja, pista('Toca los espejos para girarlos y lleva la luz de la linterna hasta el árbol. No todos los espejos sirven.'));
-      diaTimeout(function () { if (trazar()) { orient[ESPEJOS[0][0] + ',' + ESPEJOS[0][1]] = ESPEJOS[0][2] === '/' ? '\\' : '/'; pintarEspejos(); trazar(); } }, 60);
+      esc.append(caja);
+      diaTimeout(function () {
+        if (trazar(null, false)) {
+          var clave = rutaSolucion.espejos[0];
+          orient[clave] = orient[clave] === '/' ? '\\' : '/';
+          pintarEspejos(); trazar(null, false);
+        }
+      }, 60);
     },
 
     /* ---- LAS JARRAS: medir exactamente la cantidad pedida con dos jarras ---- */
@@ -5241,9 +5547,9 @@ body.en-lider #intro,body.en-lider #intro *{animation-play-state:paused !importa
     boveda: function (esc, r, fin) {
       var clave = normalizar(CLAVE_FINAL), letras = clave.split('');
       var ranuras = letras.map(function (l, i) { var tiene = estado.banderas.indexOf(i + 1) >= 0; return '<span class="ranura' + (tiene ? ' llena' : '') + '">' + (tiene ? l : '?') + '</span>'; }).join('');
-      var caja = tarjetaReto('boveda', '<div class="puerta-boveda"><div class="volante"></div></div><p class="reto-pista">Tienes ' + estado.banderas.filter(function (d) { return d <= letras.length; }).length + ' de ' + letras.length + ' banderas. Cada una te dio una letra, en orden del día 1 al ' + letras.length + ':</p><div class="ranuras">' + ranuras + '</div>');
+      var caja = tarjetaReto('boveda', '<div class="puerta-boveda"><div class="volante"></div></div><p class="reto-pista">Tienes ' + estado.banderas.filter(function (d) { return d <= letras.length; }).length + ' de ' + letras.length + ' banderas. Cada una te dio una letra, en orden del día 1 al ' + letras.length + ':\n<em>ADVIENTO - 22</em></p><div class="ranuras">' + ranuras + '</div>');
       esc.append(caja, campoRespuesta('Escribe la clave completa', function (v) {
-        if (normalizar(v) !== clave) return false;
+        if (normalizar(v) !== normalizar(CLAVE_DESCIFRADA)) return false;
         caja.classList.add('abierta'); exito(caja, fin); return true;
       }), pista('¿Te faltan letras? Busca las banderas que no has encontrado'));
     }

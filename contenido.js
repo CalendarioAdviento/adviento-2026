@@ -9,6 +9,7 @@ var MUSICA = {
 var SONIDOS = { volumen: 0.8 };
 
 var CLAVE_FINAL = 'BDCMZWPFECRHMRPWKQCMNMD';
+var CLAVE_DESCIFRADA = 'FELIZNAVIDADMIAMORLINDO'
 
 var DIAS = [
 
@@ -271,23 +272,21 @@ var DIAS = [
 
    {
     titulo: 'Espejos y linterna',
-    musica: '',
-    reto: { tipo: 'espejos' },
-    premio: { tipo: 'cancion', cancion: 'Navidad contigo', artista: 'Tu artista favorito', audio: '', enlace: '', texto: 'Ponla mientras decoramos el árbol.' },
-    bandera: { codigo: 'BANDERA{te-quiero-en-morse}', donde: 'invisible' }
+    musica: 'https://www.youtube.com/watch?v=vGJTaP6anOU',
+    reto: { tipo: 'espejos', tam: 25 },
+    premio: { tipo: 'carta', saludo: 'Mi cielo', texto: 'Espero con ansias el día que podamos pasar una navidad juntos.' },
+    bandera: { codigo: 'BANDERA{DESVIO}', donde: 'invisible' }
   },
    {
-    titulo: 'Las jarras',
-    musica: '',
-    reto: { tipo: 'jarras', jarras: [3, 5], meta: 4,
-      pregunta: { texto: 'Última pregunta antes de la bóveda: ¿qué le pones siempre a tu chocolate?', respuesta: 'MALVAVISCOS' } },
-    premio: { tipo: 'vale', vale: 'Un abrazo eterno', detalle: 'Válido para siempre, todas las veces que quieras.', texto: 'Este no se vence nunca.' },
-    bandera: { codigo: 'BANDERA{ultima-pieza}', donde: 'mundo', pista: 'Está dentro de la caja de adornos de Navidad.' }
+    titulo: 'Una pausa',
+    musica: 'https://www.youtube.com/watch?v=sAXgq_X7F3c',
+    mensaje: 'Hoy no hay retos ni premios, pero si quieres abrir la bóveda vas a tener que volver al inicio',
+    bandera: { codigo: 'BANDERA{5-NAVIDADES}', donde: 'premio'}
   },
    {
     titulo: '¡Feliz Navidad!',
-    musica: '',
+    musica: 'https://www.youtube.com/watch?v=hLf0-lro8X8',
     reto: { tipo: 'boveda' },
-    premio: { tipo: 'regalo', papel: 'p-dorado', final: true, texto: '¡Lo lograste! 24 puertas, 23 banderas y una bóveda.\nGracias por hacer de este diciembre el mejor. Te amo.' }
+    premio: { tipo: 'regalo', papel: 'p-dorado', final: true, texto: '¡Lo lograste! 24 puertas, 23 banderas y una bóveda.\nCon la palabra TARJETA a mi WhatsApp puedes reclamar tu regalo de navidad\nGracias por hacer de este diciembre el mejor. Te amo.' }
   }
 ];
